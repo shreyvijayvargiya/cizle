@@ -1,13 +1,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { engine } from "@/lib/audio";
+import { clsx, themeById } from "@/lib/audioTheme";
 
 /**
  * What every picture is drawn from: 64 frequency bands (0..1), the peak of each band (falls slowly), 128 waveform samples (-1..1), the overall level,
  * the bass, a beat impulse (jumps on a kick, decays in about a third of a second) and the time in seconds.
  */
 export type VizData = { bands: Float32Array; peaks: Float32Array; wave: Float32Array; level: number; bass: number; beat: number; t: number };
-/** `st` is state a picture keeps between frames (ripples, rotation); `bg` is the colour behind the canvas */
-type Draw = (c: CanvasRenderingContext2D, w: number, h: number, d: VizData, ink: string, st: Record<string, any>, bg: string) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
+/** `pal` is the clip theme's four ink colours; `st` is state a picture keeps between frames (ripples, rotation) */
+type Draw = (c: CanvasRenderingContext2D, w: number, h: number, d: VizData, pal: string[], st: Record<string, any>) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const TAU = Math.PI * 2;
 const a = (ink: string, o: number) => `color-mix(in srgb, ${ink} ${Math.round(Math.max(0, Math.min(1, o)) * 100)}%, transparent)`;
@@ -22,47 +23,57 @@ function smooth(c: CanvasRenderingContext2D, p: [number, number][]) {
 	c.closePath();
 }
 
-/** ----- ten pictures: 2D bars, waves and rings, a blob, and 3D point clouds, all driven by the same data ----- */
-const bars: Draw = (c, w, h, d, ink) => {
+/** ----- ten pictures: 2D bars, waves and rings, a blob, and 3D point clouds. They draw from `pal`, the four ink colours of the clip's theme ----- */
+/** a colour between two others (srgb mix), for gradients that follow the sound across the picture */
+const mix = (c1: string, c2: string, t: number) => `color-mix(in srgb, ${c1} ${Math.round((1 - Math.max(0, Math.min(1, t))) * 100)}%, ${c2})`;
+const ramp = (pal: string[], t: number) => { const k = Math.max(0, Math.min(0.999, t)) * (pal.length - 1), i = Math.floor(k); return mix(pal[i], pal[i + 1], k - i); };
+
+const bars: Draw = (c, w, h, d, pal) => {
 	const n = 36, g = w / n, base = h * 0.78;
-	const grad = c.createLinearGradient(0, base, 0, 0); grad.addColorStop(0, ink); grad.addColorStop(1, a(ink, 0.45));
 	for (let i = 0; i < n; i++) {
 		const k = Math.floor((i / n) * 54), v = d.bands[k], pk = d.peaks[k];
-		const bh = Math.max(4, v * base * 0.96), x = i * g + g * 0.16, bw = g * 0.68;
+		const bh = Math.max(4, v * base * 0.96), x = i * g + g * 0.16, bw = g * 0.68, col = ramp(pal, i / n);
+		const grad = c.createLinearGradient(0, base, 0, base - bh); grad.addColorStop(0, a(col, 0.55)); grad.addColorStop(1, col);
 		c.fillStyle = grad; c.beginPath(); c.roundRect(x, base - bh, bw, bh, bw / 2.4); c.fill();
-		c.fillStyle = ink; c.beginPath(); c.roundRect(x, base - Math.max(bh + 6, pk * base * 0.96 + 8), bw, 3, 1.5); c.fill(); // the peak cap that hangs and falls
-		c.fillStyle = a(ink, 0.16); c.beginPath(); c.roundRect(x, base + 5, bw, Math.max(2, v * h * 0.16), bw / 2.4); c.fill(); // soft reflection
+		c.fillStyle = pal[3]; c.beginPath(); c.roundRect(x, base - Math.max(bh + 6, pk * base * 0.96 + 8), bw, 3, 1.5); c.fill(); // the peak cap that hangs and falls
+		c.fillStyle = a(col, 0.22); c.beginPath(); c.roundRect(x, base + 5, bw, Math.max(2, v * h * 0.16), bw / 2.4); c.fill(); // soft reflection
 	}
 };
-const mirror: Draw = (c, w, h, d, ink) => {
+const mirror: Draw = (c, w, h, d, pal) => {
 	const n = 52, g = w / n;
 	for (let i = 0; i < n; i++) {
 		const k = Math.abs(i - n / 2 + 0.5) / (n / 2), v = d.bands[Math.floor(k * 52)];
 		const bh = Math.max(5, v * h * 0.8 * (0.7 + d.beat * 0.3)), x = i * g + g * 0.22, bw = g * 0.56;
-		c.fillStyle = a(ink, 0.35 + v * 0.65); c.beginPath(); c.roundRect(x, (h - bh) / 2, bw, bh, bw / 2); c.fill();
+		const grad = c.createLinearGradient(0, (h - bh) / 2, 0, (h + bh) / 2); grad.addColorStop(0, ramp(pal, k)); grad.addColorStop(0.5, mix(ramp(pal, k), pal[3], 0.5)); grad.addColorStop(1, ramp(pal, 1 - k));
+		c.fillStyle = grad; c.beginPath(); c.roundRect(x, (h - bh) / 2, bw, bh, bw / 2); c.fill();
 	}
 };
-const scope: Draw = (c, w, h, d, ink) => {
+const scope: Draw = (c, w, h, d, pal) => {
 	const line = (k: number, ph: number) => { c.beginPath(); for (let i = 0; i < d.wave.length; i++) { const x = (i / (d.wave.length - 1)) * w, env = Math.sin((i / (d.wave.length - 1)) * Math.PI) * 0.7 + 0.3; const y = h / 2 + (d.wave[(i + ph) % d.wave.length]) * h * 0.46 * k * (0.7 + d.level) * env; i ? c.lineTo(x, y) : c.moveTo(x, y); } };
 	c.lineJoin = "round"; c.lineCap = "round";
 	line(1, 0); c.lineTo(w, h / 2); c.lineTo(0, h / 2); c.closePath();
-	const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a(ink, 0.22)); g.addColorStop(0.5, a(ink, 0.02)); g.addColorStop(1, a(ink, 0.22)); c.fillStyle = g; c.fill();
-	for (const [k, ph, o, lw] of [[0.7, 14, 0.25, 1.5], [0.85, 7, 0.45, 2], [1, 0, 1, 3]] as const) { line(k, ph); c.strokeStyle = a(ink, o); c.lineWidth = lw; c.stroke(); }
+	const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a(pal[1], 0.4)); g.addColorStop(0.5, a(pal[0], 0.03)); g.addColorStop(1, a(pal[2], 0.4)); c.fillStyle = g; c.fill();
+	for (const [k, ph, col, lw] of [[0.7, 14, pal[2], 1.8], [0.85, 7, pal[1], 2.4], [1, 0, pal[0], 3.4]] as const) {
+		line(k, ph);
+		const lg = c.createLinearGradient(0, 0, w, 0); lg.addColorStop(0, col); lg.addColorStop(0.5, pal[3]); lg.addColorStop(1, col);
+		c.strokeStyle = lg; c.lineWidth = lw; c.shadowColor = col; c.shadowBlur = 12; c.stroke(); c.shadowBlur = 0;
+	}
 };
-const radial: Draw = (c, w, h, d, ink, st) => {
+const radial: Draw = (c, w, h, d, pal, st) => {
 	const cx = w / 2, cy = h / 2, m = Math.min(w, h), r0 = m * (0.19 + d.beat * 0.025), n = 84;
 	st.rot = (st.rot || 0) + 0.002 + d.level * 0.012;
 	c.lineCap = "round";
 	for (let i = 0; i < n; i++) {
 		const ang = (i / n) * TAU - Math.PI / 2 + st.rot, k = Math.floor((Math.abs(i - n / 2) / (n / 2)) * 54), v = d.bands[k], pk = d.peaks[k];
-		const cos = Math.cos(ang), sin = Math.sin(ang), r1 = r0 + 3 + v * m * 0.3;
-		c.strokeStyle = ink; c.lineWidth = Math.max(2, m * 0.013); c.beginPath(); c.moveTo(cx + cos * r0, cy + sin * r0); c.lineTo(cx + cos * r1, cy + sin * r1); c.stroke();
-		c.strokeStyle = a(ink, 0.35); c.lineWidth = 2; const rp = r0 + 8 + pk * m * 0.3; c.beginPath(); c.moveTo(cx + cos * rp, cy + sin * rp); c.lineTo(cx + cos * (rp + 3), cy + sin * (rp + 3)); c.stroke();
+		const cos = Math.cos(ang), sin = Math.sin(ang), r1 = r0 + 3 + v * m * 0.3, col = ramp(pal, (i % (n / 2)) / (n / 2));
+		c.strokeStyle = col; c.lineWidth = Math.max(2, m * 0.013); c.beginPath(); c.moveTo(cx + cos * r0, cy + sin * r0); c.lineTo(cx + cos * r1, cy + sin * r1); c.stroke();
+		c.strokeStyle = a(pal[3], 0.7); c.lineWidth = 2; const rp = r0 + 8 + pk * m * 0.3; c.beginPath(); c.moveTo(cx + cos * rp, cy + sin * rp); c.lineTo(cx + cos * (rp + 3), cy + sin * (rp + 3)); c.stroke();
 	}
-	c.strokeStyle = a(ink, 0.5); c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, Math.max(0, r0 - 6), 0, TAU); c.stroke();
-	c.fillStyle = a(ink, 0.18 + d.beat * 0.3); c.beginPath(); c.arc(cx, cy, Math.max(0, r0 - 12 - d.bass * 4), 0, TAU); c.fill();
+	c.strokeStyle = a(pal[1], 0.7); c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, Math.max(0, r0 - 6), 0, TAU); c.stroke();
+	const core = c.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, r0 - 8)); core.addColorStop(0, a(pal[3], 0.55 + d.beat * 0.3)); core.addColorStop(1, a(pal[0], 0.1));
+	c.fillStyle = core; c.beginPath(); c.arc(cx, cy, Math.max(0, r0 - 12 - d.bass * 4), 0, TAU); c.fill();
 };
-const blob: Draw = (c, w, h, d, ink, st) => {
+const blob: Draw = (c, w, h, d, pal, st) => {
 	const cx = w / 2, cy = h / 2, base = Math.min(w, h) * (0.2 + d.level * 0.07 + d.beat * 0.045), n = 14;
 	st.p = (st.p || 0) + 0.012 + d.level * 0.03;
 	const shape = (s: number, ph: number, amp: number): [number, number][] => Array.from({ length: n }, (_, i) => {
@@ -70,45 +81,47 @@ const blob: Draw = (c, w, h, d, ink, st) => {
 		const r = base * s * (1 + Math.sin(t * 2 + st.p * 1.3 + ph) * 0.07 + Math.sin(t * 3 - st.p * 0.9 + ph * 2) * 0.05 + band * amp);
 		return [cx + Math.cos(t) * r, cy + Math.sin(t) * r];
 	});
-	smooth(c, shape(1.55, 2, 0.35)); c.fillStyle = a(ink, 0.07); c.fill();
-	smooth(c, shape(1.3, 1, 0.45)); c.fillStyle = a(ink, 0.13); c.fill();
-	smooth(c, shape(1.12, 3, 0.55)); c.fillStyle = a(ink, 0.25); c.fill();
+	smooth(c, shape(1.55, 2, 0.35)); c.fillStyle = a(pal[2], 0.16); c.fill();
+	smooth(c, shape(1.3, 1, 0.45)); c.fillStyle = a(pal[1], 0.26); c.fill();
+	smooth(c, shape(1.12, 3, 0.55)); c.fillStyle = a(pal[3], 0.4); c.fill();
 	smooth(c, shape(1, 0, 0.6));
-	const g = c.createRadialGradient(cx - base * 0.35, cy - base * 0.4, base * 0.1, cx, cy, base * 1.4); g.addColorStop(0, a(ink, 0.82)); g.addColorStop(0.55, ink); g.addColorStop(1, ink);
-	c.fillStyle = g; c.fill();
-	c.fillStyle = a("#fff", 0.16 + d.beat * 0.12); c.beginPath(); c.ellipse(cx - base * 0.3, cy - base * 0.36, base * 0.28, base * 0.14, -0.6, 0, TAU); c.fill(); // a highlight, so it reads as a soft object
+	const g = c.createRadialGradient(cx - base * 0.35, cy - base * 0.4, base * 0.1, cx, cy, base * 1.4); g.addColorStop(0, pal[3]); g.addColorStop(0.45, pal[0]); g.addColorStop(1, pal[2]);
+	c.shadowColor = pal[0]; c.shadowBlur = 28; c.fillStyle = g; c.fill(); c.shadowBlur = 0;
+	c.fillStyle = a("#fff", 0.22 + d.beat * 0.14); c.beginPath(); c.ellipse(cx - base * 0.3, cy - base * 0.36, base * 0.28, base * 0.14, -0.6, 0, TAU); c.fill(); // a highlight, so it reads as a soft object
 };
-const rings: Draw = (c, w, h, d, ink, st) => {
+const rings: Draw = (c, w, h, d, pal, st) => {
 	const cx = w / 2, cy = h / 2, m = Math.min(w, h) / 2;
 	const rip: { r: number; o: number }[] = (st.rip ||= []);
 	if (d.beat > 0.85 && (st.last || 0) < 0.85) rip.push({ r: m * 0.1, o: 0.9 }); // a ripple leaves the centre on each kick
 	st.last = d.beat;
-	for (let i = 0; i < 7; i++) { const v = d.bands[i * 6]; c.strokeStyle = a(ink, 0.18 + v * 0.7); c.lineWidth = 1.5 + v * 4; c.beginPath(); c.arc(cx, cy, m * (0.14 + i * 0.1) * (1 + v * 0.14), 0, TAU); c.stroke(); }
-	for (let i = rip.length - 1; i >= 0; i--) { const p = rip[i]; p.r += m * 0.016; p.o *= 0.975; if (p.o < 0.03 || p.r > m * 1.15) { rip.splice(i, 1); continue; } c.strokeStyle = a(ink, p.o); c.lineWidth = 2 + p.o * 3; c.beginPath(); c.arc(cx, cy, p.r, 0, TAU); c.stroke(); }
-	c.fillStyle = ink; c.beginPath(); c.arc(cx, cy, m * (0.055 + d.level * 0.08 + d.beat * 0.03), 0, TAU); c.fill();
+	for (let i = 0; i < 7; i++) { const v = d.bands[i * 6]; c.strokeStyle = a(ramp(pal, i / 6), 0.3 + v * 0.7); c.lineWidth = 2 + v * 5; c.beginPath(); c.arc(cx, cy, m * (0.14 + i * 0.1) * (1 + v * 0.14), 0, TAU); c.stroke(); }
+	for (let i = rip.length - 1; i >= 0; i--) { const p = rip[i]; p.r += m * 0.016; p.o *= 0.975; if (p.o < 0.03 || p.r > m * 1.15) { rip.splice(i, 1); continue; } c.strokeStyle = a(pal[3], p.o); c.lineWidth = 2 + p.o * 3; c.beginPath(); c.arc(cx, cy, p.r, 0, TAU); c.stroke(); }
+	const g = c.createRadialGradient(cx, cy, 0, cx, cy, m * 0.14); g.addColorStop(0, pal[3]); g.addColorStop(1, pal[0]);
+	c.fillStyle = g; c.beginPath(); c.arc(cx, cy, m * (0.055 + d.level * 0.08 + d.beat * 0.03), 0, TAU); c.fill();
 };
-const dots: Draw = (c, w, h, d, ink) => {
+const dots: Draw = (c, w, h, d, pal) => {
 	const cols = 26, rows = 13, gx = w / cols, gy = h / rows;
 	for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
 		const k = Math.floor((x / cols) * 52), band = d.bands[k];
 		const fill = Math.max(0, Math.min(1, band * rows - y)), wave = Math.sin(x * 0.5 + d.t * 3 - y * 0.3) * 0.5 + 0.5;
 		const r = Math.min(gx, gy) * (0.1 + fill * 0.34 + wave * band * 0.1);
-		c.fillStyle = a(ink, 0.18 + fill * 0.82); c.beginPath(); c.arc(x * gx + gx / 2, h - (y * gy + gy / 2), r, 0, TAU); c.fill();
+		c.fillStyle = fill > 0.05 ? a(ramp(pal, (x / cols + y / rows) / 2), 0.35 + fill * 0.65) : a(pal[1], 0.2); c.beginPath(); c.arc(x * gx + gx / 2, h - (y * gy + gy / 2), r, 0, TAU); c.fill();
 	}
 };
-const ribbons: Draw = (c, w, h, d, ink, _st, bg) => {
+const ribbons: Draw = (c, w, h, d, pal) => {
 	const rows = 15, pts = 64, xy: [number, number][] = [];
 	for (let r = 0; r < rows; r++) {
 		const y0 = h * 0.2 + (r / (rows - 1)) * h * 0.68;
 		xy.length = 0;
 		for (let i = 0; i <= pts; i++) { const env = Math.pow(Math.sin((i / pts) * Math.PI), 1.4), k = Math.floor((i / pts) * 46); const v = (d.bands[k] * 0.7 + d.bands[Math.min(63, k + 2)] * 0.3) * env; xy.push([(i / pts) * w, y0 - v * h * 0.24 * (0.8 + d.beat * 0.25) - Math.sin(i * 0.4 + d.t * 1.4 + r * 0.7) * 1.3]); }
 		c.beginPath(); xy.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineTo(w, h); c.lineTo(0, h); c.closePath();
-		c.fillStyle = bg; c.fill(); // the rows in front hide the rows behind (the Unknown Pleasures look)
+		const f = c.createLinearGradient(0, y0 - h * 0.24, 0, y0 + h * 0.1); f.addColorStop(0, a(ramp(pal, r / rows), 0.28)); f.addColorStop(1, "rgba(0,0,0,0.5)");
+		c.fillStyle = f; c.fill(); // each row covers the rows behind it, tinted by its own colour
 		c.beginPath(); xy.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-		c.strokeStyle = a(ink, 0.4 + (r / rows) * 0.6); c.lineWidth = 1.6; c.lineJoin = "round"; c.stroke();
+		c.strokeStyle = ramp(pal, r / rows); c.lineWidth = 1.8; c.lineJoin = "round"; c.stroke();
 	}
 };
-const sphere: Draw = (c, w, h, d, ink, st) => {
+const sphere: Draw = (c, w, h, d, pal, st) => {
 	const cx = w / 2, cy = h / 2, R = Math.min(w, h) * (0.27 + d.beat * 0.02), lat = 14, lon = 28;
 	st.ry = (st.ry || 0) + 0.006 + d.level * 0.02;
 	const rx = 0.38 + Math.sin(st.ry * 0.4) * 0.12;
@@ -125,24 +138,25 @@ const sphere: Draw = (c, w, h, d, ink, st) => {
 	c.lineWidth = 1;
 	for (let i = 1; i < lat; i++) for (let j = 0; j < lon; j++) {
 		const p = grid[i][j], q = grid[i][(j + 1) % lon], s = grid[i + 1][j];
-		c.strokeStyle = a(ink, 0.08 + 0.4 * ((p[2] + 1) / 2)); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.moveTo(p[0], p[1]); c.lineTo(s[0], s[1]); c.stroke();
+		c.strokeStyle = a(ramp(pal, i / lat), 0.12 + 0.5 * ((p[2] + 1) / 2)); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.moveTo(p[0], p[1]); c.lineTo(s[0], s[1]); c.stroke();
 	}
-	for (let i = 1; i < lat; i++) for (let j = 0; j < lon; j++) { const p = grid[i][j]; c.fillStyle = a(ink, 0.3 + 0.7 * ((p[2] + 1) / 2)); c.beginPath(); c.arc(p[0], p[1], Math.max(0.8, (1 + p[3] * 4) * Math.min(w, h) / 320), 0, TAU); c.fill(); }
+	for (let i = 1; i < lat; i++) for (let j = 0; j < lon; j++) { const p = grid[i][j]; c.fillStyle = a(mix(ramp(pal, i / lat), pal[3], p[3] * 2), 0.4 + 0.6 * ((p[2] + 1) / 2)); c.beginPath(); c.arc(p[0], p[1], Math.max(0.9, (1.1 + p[3] * 4.5) * Math.min(w, h) / 300), 0, TAU); c.fill(); }
 };
-const orbit: Draw = (c, w, h, d, ink, st) => {
+const orbit: Draw = (c, w, h, d, pal, st) => {
 	const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.34, n = 110;
 	st.ang = (st.ang || 0) + 0.006 + d.level * 0.02;
-	const pts: [number, number, number, number][] = [];
+	const pts: [number, number, number, number, number][] = [];
 	for (let i = 0; i < n; i++) {
 		const k = i % 3, v = d.bands[Math.floor((i / n) * 56)], tilt = [0.4, 1.1, -0.7][k];
 		const ang = i * 2.399 + st.ang * (1 + k * 0.35) * (k === 1 ? -1 : 1), r = R * (0.5 + k * 0.22 + v * 0.55 + d.beat * 0.08);
 		const x = r * Math.cos(ang), y0 = r * Math.sin(ang) * Math.sin(tilt), z = r * Math.sin(ang) * Math.cos(tilt), p = 1 / (1 - z / (R * 4));
-		pts.push([cx + x * p, cy + y0 * p, z / R, 1.4 + v * 7]);
+		pts.push([cx + x * p, cy + y0 * p, z / R, 1.4 + v * 7, k]);
 	}
-	for (let k = 0; k < 3; k++) { c.strokeStyle = a(ink, 0.1); c.lineWidth = 1; c.beginPath(); c.ellipse(cx, cy, R * (0.5 + k * 0.22) * 1.05, R * (0.5 + k * 0.22) * 1.05 * Math.abs(Math.sin([0.4, 1.1, -0.7][k])), [0.3, 0, -0.4][k], 0, TAU); c.stroke(); }
+	for (let k = 0; k < 3; k++) { c.strokeStyle = a(pal[k], 0.3); c.lineWidth = 1.2; c.beginPath(); c.ellipse(cx, cy, R * (0.5 + k * 0.22) * 1.05, R * (0.5 + k * 0.22) * 1.05 * Math.abs(Math.sin([0.4, 1.1, -0.7][k])), [0.3, 0, -0.4][k], 0, TAU); c.stroke(); }
 	pts.sort((p, q) => p[2] - q[2]);
-	for (const [x, y, z, s] of pts) { const o = 0.25 + 0.75 * ((z + 1.3) / 2.6); c.fillStyle = a(ink, o * 0.25); c.beginPath(); c.arc(x, y, (s * 2.2 * Math.min(w, h)) / 320 + 2, 0, TAU); c.fill(); c.fillStyle = a(ink, o); c.beginPath(); c.arc(x, y, (s * Math.min(w, h)) / 320 + 1, 0, TAU); c.fill(); }
-	c.fillStyle = ink; c.beginPath(); c.arc(cx, cy, R * (0.1 + d.bass * 0.1 + d.beat * 0.05), 0, TAU); c.fill();
+	for (const [x, y, z, s, k] of pts) { const o = 0.3 + 0.7 * ((z + 1.3) / 2.6), col = pal[k]; c.fillStyle = a(col, o * 0.3); c.beginPath(); c.arc(x, y, (s * 2.4 * Math.min(w, h)) / 320 + 2, 0, TAU); c.fill(); c.fillStyle = a(col, o); c.beginPath(); c.arc(x, y, (s * Math.min(w, h)) / 320 + 1, 0, TAU); c.fill(); }
+	const g = c.createRadialGradient(cx, cy, 0, cx, cy, R * 0.22); g.addColorStop(0, pal[3]); g.addColorStop(1, a(pal[0], 0.2));
+	c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R * (0.1 + d.bass * 0.1 + d.beat * 0.05), 0, TAU); c.fill();
 };
 
 const svg = (children: ReactNode) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{children}</svg>;
@@ -185,12 +199,14 @@ function liveData(sm: Float32Array, t: number, out: VizData) {
 }
 
 /**
- * One picture on a canvas. `live` makes it move with the sound that is playing (it reads the shared analyser every frame); otherwise it
+ * One picture on a canvas, on its theme's gradient. `live` makes it move with the sound that is playing (it reads the shared analyser every frame); otherwise it
  * draws one still frame. Reduced motion always gets the still frame.
  */
-export function AudioViz({ variant, live = false, playing = false, seed = "x", className }: { variant: string; live?: boolean; playing?: boolean; seed?: string; className?: string }) {
+export function AudioViz({ variant, live = false, playing = false, seed = "x", theme, className }: { variant: string; live?: boolean; playing?: boolean; seed?: string; /** a theme id from audioTheme.ts; by default one is picked from the seed */ theme?: string; className?: string }) {
 	const ref = useRef<HTMLCanvasElement>(null);
+	const swatches = useRef<(HTMLSpanElement | null)[]>([]);
 	const spec = VIZ.find((v) => v.id === variant) ?? VIZ[0];
+	const th = themeById(theme, seed);
 	useEffect(() => {
 		const cv = ref.current; if (!cv) return;
 		const ctx = cv.getContext("2d"); if (!ctx) return;
@@ -198,15 +214,16 @@ export function AudioViz({ variant, live = false, playing = false, seed = "x", c
 		const sd = [...seed].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 97;
 		const data: VizData = { bands: new Float32Array(64), peaks: new Float32Array(64), wave: new Float32Array(128), level: 0, bass: 0, beat: 0, t: 0 };
 		const sm = new Float32Array(64), st: Record<string, any> = {}; // eslint-disable-line @typescript-eslint/no-explicit-any
-		let w = 0, h = 0, raf = 0, ink = "#111", bg = "#fff", frame = 0;
+		let w = 0, h = 0, raf = 0, frame = 0, pal = ["#e879f9", "#67e8f9", "#c4b5fd", "#f9a8d4"];
 		const size = () => { const r = cv.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height; cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr)); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+		const readPal = () => { const got = swatches.current.map((el) => (el ? getComputedStyle(el).color : "")); if (got.length === 4 && got.every(Boolean)) pal = got; };
 		const paint = (t: number, first = false) => {
-			if (frame++ % 90 === 0) { ink = getComputedStyle(cv).color || "#111"; bg = (cv.parentElement && getComputedStyle(cv.parentElement).backgroundColor) || "#fff"; }
+			if (frame++ % 90 === 0) readPal();
 			if (playing && engine.read()) liveData(sm, t, data); else { idleData(sd, t, data); sm.fill(0); }
 			if (spec.trail && !first && live && !still) { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = `rgba(0,0,0,${spec.trail})`; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = "source-over"; } else ctx.clearRect(0, 0, w, h);
-			try { spec.draw(ctx, w, h, data, ink, st, bg); } catch { /* a picture must never take the page down */ }
+			try { spec.draw(ctx, w, h, data, pal, st); } catch { /* a picture must never take the page down */ }
 		};
-		size();
+		size(); readPal();
 		const ro = new ResizeObserver(() => { size(); if (!live || still) paint(2 + sd, true); });
 		ro.observe(cv);
 		if (live && !still) {
@@ -215,6 +232,12 @@ export function AudioViz({ variant, live = false, playing = false, seed = "x", c
 			raf = requestAnimationFrame(loop);
 		} else paint(2 + sd, true);
 		return () => { cancelAnimationFrame(raf); ro.disconnect(); };
-	}, [spec, live, playing, seed]);
-	return <canvas ref={ref} aria-hidden className={`block size-full text-foreground ${className ?? ""}`} />;
+	}, [spec, live, playing, seed, th.id]);
+	return (
+		<div className={clsx("relative size-full overflow-hidden", th.bg)}>
+			<canvas ref={ref} aria-hidden className={clsx("block size-full", className)} />
+			{/* the four ink classes, read for their computed colour: the canvas cannot use a class itself */}
+			{th.inks.map((c, k) => <span key={c} ref={(el) => { swatches.current[k] = el; }} aria-hidden className={clsx("hidden", c)} />)}
+		</div>
+	);
 }

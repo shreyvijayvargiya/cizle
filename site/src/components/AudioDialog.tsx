@@ -4,6 +4,7 @@ import { ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, Cancel01Icon, Do
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AudioViz, VIZ, vizFor } from "@/components/AudioViz";
+import { clsx, THEMES, themeFor } from "@/lib/audioTheme";
 import { AudioCard } from "@/components/AudioCard";
 import { dialogSize, FsControls, FsDrawer, GROW, MoreCue, RelatedSection, useViewport } from "@/components/DialogFullscreen";
 import { PlayButton } from "@/components/AudioCard";
@@ -29,7 +30,8 @@ export function AudioDialog({ item, search, list }: { item: AudioItem; search: A
 	const mine = s.id === item.id;
 	const playing = mine && s.playing;
 	const [viz, setViz] = useState(vizFor(item.id));
-	useEffect(() => setViz(vizFor(item.id)), [item.id]);
+	const [themeId, setThemeId] = useState<string>(themeFor(item.id).id);
+	useEffect(() => (setViz(vizFor(item.id)), setThemeId(themeFor(item.id).id)), [item.id]);
 	const at = list.findIndex((g) => g.id === item.id);
 	const prev = at > 0 ? list[at - 1] : undefined;
 	const next = at >= 0 ? list[at + 1] : undefined;
@@ -125,7 +127,7 @@ export function AudioDialog({ item, search, list }: { item: AudioItem; search: A
 									</D.Close>
 								) : null}
 								<div className={fs ? "absolute inset-0 text-field-3-ink" : "relative h-[34dvh] min-h-[220px] flex-1 overflow-hidden rounded-xl bg-field-3 text-field-3-ink lg:h-auto"}>
-									<AudioViz variant={viz} live playing={playing} seed={item.id} className="p-4" />
+									<AudioViz variant={viz} live playing={playing} seed={item.id} theme={themeId} className="p-4" />
 								</div>
 								<div className={fs ? "relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 pb-4" : "contents"}>
 						<div role="tablist" aria-label="Visual style" className={`${fs ? "justify-center" : "mt-3"} flex flex-wrap gap-1.5`}>
@@ -135,6 +137,11 @@ export function AudioDialog({ item, search, list }: { item: AudioItem; search: A
 								</button>
 							))}
 						</div>
+									<div role="radiogroup" aria-label="Colours" className={clsx("flex gap-1.5", fs ? "justify-center" : "mt-2")}>
+										{THEMES.map((t) => (
+											<button key={t.id} type="button" role="radio" aria-checked={themeId === t.id} aria-label={t.name} title={t.name} onClick={() => setThemeId(t.id)} className={clsx("press size-6 rounded-full outline-none ring-offset-2 ring-offset-transparent focus-visible:ring-2 focus-visible:ring-white", t.dot, themeId === t.id ? "ring-2 ring-white" : "opacity-80 hover:opacity-100")} />
+										))}
+									</div>
 									<div className={`flex items-center gap-3 rounded-xl p-3 ${fs ? "glass glass-pop text-foreground" : "mt-3 bg-background"}`}>
 										<PlayButton item={item} size="lg" />
 										<div className="min-w-0 flex-1">
