@@ -79,3 +79,6 @@ site/content/learn.json
 audio/v1/original/
 audio/v1/preview/
 audio/v1/*.log
+
+# built pack zip (regenerate with scripts/build-saas-video-pack.py)
+collections/*.zip

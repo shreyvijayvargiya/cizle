@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 SaaS Video Prompts</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { darkMode: 'class' };
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.classList.add('dark');
+  })();
+</script>
+<style>
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  pre.prompt { white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased">
+
+<header class="border-b border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+  <div class="max-w-7xl mx-auto px-4 py-6 flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">50 SaaS Video Prompts</h1>
+      <p class="mt-1 text-stone-600 dark:text-zinc-400 max-w-2xl">Complete, copy-ready prompts with a demo video for every one. Search, filter, watch, copy, then paste into Claude Code with your product.</p>
+    </div>
+    <button id="themeBtn" type="button" class="rounded-lg border border-stone-300 dark:border-zinc-700 px-3 py-2 text-sm font-medium hover:bg-stone-100 dark:hover:bg-zinc-800" aria-label="Toggle light and dark theme">
+      <span class="dark:hidden">Dark mode</span><span class="hidden dark:inline">Light mode</span>
+    </button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6">
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <label class="sm:col-span-2 lg:col-span-1">
+      <span class="sr-only">Search</span>
+      <input id="q" type="search" placeholder="Search title, prompt, tool..." class="w-full rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+    </label>
+    <select id="fSection" aria-label="Category" class="rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"></select>
+    <select id="fOrient" aria-label="Orientation" class="rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"></select>
+    <select id="fSource" aria-label="Source" class="rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"></select>
+  </div>
+  <div class="mt-3 flex items-center justify-between text-sm text-stone-600 dark:text-zinc-400">
+    <span id="count"></span>
+    <button id="reset" type="button" class="underline hover:no-underline">Reset filters</button>
+  </div>
+
+  <div class="mt-3 overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300 text-xs uppercase tracking-wide">
+        <tr>
+          <th class="px-3 py-3 w-10">#</th>
+          <th class="px-3 py-3 w-36">Demo</th>
+          <th class="px-3 py-3 min-w-[16rem]">Prompt</th>
+          <th class="px-3 py-3">Category</th>
+          <th class="px-3 py-3">Format</th>
+          <th class="px-3 py-3 min-w-[12rem]">You bring</th>
+          <th class="px-3 py-3 w-40">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows" class="divide-y divide-stone-200 dark:divide-zinc-800"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="hidden text-center py-10 text-stone-500 dark:text-zinc-400">Nothing matches those filters.</p>
+
+  <p class="mt-8 text-xs text-stone-500 dark:text-zinc-500">Prompts that name a product (Taxtello, Mimicly, TanStack AI, FirstSales, Gouo Canvas, Grok) are worked examples. Replace the names with your own. Credit for each community prompt is in its prompt file.</p>
+</main>
+
+<!-- modal -->
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 p-4 overflow-y-auto" role="dialog" aria-modal="true">
+  <div class="max-w-4xl mx-auto my-6 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-xl">
+    <div class="flex items-start justify-between gap-4 p-4 border-b border-stone-200 dark:border-zinc-800">
+      <div>
+        <h2 id="mTitle" class="text-lg font-semibold"></h2>
+        <p id="mLine" class="text-sm text-stone-600 dark:text-zinc-400 mt-1"></p>
+      </div>
+      <button id="mClose" type="button" class="rounded-lg border border-stone-300 dark:border-zinc-700 px-3 py-1.5 text-sm hover:bg-stone-100 dark:hover:bg-zinc-800">Close</button>
+    </div>
+    <div class="p-4 space-y-4">
+      <video id="mVideo" controls playsinline class="w-full max-h-[60vh] rounded-lg bg-black"></video>
+      <div class="flex flex-wrap gap-2">
+        <button id="mCopy" type="button" class="rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 text-sm font-medium">Copy prompt</button>
+        <a id="mFile" class="rounded-lg border border-stone-300 dark:border-zinc-700 px-4 py-2 text-sm hover:bg-stone-100 dark:hover:bg-zinc-800" download>Download .md</a>
+      </div>
+      <pre id="mPrompt" class="prompt text-xs leading-relaxed rounded-lg bg-stone-100 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 p-4 max-h-[50vh] overflow-auto"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = /*__DATA__*/[];
+
+var $ = function (id) { return document.getElementById(id); };
+var rows = $('rows');
+
+function opts(sel, label, values) {
+  sel.innerHTML = '<option value="">' + label + '</option>' +
+    values.map(function (v) { return '<option>' + v.replace(/&/g, '&amp;') + '</option>'; }).join('');
+}
+function uniq(key) {
+  var out = []; DATA.forEach(function (d) { if (out.indexOf(d[key]) < 0) out.push(d[key]); }); return out;
+}
+opts($('fSection'), 'All categories', uniq('section'));
+opts($('fOrient'), 'All orientations', uniq('orientation'));
+opts($('fSource'), 'All sources', uniq('source'));
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function copy(text, btn) {
+  function done() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); }
+  if (navigator.clipboard && window.isSecureContext !== false) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+  function fallback() {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta);
+  }
+}
+
+function render() {
+  var q = $('q').value.trim().toLowerCase();
+  var s = $('fSection').value, o = $('fOrient').value, so = $('fSource').value;
+  var list = DATA.filter(function (d) {
+    if (s && d.section !== s) return false;
+    if (o && d.orientation !== o) return false;
+    if (so && d.source !== so) return false;
+    if (q && (d.title + ' ' + d.line + ' ' + d.bring + ' ' + d.format + ' ' + d.prompt).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  $('count').textContent = list.length + ' of ' + DATA.length + ' prompts';
+  $('empty').classList.toggle('hidden', list.length > 0);
+  rows.innerHTML = list.map(function (d) {
+    return '<tr class="hover:bg-stone-50 dark:hover:bg-zinc-800/50 align-top">' +
+      '<td class="px-3 py-3 text-stone-500 dark:text-zinc-400">' + d.n + '</td>' +
+      '<td class="px-3 py-3"><button type="button" data-open="' + d.n + '" class="block relative group" aria-label="Watch demo: ' + esc(d.title) + '">' +
+        '<img loading="lazy" src="' + d.image + '" alt="" class="w-32 h-20 object-cover rounded-md bg-stone-200 dark:bg-zinc-800">' +
+        '<span class="absolute inset-0 flex items-center justify-center text-white text-xl opacity-90 group-hover:opacity-100">&#9654;</span></button></td>' +
+      '<td class="px-3 py-3"><div class="font-medium">' + esc(d.title) + '</div><div class="mt-1 text-stone-600 dark:text-zinc-400">' + esc(d.line) + '</div></td>' +
+      '<td class="px-3 py-3"><span class="inline-block rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 px-2 py-0.5 text-xs">' + esc(d.section) + '</span></td>' +
+      '<td class="px-3 py-3 whitespace-nowrap">' + esc(d.format) + '<div class="text-xs text-stone-500 dark:text-zinc-500">' + esc(d.orientation) + '</div></td>' +
+      '<td class="px-3 py-3 text-stone-600 dark:text-zinc-400">' + esc(d.bring) + '</td>' +
+      '<td class="px-3 py-3"><div class="flex flex-col gap-2">' +
+        '<button type="button" data-copy="' + d.n + '" class="rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 text-xs font-medium">Copy prompt</button>' +
+        '<button type="button" data-open="' + d.n + '" class="rounded-lg border border-stone-300 dark:border-zinc-700 px-3 py-1.5 text-xs hover:bg-stone-100 dark:hover:bg-zinc-800">Watch + view</button>' +
+      '</div></td></tr>';
+  }).join('');
+}
+
+function byN(n) { return DATA.filter(function (d) { return d.n === +n; })[0]; }
+
+rows.addEventListener('click', function (e) {
+  var c = e.target.closest('[data-copy]'), o = e.target.closest('[data-open]');
+  if (c) copy(byN(c.getAttribute('data-copy')).prompt, c);
+  else if (o) openModal(byN(o.getAttribute('data-open')));
+});
+
+var cur = null;
+function openModal(d) {
+  cur = d;
+  $('mTitle').textContent = d.n + '. ' + d.title;
+  $('mLine').textContent = d.line;
+  $('mPrompt').textContent = d.prompt;
+  $('mFile').href = d.file; $('mFile').setAttribute('download', d.file.split('/').pop());
+  var v = $('mVideo'); v.src = d.video; v.poster = d.image;
+  $('modal').classList.remove('hidden'); document.body.classList.add('overflow-hidden');
+}
+function closeModal() {
+  var v = $('mVideo'); v.pause(); v.removeAttribute('src'); v.load();
+  $('modal').classList.add('hidden'); document.body.classList.remove('overflow-hidden');
+}
+$('mClose').addEventListener('click', closeModal);
+$('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+$('mCopy').addEventListener('click', function () { if (cur) copy(cur.prompt, $('mCopy')); });
+
+['q', 'fSection', 'fOrient', 'fSource'].forEach(function (id) { $(id).addEventListener('input', render); });
+$('reset').addEventListener('click', function () {
+  $('q').value = ''; $('fSection').value = ''; $('fOrient').value = ''; $('fSource').value = ''; render();
+});
+$('themeBtn').addEventListener('click', function () {
+  var dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+});
+render();
+</script>
+</body>
+</html>
