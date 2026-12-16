@@ -29,6 +29,7 @@ const ALL_NAV = [
 	{ to: "/films", label: "Films" },
 	{ to: "/connect", label: "MCP" },
 	{ to: "/pricing", label: "Pricing" },
+	{ to: "/pro", label: "Pro" },
 	{ to: "/docs", label: "Docs" },
 	{ to: "/learn", label: "Learn" },
 	{ to: "/blog", label: "Blog" },

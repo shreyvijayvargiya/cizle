@@ -22,7 +22,7 @@ export function Switch({ checked, onCheckedChange, disabled, id }: { checked: bo
 
 export const Tabs = TabsPrimitive.Root;
 export function TabsList({ className, ...p }: React.ComponentProps<typeof TabsPrimitive.List>) {
-	return <TabsPrimitive.List className={cn("inline-flex h-11 items-center gap-1 rounded-xl bg-muted p-1", className)} {...p} />;
+	return <TabsPrimitive.List className={cn("inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-0.5", className)} {...p} />;
 }
 export function TabsTrigger({ className, ...p }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
 	return (

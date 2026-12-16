@@ -11,6 +11,7 @@ import path from "node:path";
 import { SITE_DIR } from "./skills-source.mjs";
 import { LANG_NAME } from "./gallery-quality.mjs";
 import { isRemoved } from "./rights.mjs";
+import { MEDIA_DIR, readManifest } from "./lib/media.mjs";
 
 export const GALLERY_FILE = path.join(SITE_DIR, "content", "gallery.jsonl");
 /**
@@ -68,6 +69,13 @@ export function promptSlug(title, gid, category, tailLen = 7) {
 	return `${base}-${String(gid).replace(/[^A-Za-z0-9]/g, "").toLowerCase().slice(-tailLen)}`;
 }
 
+let localMedia;
+/** The stored copy of a prompt's video ("/v/<id>.mp4", see media-download.mjs) when the file is really on this machine, else null: the original link is used. */
+export function localVideo(gid) {
+	localMedia ??= readManifest();
+	return localMedia[gid] && fs.existsSync(path.join(MEDIA_DIR, `${gid}.mp4`)) ? localMedia[gid].file : null;
+}
+
 /** What the public gallery.json may carry. Premium entries get a preview only; free samples carry the whole prompt. */
 export function publicItem(e) {
 	const free = e.tier === "free";
@@ -89,7 +97,7 @@ export function publicItem(e) {
 		postUrl: e.postUrl,
 		sourceUrl: e.sourceUrl,
 		poster: e.poster,
-		video: e.video || null,
+		video: localVideo(e.gid) || e.video || null,
 		hasVideo: Boolean(e.video || e.postUrl),
 		added: e.added,
 	};

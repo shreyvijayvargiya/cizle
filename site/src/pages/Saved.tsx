@@ -65,7 +65,7 @@ export function SavedPage() {
 
 				<div role="tablist" aria-label="Saved" className="mt-8 flex gap-2">
 					{TABS.map((t) => (
-						<button key={t.kind} role="tab" type="button" aria-selected={tab === t.kind} onClick={() => setTab(t.kind)} className={cn("press inline-flex h-11 items-center gap-2 rounded-lg px-4 text-base font-medium transition-colors", tab === t.kind ? "bg-primary text-primary-foreground" : "bg-surface hover:bg-tile-2")}>
+						<button key={t.kind} role="tab" type="button" aria-selected={tab === t.kind} onClick={() => setTab(t.kind)} className={cn("press inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium transition-colors", tab === t.kind ? "bg-primary text-primary-foreground" : "bg-surface hover:bg-tile-2")}>
 							<Icon icon={t.icon} size={17} className={cn(tab === t.kind && "[&_path]:fill-current")} /> {t.label} <span className="opacity-70 tabular-nums">{counts[t.kind]}</span>
 						</button>
 					))}
@@ -83,7 +83,7 @@ export function SavedPage() {
 					) : (
 						<div className="tile p-10 text-center">
 							<p className="statement">{current.empty}</p>
-							<Link to="/gallery" className="press mt-4 inline-flex h-11 items-center rounded-lg bg-primary px-5 text-base font-medium text-primary-foreground hover:bg-primary/85">Browse the gallery</Link>
+							<Link to="/gallery" className="press mt-4 inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary/85">Browse the gallery</Link>
 						</div>
 					)}
 				</div>

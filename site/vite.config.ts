@@ -53,10 +53,32 @@ function devPremium(enabled: boolean): Plugin {
 	};
 }
 
+/** Full text of the Pro packs for local testing (VITE_DEV_UNLOCK=1). Lives in dev-private/, never in public/ or dist/. */
+function devProPrivate(enabled: boolean): Plugin {
+	return {
+		name: "cizle-dev-pro-private",
+		apply: "serve",
+		configureServer(server) {
+			if (!enabled) return;
+			server.middlewares.use("/pro-private", async (req, res) => {
+				const slug = decodeURIComponent((req.url || "").replace(/^\//, "").replace(/\.json$/, "")).replace(/[^a-z0-9-]/g, "");
+				const fs = await import("node:fs");
+				const file = path.resolve(__dirname, "dev-private/pro", `${slug}.json`);
+				res.setHeader("content-type", "application/json");
+				if (!fs.existsSync(file)) {
+					res.statusCode = 404;
+					return res.end("{}");
+				}
+				res.end(fs.readFileSync(file));
+			});
+		},
+	};
+}
+
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, __dirname, "VITE_");
 	return {
-		plugins: [react(), tailwindcss(), devApi(loadEnv(mode, __dirname, "")), devPremium(env.VITE_DEV_UNLOCK === "1")],
+		plugins: [react(), tailwindcss(), devApi(loadEnv(mode, __dirname, "")), devPremium(env.VITE_DEV_UNLOCK === "1"), devProPrivate(env.VITE_DEV_UNLOCK === "1")],
 		resolve: { alias: { "@": path.resolve(__dirname, "src") } },
 		server: { port: 5174 },
 		build: { outDir: "dist", emptyOutDir: true, chunkSizeWarningLimit: 700 },

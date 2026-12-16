@@ -16,3 +16,7 @@ public/gallery/
 *.env
 *.env.example
 .env.example
+
+# local video mirror: originals wait here until compressed; the compressed copies in public/v are not committed (see media-download.mjs)
+.media-raw/
+public/v/*.mp4

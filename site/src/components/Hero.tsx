@@ -109,8 +109,8 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 									Prompts that already worked, with the video to prove it. Copy one and change a line.
 								</p>
 								<div className="mt-5 flex flex-wrap gap-2 [text-shadow:none]">
-									<a href="#library" className="press inline-flex h-12 items-center rounded-full bg-white px-6 text-sm font-semibold tracking-wide text-black hover:bg-white/90">Browse prompts</a>
-									<a href="#subscribe" className="press inline-flex h-12 items-center rounded-full bg-white/20 px-6 text-sm font-semibold tracking-wide backdrop-blur-md hover:bg-white/30">Get new prompts</a>
+									<a href="#library" className="press inline-flex h-9 items-center rounded-full bg-white px-3.5 text-[13px] font-semibold tracking-wide text-black hover:bg-white/90">Browse prompts</a>
+									<a href="#subscribe" className="press inline-flex h-9 items-center rounded-full bg-white/20 px-3.5 text-[13px] font-semibold tracking-wide backdrop-blur-md hover:bg-white/30">Get new prompts</a>
 								</div>
 							</div>
 
@@ -127,12 +127,12 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 											onClick={async () => {
 												if (await copyText(curText)) (setCopied(true), toast.success("Prompt copied"), setTimeout(() => setCopied(false), 1800));
 											}}
-											className="press inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-black hover:bg-white/90"
+											className="press inline-flex h-9 items-center gap-2 rounded-full bg-white px-3.5 text-[13px] font-semibold text-black hover:bg-white/90"
 										>
 											<Icon icon={copied ? Tick02Icon : Copy01Icon} size={16} /> {copied ? "Copied" : "Copy prompt"}
 										</button>
-										<Link to="/prompts/$slug" params={{ slug: cur.slug }} className="press inline-flex h-11 items-center rounded-full bg-white/20 px-4 text-sm font-semibold backdrop-blur-md hover:bg-white/30">Open it</Link>
-										<button type="button" onClick={() => setI((n) => (n + 1) % picks.length)} aria-label="Next demo" className="press inline-flex h-11 items-center gap-2 rounded-full bg-white/20 px-4 text-sm font-semibold backdrop-blur-md hover:bg-white/30">
+										<Link to="/prompts/$slug" params={{ slug: cur.slug }} className="press inline-flex h-9 items-center rounded-full bg-white/20 px-3.5 text-[13px] font-semibold backdrop-blur-md hover:bg-white/30">Open it</Link>
+										<button type="button" onClick={() => setI((n) => (n + 1) % picks.length)} aria-label="Next demo" className="press inline-flex h-9 items-center gap-2 rounded-full bg-white/20 px-3.5 text-[13px] font-semibold backdrop-blur-md hover:bg-white/30">
 											Next <Icon icon={ArrowRight01Icon} size={15} />
 										</button>
 									</div>
@@ -180,7 +180,7 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 							</ul>
 						) : null}
 					</div>
-					<a href="#library" className="press inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-field-2 px-5 text-base font-medium text-field-2-ink hover:opacity-90">
+					<a href="#library" className="press inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-field-2 px-3.5 text-[13px] font-medium text-field-2-ink hover:opacity-90">
 						Browse the library <Icon icon={ArrowRight01Icon} size={16} />
 					</a>
 				</div>

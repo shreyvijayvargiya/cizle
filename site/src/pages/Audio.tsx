@@ -72,7 +72,7 @@ export function AudioPage({ slug }: { slug?: string } = {}) {
 				{audio.data ? (
 					<div role="group" aria-label="Type" className="mt-2 flex flex-wrap gap-2">
 						{[["", "All", total] as const, ...kinds.map(([k, n]) => [k, KIND_LABEL[k] ?? k, n] as const)].map(([k, label, n]) => (
-							<button key={k} type="button" aria-pressed={(search.kind || "") === k} onClick={() => setFilter({ kind: k || undefined })} className={`press inline-flex h-11 items-center gap-2 rounded-lg px-4 text-base font-medium transition-colors ${(search.kind || "") === k ? "bg-primary text-primary-foreground" : "bg-surface hover:bg-tile-2"}`}>
+							<button key={k} type="button" aria-pressed={(search.kind || "") === k} onClick={() => setFilter({ kind: k || undefined })} className={`press inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium transition-colors ${(search.kind || "") === k ? "bg-primary text-primary-foreground" : "bg-surface hover:bg-tile-2"}`}>
 								<Icon icon={k ? MusicNote01Icon : FilterHorizontalIcon} size={17} /> {label} <span className="opacity-70">{n}</span>
 							</button>
 						))}
@@ -90,7 +90,7 @@ export function AudioPage({ slug }: { slug?: string } = {}) {
 						<ul className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 							{list.slice(0, shown).map((a) => <li key={a.id}><AudioCard item={a} search={search} /></li>)}
 						</ul>
-						{shown < list.length ? <button type="button" onClick={() => setShown((n) => n + PAGE)} className="press tile mt-2 flex h-16 w-full items-center justify-center gap-2 text-lg font-medium hover:bg-tile-2">Show {Math.min(PAGE, list.length - shown)} more <span className="text-muted-foreground">· {(list.length - shown).toLocaleString()} left</span></button> : null}
+						{shown < list.length ? <button type="button" onClick={() => setShown((n) => n + PAGE)} className="press tile mt-2 flex h-9 w-full items-center justify-center gap-2 text-[13px] font-medium hover:bg-tile-2">Show {Math.min(PAGE, list.length - shown)} more <span className="text-muted-foreground">· {(list.length - shown).toLocaleString()} left</span></button> : null}
 					</>
 				) : (
 					<div className="tile p-10 text-center"><p className="statement">No clips match those filters.</p><Button className="mt-4" variant="secondary" onClick={() => (setQ(""), navigate({ to: "/audio", search: {} as never, replace: true }))}>Clear filters</Button></div>

@@ -1,0 +1,23 @@
+# 3. 45-50 second vertical app tour
+
+Records each real feature running in the simulator, lets each one "break out of the phone", and keeps text clear of TikTok and Instagram UI.
+
+- Credit: @Bilimfili1
+- Format: 45-50s, vertical
+- You bring: App in a simulator
+- Demo video: ../videos/03-45-50-second-vertical-app-tour.mp4
+
+## Prompt
+
+````text
+Make a 45–50 second vertical video for my app: a glance inside the app.
+Show every feature, use motion, be creative. I want it good enough for your CV.
+
+- Real, not mocked: record each feature being used in the simulator (tap a filter, open a result, add it).
+- Stretch your imagination: let each feature break out of the phone and change the world around it.
+- The bar: a motion designer's showreel piece. The best motion you can do. Go all out.
+- Nothing made up: every number and label on screen comes from the recordings.
+- No stock sound effects; I'll add the music.
+- Keep text clear of the TikTok/Instagram interface.
+- Let viewers follow: each feature stays on screen for at least 2.5 seconds.
+````

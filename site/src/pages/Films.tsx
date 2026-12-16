@@ -93,7 +93,7 @@ export function FilmsPage() {
 						<textarea readOnly value={prompt} aria-label="Your prompt" className="mt-4 h-56 w-full resize-none rounded-lg bg-background/15 p-4 font-mono text-base leading-snug text-inherit outline-none focus-visible:ring-2 focus-visible:ring-ring" />
 						<div className="mt-4 flex flex-wrap gap-2">
 							<CopyButton text={prompt} label="Copy prompt" done="Prompt copied" variant="default" size="lg" />
-							<a href={filmTwo} className="press inline-flex h-12 items-center rounded-lg bg-background px-6 text-base font-medium text-foreground hover:bg-tile-2">Preview film two with my product</a>
+							<a href={filmTwo} className="press inline-flex h-9 items-center rounded-lg bg-background px-3.5 text-[13px] font-medium text-foreground hover:bg-tile-2">Preview film two with my product</a>
 						</div>
 						<ol className="mt-6 grid gap-2 text-base sm:grid-cols-3">
 							<li><strong>1. Copy</strong> the prompt.</li>

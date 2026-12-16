@@ -182,7 +182,7 @@ export function ExplorerPage({ slug }: { slug?: string }) {
 						</button>
 						<Sheet open={drawer} onOpenChange={setDrawer}>
 							<SheetTrigger asChild>
-								<button type="button" className="press flex h-10 items-center gap-2 rounded-md bg-background px-3.5 text-base font-medium outline-none hover:bg-tile-2 lg:hidden">
+								<button type="button" className="press flex h-9 items-center gap-2 rounded-md bg-background px-3.5 text-[13px] font-medium outline-none hover:bg-tile-2 lg:hidden">
 									<Icon icon={FilterHorizontalIcon} size={18} /> Filters{activeCount ? <span className="grid min-w-5 place-items-center rounded-full bg-field-1 px-1.5 text-xs text-field-1-ink">{activeCount}</span> : null}
 								</button>
 							</SheetTrigger>
@@ -244,13 +244,13 @@ export function ExplorerPage({ slug }: { slug?: string }) {
 							</ul>
 							{locked ? (
 								<div className="mt-2">
-									<button type="button" onClick={() => openGate("see the whole library")} className="press tile flex h-16 w-full items-center justify-center gap-2 text-lg font-medium hover:bg-tile-2">
+									<button type="button" onClick={() => openGate("see the whole library")} className="press tile flex h-9 w-full items-center justify-center gap-2 text-[13px] font-medium hover:bg-tile-2">
 										Sign in free to see every prompt
 									</button>
 								</div>
 							) : shown < mixed.length ? (
 								<div className="mt-2">
-									<button type="button" onClick={() => setShown((n) => n + PAGE)} className="press tile flex h-16 w-full items-center justify-center gap-2 text-lg font-medium hover:bg-tile-2">
+									<button type="button" onClick={() => setShown((n) => n + PAGE)} className="press tile flex h-9 w-full items-center justify-center gap-2 text-[13px] font-medium hover:bg-tile-2">
 										Show more
 									</button>
 								</div>
@@ -276,7 +276,7 @@ export function ExplorerPage({ slug }: { slug?: string }) {
 									Need ads, engineering formats or film styles?
 								</h2>
 								<p className="mt-3 max-w-[52ch] text-lg">Premium unlocks every ad format for Meta, TikTok and Google, 20 film styles and the full text of every community prompt, from {fromLabel("USD")} a month. Cancel any time.</p>
-								<Link to="/pricing" className="press mt-6 inline-flex h-12 items-center rounded-lg bg-field-2 px-6 text-base font-medium text-field-2-ink hover:opacity-90">
+								<Link to="/pricing" className="press mt-6 inline-flex h-9 items-center rounded-lg bg-field-2 px-3.5 text-[13px] font-medium text-field-2-ink hover:opacity-90">
 									See Premium
 								</Link>
 							</div>
@@ -299,8 +299,8 @@ export function ExplorerPage({ slug }: { slug?: string }) {
 						</h2>
 						<p className="max-w-[52ch] text-lg">Everything here is free. Sign in and subscribe and we send each new prompt and skill the day it lands.</p>
 						<div className="flex flex-wrap gap-2">
-							<Link to="/subscribe" className="press inline-flex h-12 items-center rounded-lg bg-field-2 px-6 text-base font-medium text-field-2-ink hover:opacity-90">Subscribe</Link>
-							<Link to="/login" search={{}} className="press inline-flex h-12 items-center rounded-lg bg-tile-2 px-6 text-base text-foreground hover:bg-muted">Sign in</Link>
+							<Link to="/subscribe" className="press inline-flex h-9 items-center rounded-lg bg-field-2 px-3.5 text-[13px] font-medium text-field-2-ink hover:opacity-90">Subscribe</Link>
+							<Link to="/login" search={{}} className="press inline-flex h-9 items-center rounded-lg bg-tile-2 px-3.5 text-[13px] text-foreground hover:bg-muted">Sign in</Link>
 						</div>
 					</div>
 				</section>

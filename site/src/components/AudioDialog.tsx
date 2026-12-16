@@ -91,7 +91,7 @@ export function AudioDialog({ item, search, list }: { item: AudioItem; search: A
 							<div className="mt-3 flex flex-wrap gap-2">
 								<CopyButton text={claude} label="Copy for Claude Code" done="Copied for Claude Code" />
 								<CopyButton text={`claude mcp add --transport http cizle ${MCP_URL}`} label="Connect command" done="Copied the connect command" />
-								<a href={item.src} download={`${item.slug}.mp3`} className="press inline-flex h-10 items-center gap-2 rounded-lg bg-surface px-4 text-base font-medium hover:bg-tile-2"><Icon icon={Download01Icon} size={16} /> Download</a>
+								<a href={item.src} download={`${item.slug}.mp3`} className="press inline-flex h-9 items-center gap-2 rounded-lg bg-surface px-3.5 text-[13px] font-medium hover:bg-tile-2"><Icon icon={Download01Icon} size={16} /> Download</a>
 							</div>
 						</div>
 

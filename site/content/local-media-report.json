@@ -1,0 +1,93 @@
+{
+ "finishedAt": "2026-12-13T17:34:12.559Z",
+ "host": "all",
+ "attempted": 738,
+ "ok": 722,
+ "failed": {
+  "x-2106605246235762929": {
+   "error": "[twitter] 2106605246235762929: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2106603881904197632/vid/avc1/1920x1080/rrKF8QMwI92yxFO5.mp4",
+   "post": "https://x.com/Kaiyu_AI/status/2106605246235762929"
+  },
+  "x-2107065771658543294": {
+   "error": "[twitter] 2107065771658543294: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2107065301619666945/vid/avc1/1080x1920/anrJUSROrCYrMuem.mp4",
+   "post": "https://x.com/IvySparkleAI/status/2107065771658543294"
+  },
+  "x-2107888264904610173": {
+   "error": "[twitter] 2107888264904610173: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2107888146839220224/vid/avc1/1280x720/hUAEJz8dSwQ-lp6t.mp4",
+   "post": "https://x.com/mdaman010/status/2107888264904610173"
+  },
+  "x-2108108452774207866": {
+   "error": "[twitter] 2108108452774207866: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2108108125031268352/vid/avc1/1920x1080/4hS8u1Upzwutk1Bx.mp4",
+   "post": "https://x.com/mdaman010/status/2108108452774207866"
+  },
+  "x-2104779190277181699": {
+   "error": "[twitter] 2104779190277181699: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2104779046500667393/vid/avc1/1080x1080/cYPgYea1wI5DfQCC.mp4",
+   "post": "https://x.com/mdaman010/status/2104779190277181699"
+  },
+  "x-2102924409124389221": {
+   "error": "[twitter] 2102924409124389221: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2102924270045401088/vid/avc1/1280x720/c1V_GIkV8thXR8ou.mp4?tag=29",
+   "post": "https://x.com/PalashBagchi11/status/2102924409124389221"
+  },
+  "x-2103644352794992798": {
+   "error": "[twitter] 2103644352794992798: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2103644169562710016/vid/avc1/1280x720/1Hv8okRDOslwjBCb.mp4?tag=14",
+   "post": "https://x.com/VanshWTFFF/status/2103644352794992798"
+  },
+  "x-2103667481139441895": {
+   "error": "[twitter] 2103667481139441895: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2103667426126921728/vid/avc1/1280x720/iwDk2sPEby91c7X8.mp4?tag=29",
+   "post": "https://x.com/tak3sh8/status/2103667481139441895"
+  },
+  "x-2102605736002150408": {
+   "error": "[twitter] 2102605736002150408: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2102604366108844032/vid/avc1/1280x720/-hVYVw-fz6DcWhBW.mp4?tag=14",
+   "post": "https://x.com/rainwishyt/status/2102605736002150408"
+  },
+  "x-2102610790725632044": {
+   "error": "[twitter] 2102610790725632044: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2102610670416211968/vid/avc1/1720x1080/dWHpijyb5M_fBdMw.mp4",
+   "post": "https://x.com/gpumaxxer/status/2102610790725632044"
+  },
+  "x-2107870393444729090": {
+   "error": "[twitter] 2107870393444729090: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2107870359928135680/vid/avc1/540x758/zsBIxKwaoVzTr7El.mp4",
+   "post": "https://x.com/HamidoFx1/status/2107870393444729090"
+  },
+  "x-2110233825007845872": {
+   "error": "[twitter] 2110233825007845872: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2110233316104224768/vid/avc1/1080x1920/GYWO0TiQAYp7YPGO.mp4",
+   "post": "https://x.com/bytwize/status/2110233825007845872"
+  },
+  "x-2103171975220781332": {
+   "error": "[twitter] 2103171975220781332: No video could be found in this tweet",
+   "video": "https://video.twimg.com/amplify_video/2103171661277085696/vid/avc1/1920x1080/J5m_48QC7dGvL-5I.mp4?tag=29",
+   "post": "https://x.com/samspike_/status/2103171975220781332"
+  },
+  "x-2103873843454754818": {
+   "error": "[twitter] 2103873843454754818: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2103873745802915840/vid/avc1/1920x1080/Qb0NTn6cRUaFhqG6.mp4?tag=29",
+   "post": "https://x.com/_deepakss_/status/2103873843454754818"
+  },
+  "x-2104107285714973020": {
+   "error": "[twitter] 2104107285714973020: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2104106980650766336/vid/avc1/1920x1080/Jtd1Zxmo7Pc_S593.mp4?tag=29",
+   "post": "https://x.com/mdaman010/status/2104107285714973020"
+  },
+  "x-2106844032878227864": {
+   "error": "[twitter] 2106844032878227864: Suspended",
+   "video": "https://video.twimg.com/amplify_video/2106843742464540672/vid/avc1/2302x1274/KP60wYgW3wpXmlzw.mp4?tag=29",
+   "post": "https://x.com/mdaman010/status/2106844032878227864"
+  }
+ },
+ "viaYtDlp": 0,
+ "downloadedBytes": 6120042641,
+ "storedBytes": 1924404211,
+ "storedInManifest": 2167,
+ "minutes": 38.06
+}

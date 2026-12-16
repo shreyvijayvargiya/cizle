@@ -18,7 +18,7 @@ export function FaqPage() {
 					<p className="reveal mt-6 max-w-[34ch] text-lg" style={{ ["--i" as string]: 1 }}>
 						Everything about cizle prompts, skills and the MCP. Something missing? <Link to="/contact" className="underline decoration-field-1 decoration-2 underline-offset-4">Ask us</Link>.
 					</p>
-					<Link to="/contact" className="press reveal mt-6 inline-flex h-12 items-center rounded-lg bg-primary px-6 text-base font-medium text-primary-foreground hover:bg-primary/85" style={{ ["--i" as string]: 2 }}>
+					<Link to="/contact" className="press reveal mt-6 inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary/85" style={{ ["--i" as string]: 2 }}>
 						Ask a question
 					</Link>
 				</div>

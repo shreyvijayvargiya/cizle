@@ -18,9 +18,11 @@ import { SubscribePage } from "@/pages/Subscribe";
 import { SearchPage } from "@/pages/Search";
 import { ExploreRoute } from "@/pages/Explore";
 import { SavedPage } from "@/pages/Saved";
+import { DeckPage } from "@/pages/Deck";
 import { AudioPage } from "@/pages/Audio";
 import { SettingsPage } from "@/pages/Settings";
 import { ReversePage } from "@/pages/Reverse";
+import { ProPackPage, ProPage } from "@/pages/Pro";
 import type { Filters } from "@/lib/data";
 import type { GalleryFilters } from "@/lib/gallery";
 
@@ -44,6 +46,7 @@ const galleryFilters = (s: Record<string, unknown>): GalleryFilters => ({ from: 
 const gallery = createRoute({ getParentRoute: () => root, path: "/gallery", validateSearch: galleryFilters, component: GalleryPage });
 
 const audioFilters = (s: Record<string, unknown>) => ({ q: str(s.q), kind: str(s.kind), length: str(s.length), tag: str(s.tag), license: str(s.license), version: str(s.version), sort: str(s.sort) });
+const deck = createRoute({ getParentRoute: () => root, path: "/deck", validateSearch: (s: Record<string, unknown>): { all?: string } => ({ all: s.all != null && s.all !== false ? String(s.all) : undefined }), component: DeckPage });
 const audio = createRoute({ getParentRoute: () => root, path: "/audio", validateSearch: audioFilters, component: () => <AudioPage /> });
 const audioClip = createRoute({ getParentRoute: () => root, path: "/audio/$slug", validateSearch: audioFilters, component: function AudioClipRoute() { const { slug } = useParams({ from: "/audio/$slug" }); return <AudioPage slug={slug} />; } });
 
@@ -60,6 +63,8 @@ const launch = createRoute({ getParentRoute: () => root, path: "/launch", compon
 const login = createRoute({ getParentRoute: () => root, path: "/login", component: LoginPage, validateSearch: (s: Record<string, unknown>): { next?: string } => ({ next: str(s.next) }) });
 const settings = createRoute({ getParentRoute: () => root, path: "/settings", component: SettingsPage, validateSearch: (s: Record<string, unknown>): { payment?: string; status?: string } => ({ payment: str(s.payment), status: str(s.status) }) });
 
+const proPack = createRoute({ getParentRoute: () => root, path: "/pro/$slug", component: function ProPackRoute() { const { slug } = useParams({ from: "/pro/$slug" }); return <ProPackPage slug={slug} />; } });
+
 const tree = root.addChildren([
 	home,
 	skill,
@@ -68,6 +73,7 @@ const tree = root.addChildren([
 	videos,
 	audio,
 	audioClip,
+	deck,
 	prompt,
 	launch,
 	r("/sources", CreatorsPage),
@@ -80,6 +86,8 @@ const tree = root.addChildren([
 	r("/films", FilmsPage),
 	r("/connect", ConnectPage),
 	r("/pricing", PricingPage),
+	r("/pro", ProPage),
+	proPack,
 	r("/faq", FaqPage),
 	r("/contact", ContactPage),
 	...(BLOG ? [r("/blog", BlogPage), post] : []),

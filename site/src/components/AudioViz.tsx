@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { engine } from "@/lib/audio";
 import { clsx, themeById } from "@/lib/audioTheme";
+import { isLand } from "@/lib/landMask";
 
 /**
  * What every picture is drawn from: 64 frequency bands (0..1), the peak of each band (falls slowly), 128 waveform samples (-1..1), the overall level,
@@ -121,26 +122,80 @@ const ribbons: Draw = (c, w, h, d, pal) => {
 		c.strokeStyle = ramp(pal, r / rows); c.lineWidth = 1.8; c.lineJoin = "round"; c.stroke();
 	}
 };
+/* the globe: a Fibonacci sphere of dots, kept where there is land (Natural Earth, 1 degree mask). Land rises with the sound around the world, pings leave cities on each kick. */
+type GPoint = { lat: number; lon: number; sinLat: number; cosLat: number; land: boolean };
+let GLOBE: GPoint[] | null = null;
+const globePoints = () => (GLOBE ||= Array.from({ length: 3400 }, (_, k) => {
+	const n = 3400, y = 1 - (2 * (k + 0.5)) / n, lat = Math.asin(y) * (180 / Math.PI), lon = ((k * 137.50776405) % 360) - 180; // golden-angle spiral
+	return { lat, lon, sinLat: y, cosLat: Math.sqrt(1 - y * y), land: Boolean(isLand(lat, lon)) };
+}));
+const CITIES: [number, number][] = [[40.7, -74], [51.5, -0.1], [28.6, 77.2], [35.7, 139.7], [-23.5, -46.6], [-33.9, 151.2], [-1.3, 36.8], [31.2, 121.5]];
 const sphere: Draw = (c, w, h, d, pal, st) => {
-	const cx = w / 2, cy = h / 2, R = Math.min(w, h) * (0.27 + d.beat * 0.02), lat = 14, lon = 28;
-	st.ry = (st.ry || 0) + 0.006 + d.level * 0.02;
-	const rx = 0.38 + Math.sin(st.ry * 0.4) * 0.12;
-	const pt = (i: number, j: number) => {
-		const th = (i / lat) * Math.PI, ph = (j / lon) * TAU + st.ry;
-		const v = d.bands[Math.floor((j / lon) * 44)] * 0.5 * Math.sin(th) + d.bass * 0.12;
-		const r = R * (1 + v);
-		const x = r * Math.sin(th) * Math.cos(ph), y = r * Math.cos(th), z = r * Math.sin(th) * Math.sin(ph);
-		const y2 = y * Math.cos(rx) - z * Math.sin(rx), z2 = y * Math.sin(rx) + z * Math.cos(rx), p = 1 / (1 - z2 / (R * 4.5));
-		return [cx + x * p, cy + y2 * p, z2 / R, v] as const;
+	const cx = w / 2, cy = h / 2, R = Math.min(w, h) * (0.3 + d.beat * 0.012), tilt = 0.42;
+	st.rot = (st.rot ?? 1.6) + 0.004 + d.level * 0.016;
+	const sT = Math.sin(tilt), cT = Math.cos(tilt);
+	// atmosphere and the dark ocean disc
+	const glow = c.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * (1.5 + d.bass * 0.25)); glow.addColorStop(0, a(pal[0], 0.55 + d.beat * 0.25)); glow.addColorStop(0.45, a(pal[2], 0.18)); glow.addColorStop(1, a(pal[2], 0));
+	c.fillStyle = glow; c.beginPath(); c.arc(cx, cy, R * 1.6, 0, TAU); c.fill();
+	const sea = c.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R); sea.addColorStop(0, a(pal[1], 0.34)); sea.addColorStop(1, "rgba(0,0,12,0.55)");
+	c.fillStyle = sea; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
+	const small = Math.min(w, h) / 330;
+	const place = (lat: number, lonDeg: number, out: number) => {
+		const la = lat * (Math.PI / 180), lo = lonDeg * (Math.PI / 180) + st.rot, cl = Math.cos(la);
+		const x = cl * Math.sin(lo), y = Math.sin(la), z = cl * Math.cos(lo);
+		const y2 = y * cT - z * sT, z2 = y * sT + z * cT, r = R * out, p = 1 / (1 - (z2 * R) / (R * 6));
+		return [cx + x * r * p, cy - y2 * r * p, z2] as const;
 	};
-	const grid: (readonly [number, number, number, number])[][] = [];
-	for (let i = 0; i <= lat; i++) { grid.push([]); for (let j = 0; j < lon; j++) grid[i].push(pt(i, j)); }
-	c.lineWidth = 1;
-	for (let i = 1; i < lat; i++) for (let j = 0; j < lon; j++) {
-		const p = grid[i][j], q = grid[i][(j + 1) % lon], s = grid[i + 1][j];
-		c.strokeStyle = a(ramp(pal, i / lat), 0.12 + 0.5 * ((p[2] + 1) / 2)); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.moveTo(p[0], p[1]); c.lineTo(s[0], s[1]); c.stroke();
+	const front: { x: number; y: number; z: number; land: boolean; v: number; lat: number }[] = [];
+	for (const g of globePoints()) {
+		const v = g.land ? d.bands[Math.floor(((g.lon + 180) / 360) * 46)] : 0;
+		const [x, y, z] = place(g.lat, g.lon, 1 + v * 0.1);
+		if (z > -0.04) front.push({ x, y, z, land: g.land, v, lat: g.lat });
 	}
-	for (let i = 1; i < lat; i++) for (let j = 0; j < lon; j++) { const p = grid[i][j]; c.fillStyle = a(mix(ramp(pal, i / lat), pal[3], p[3] * 2), 0.4 + 0.6 * ((p[2] + 1) / 2)); c.beginPath(); c.arc(p[0], p[1], Math.max(0.9, (1.1 + p[3] * 4.5) * Math.min(w, h) / 300), 0, TAU); c.fill(); }
+	for (const q of front) {
+		const lit = Math.max(0, Math.min(1, (q.z + 0.1) / 1.1));
+		if (q.land) {
+			const col = mix(pal[0], pal[1], (q.lat + 90) / 180);
+			c.fillStyle = a(mix(col, pal[3], q.v * 1.6), 0.3 + 0.7 * lit);
+			c.beginPath(); c.arc(q.x, q.y, Math.max(0.7, (0.95 + q.v * 2.6) * small * (0.6 + lit * 0.6)), 0, TAU); c.fill();
+		} else if (lit > 0.15) { c.fillStyle = a(pal[2], 0.1 + 0.16 * lit); c.beginPath(); c.arc(q.x, q.y, Math.max(0.5, 0.55 * small), 0, TAU); c.fill(); }
+	}
+	// pings leave a city on each kick and spread over the surface
+	const pings: { k: number; t: number }[] = (st.pings ||= []);
+	if (d.beat > 0.85 && (st.lastBeat || 0) < 0.85) pings.push({ k: Math.floor(Math.random() * CITIES.length), t: 0 });
+	st.lastBeat = d.beat;
+	for (let k = pings.length - 1; k >= 0; k--) {
+		const pg = pings[k]; pg.t += 0.016;
+		if (pg.t > 1) { pings.splice(k, 1); continue; }
+		const [x, y, z] = place(CITIES[pg.k][0], CITIES[pg.k][1], 1);
+		if (z <= 0.05) continue;
+		c.strokeStyle = a(pal[3], (1 - pg.t) * 0.9); c.lineWidth = 1.6; c.beginPath(); c.ellipse(x, y, R * 0.28 * pg.t * (0.3 + z), R * 0.28 * pg.t * (0.3 + z) * (0.45 + 0.55 * z), 0, 0, TAU); c.stroke();
+	}
+	for (const [la, lo] of CITIES) { const [x, y, z] = place(la, lo, 1.02); if (z > 0.05) { c.fillStyle = pal[3]; c.shadowColor = pal[3]; c.shadowBlur = 10; c.beginPath(); c.arc(x, y, 2.2 * small * (0.7 + z * 0.5), 0, TAU); c.fill(); c.shadowBlur = 0; } }
+	// rim light
+	const rim = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R); rim.addColorStop(0, a(pal[3], 0.9)); rim.addColorStop(0.5, a(pal[0], 0.15)); rim.addColorStop(1, a(pal[1], 0.7));
+	c.strokeStyle = rim; c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.stroke();
+};
+/** 2D: layers of petals that breathe with the bands and turn against each other, like a spirograph flower */
+const petals: Draw = (c, w, h, d, pal, st) => {
+	const cx = w / 2, cy = h / 2, m = Math.min(w, h) * 0.46;
+	st.t = (st.t || 0) + 0.004 + d.level * 0.012;
+	c.globalCompositeOperation = "lighter";
+	for (let L = 5; L >= 0; L--) {
+		const n = 6 + L * 2, v = d.bands[L * 7 + 2], len = m * (0.3 + L * 0.13) * (1 + v * 0.55 + d.beat * 0.06), wid = len * (0.34 + v * 0.15), rot = st.t * (L % 2 ? 1 : -1) * (1 + L * 0.2);
+		const col = ramp(pal, L / 5);
+		for (let k = 0; k < n; k++) {
+			const ang = (k / n) * TAU + rot, ca = Math.cos(ang), sa = Math.sin(ang);
+			c.save(); c.translate(cx, cy); c.rotate(ang); c.beginPath(); c.moveTo(0, 0);
+			c.bezierCurveTo(len * 0.25, -wid, len * 0.8, -wid * 0.9, len, 0); c.bezierCurveTo(len * 0.8, wid * 0.9, len * 0.25, wid, 0, 0); c.closePath();
+			const g = c.createLinearGradient(0, 0, len, 0); g.addColorStop(0, a(col, 0.02)); g.addColorStop(1, a(col, 0.2)); c.fillStyle = g; c.fill();
+			c.strokeStyle = a(mix(col, pal[3], 0.3), 0.7); c.lineWidth = 1.4; c.stroke(); c.restore();
+			void ca; void sa;
+		}
+	}
+	c.globalCompositeOperation = "source-over";
+	const core = c.createRadialGradient(cx, cy, 0, cx, cy, m * 0.16); core.addColorStop(0, pal[3]); core.addColorStop(1, a(pal[0], 0));
+	c.fillStyle = core; c.beginPath(); c.arc(cx, cy, m * (0.12 + d.beat * 0.05), 0, TAU); c.fill();
 };
 const orbit: Draw = (c, w, h, d, pal, st) => {
 	const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.34, n = 110;
@@ -167,9 +222,10 @@ export const VIZ: { id: string; name: string; dim: "2D" | "3D"; draw: Draw; trai
 	{ id: "radial", name: "Radial", dim: "2D", draw: radial, icon: svg(<><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></>) },
 	{ id: "blob", name: "Blob", dim: "2D", draw: blob, trail: 0.35, icon: svg(<path d="M6 8c2-4 8-4 11-1 3 3 3 8 0 11-3 3-9 2-11-1-2-3-2-6 0-9z" />) },
 	{ id: "rings", name: "Rings", dim: "2D", draw: rings, icon: svg(<><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="10" /></>) },
+	{ id: "petals", name: "Petals", dim: "2D", draw: petals, icon: svg(<><path d="M12 12c-3-2-3-7 0-9 3 2 3 7 0 9zM12 12c2-3 7-3 9 0-2 3-7 3-9 0zM12 12c3 2 3 7 0 9-3-2-3-7 0-9zM12 12c-2 3-7 3-9 0 2-3 7-3 9 0z" /></>) },
 	{ id: "dots", name: "Matrix", dim: "2D", draw: dots, icon: svg(<path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" strokeWidth="3" />) },
 	{ id: "ribbons", name: "Ribbons", dim: "3D", draw: ribbons, icon: svg(<><path d="M3 8c3-4 5 4 9 0s6 2 9-1M3 14c3-4 5 4 9 0s6 2 9-1M3 20c3-4 5 4 9 0s6 2 9-1" /></>) },
-	{ id: "sphere", name: "Sphere", dim: "3D", draw: sphere, trail: 0.4, icon: svg(<><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></>) },
+	{ id: "sphere", name: "Globe", dim: "3D", draw: sphere, icon: svg(<><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></>) },
 	{ id: "orbit", name: "Orbit", dim: "3D", draw: orbit, trail: 0.25, icon: svg(<><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><circle cx="20" cy="8" r="1.2" fill="currentColor" /></>) },
 ];
 export const vizFor = (id: string) => VIZ[[...id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % VIZ.length].id;

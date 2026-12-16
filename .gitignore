@@ -82,3 +82,8 @@ audio/v1/*.log
 
 # built pack zip (regenerate with scripts/build-saas-video-pack.py)
 collections/*.zip
+
+# pro packs: zips are rebuilt by scripts/build-pro-packs.py; full prompt text for the dev server stays out of the build
+content/cizle-pro-purchase/_zips/
+content/cizle-pro-purchase/selection.json
+site/dev-private/

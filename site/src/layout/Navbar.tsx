@@ -78,21 +78,21 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 	const isActive = (to: string) => (to === "/" ? path === "/" || path.startsWith("/skills") : path === to || path.startsWith(`${to}/`));
 	// The top row is itself a row of tiles: the mark, the links, the tools, the one action. Glass: content scrolls under, no line.
 	return (
-		<header className="board glass sticky top-0 z-40 pt-3 pb-2">
-			<div className="board-w flex h-[60px] items-stretch gap-2">
-				<Link to="/" aria-label="cizle home: shuffle the videos" onClick={() => (requestShuffle(), window.scrollTo({ top: 0, behavior: "smooth" }))} className="press reveal flex shrink-0 items-center rounded-lg bg-surface px-3.5 outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-4">
-					<Logo className="[&_svg]:h-[28px]" />
+		<header className="board glass sticky top-0 z-40 pt-2 pb-1.5">
+			<div className="board-w flex h-9 items-stretch gap-1.5">
+				<Link to="/" aria-label="cizle home: shuffle the videos" onClick={() => (requestShuffle(), window.scrollTo({ top: 0, behavior: "smooth" }))} className="press reveal flex shrink-0 items-center rounded-lg bg-surface px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-4">
+					<Logo className="[&_svg]:h-[20px]" />
 				</Link>
 				<nav aria-label="Main" className="reveal hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-lg bg-surface px-2 [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden" style={{ ["--i" as string]: 1 }}>
 					{NAV.map((n) => (
-						<Link key={n.to} to={n.to} className={cn("press rounded-md px-3.5 py-2 text-base text-foreground transition-colors hover:bg-tile-2", isActive(n.to) && "bg-field-1 font-medium text-field-1-ink hover:bg-field-1")}>
+						<Link key={n.to} to={n.to} className={cn("press rounded-md px-3 py-1 text-[13px] text-foreground transition-colors hover:bg-tile-2", isActive(n.to) && "bg-field-1 font-medium text-field-1-ink hover:bg-field-1")}>
 							{n.label}
 						</Link>
 					))}
 				</nav>
 				<div className="ml-auto flex items-stretch gap-2 lg:ml-0">
-					<button type="button" onClick={onSearch} style={{ ["--i" as string]: 2 }} className="press reveal flex w-[60px] items-center justify-center gap-2 rounded-lg bg-surface px-4 text-base text-foreground transition-colors hover:bg-tile-2 md:w-40 md:justify-start lg:w-60" aria-label="Search skills and prompts">
-						<Icon icon={Search01Icon} size={18} />
+					<button type="button" onClick={onSearch} style={{ ["--i" as string]: 2 }} className="press reveal flex w-9 items-center justify-center gap-2 rounded-lg bg-surface px-3 text-[13px] text-foreground transition-colors hover:bg-tile-2 md:w-36 md:justify-start lg:w-60" aria-label="Search skills and prompts">
+						<Icon icon={Search01Icon} size={16} />
 						<span className="hidden flex-1 text-left md:inline">Search</span>
 						<Kbd className="hidden lg:inline-flex">⌘K</Kbd>
 					</button>
@@ -102,7 +102,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 					{!ready ? null : user ? (
 						<>
 							{!isPro && PREMIUM ? (
-								<Link to="/pricing" className="press hidden items-center rounded-lg bg-field-1 px-5 text-base font-medium text-field-1-ink transition-colors hover:bg-field-1/85 sm:flex">
+								<Link to="/pricing" className="press hidden items-center rounded-lg bg-field-1 px-3.5 text-[13px] font-medium text-field-1-ink transition-colors hover:bg-field-1/85 sm:flex">
 									Get Premium
 								</Link>
 							) : null}
@@ -112,18 +112,18 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 						</>
 					) : (
 						<>
-							<Link to="/saved" aria-label="Saved" title="Saved" className="press hidden items-center rounded-lg bg-surface px-4 text-foreground transition-colors hover:bg-tile-2 lg:flex">
-								<Icon icon={Bookmark01Icon} size={18} />
+							<Link to="/saved" aria-label="Saved" title="Saved" className="press hidden items-center rounded-lg bg-surface px-3 text-foreground transition-colors hover:bg-tile-2 lg:flex">
+								<Icon icon={Bookmark01Icon} size={16} />
 							</Link>
-							<Link to="/login" search={{}} className="press hidden items-center rounded-lg bg-surface px-5 text-base text-foreground transition-colors hover:bg-tile-2 lg:flex">
+							<Link to="/login" search={{}} className="press hidden items-center rounded-lg bg-surface px-3.5 text-[13px] text-foreground transition-colors hover:bg-tile-2 lg:flex">
 								Sign in
 							</Link>
 							{PREMIUM ? (
-								<Link to="/pricing" className="press hidden items-center rounded-lg bg-field-1 px-5 text-base font-medium text-field-1-ink transition-colors hover:bg-field-1/85 sm:flex">
+								<Link to="/pricing" className="press hidden items-center rounded-lg bg-field-1 px-3.5 text-[13px] font-medium text-field-1-ink transition-colors hover:bg-field-1/85 sm:flex">
 									Get Premium
 								</Link>
 							) : (
-								<Link to="/subscribe" className="press hidden items-center rounded-lg bg-field-1 px-5 text-base font-medium text-field-1-ink transition-colors hover:bg-field-1/85 sm:flex">
+								<Link to="/subscribe" className="press hidden items-center rounded-lg bg-field-1 px-3.5 text-[13px] font-medium text-field-1-ink transition-colors hover:bg-field-1/85 sm:flex">
 									Subscribe
 								</Link>
 							)}
@@ -131,8 +131,8 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 					)}
 					<Sheet>
 						<SheetTrigger asChild>
-							<button type="button" className="press flex w-[60px] items-center justify-center rounded-lg bg-surface text-foreground lg:hidden" aria-label="Open menu">
-								<Icon icon={Menu01Icon} size={22} />
+							<button type="button" className="press flex w-9 items-center justify-center rounded-lg bg-surface text-foreground lg:hidden" aria-label="Open menu">
+								<Icon icon={Menu01Icon} size={18} />
 							</button>
 						</SheetTrigger>
 						<SheetContent title="Menu">

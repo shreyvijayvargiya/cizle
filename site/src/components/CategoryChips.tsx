@@ -50,7 +50,7 @@ export const categoryIcon = (c: string): IconSvgElement => META[c]?.[1] ?? Spark
 
 /** Every category as a chip, in one wrapping row. Click one to filter, click it again (or "All") to clear. */
 export function CategoryChips({ categories, counts, value, onChange, total }: { categories: string[]; counts: Record<string, number>; value: string; onChange: (c: string) => void; total: number }) {
-	const chip = "press inline-flex h-11 items-center gap-2 rounded-lg px-4 text-base font-medium transition-colors";
+	const chip = "press inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium transition-colors";
 	return (
 		<div role="group" aria-label="Categories" className="mt-2 flex flex-wrap gap-2">
 			<button type="button" aria-pressed={!value} onClick={() => onChange("")} className={`${chip} ${!value ? "bg-primary text-primary-foreground" : "bg-surface hover:bg-tile-2"}`}>

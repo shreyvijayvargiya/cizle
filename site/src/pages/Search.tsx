@@ -125,7 +125,7 @@ export function SearchPage() {
 								))}
 							</ul>
 							{shown < entries.length ? (
-								<button type="button" onClick={() => setShown((n) => n + PAGE)} className="press tile mt-2 flex h-16 w-full items-center justify-center gap-2 text-lg font-medium hover:bg-tile-2">
+								<button type="button" onClick={() => setShown((n) => n + PAGE)} className="press tile mt-2 flex h-9 w-full items-center justify-center gap-2 text-[13px] font-medium hover:bg-tile-2">
 									Show more
 								</button>
 							) : null}

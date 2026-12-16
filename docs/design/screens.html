@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cizle design board: desktop, tablet, mobile</title>
+<style>
+/* Tokens copied from site/src/index.css (light). Dark values are in DESIGN.md. */
+:root{
+	--background:#fff;--surface:#f4f4f4;--tile-2:#e8e8e8;--foreground:#111;--muted-foreground:#595959;--input:#c9c9c9;
+	--primary:#18181b;--field-1:#18181b;--field-1-ink:#fff;--field-3:#dcdcdc;--radius-tile:14px;--gap:8px;--margin:16px;
+	--shadow-3:0 4px 8px rgb(0 0 0/.06),0 24px 64px -12px rgb(0 0 0/.32);
+	--font:"Stack Sans Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d9d9;color:var(--foreground);font:15px/1.5 var(--font)}
+.page{max-width:1500px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:34px;font-weight:400;letter-spacing:-.03em;margin:0 0 6px}
+.lead{color:var(--muted-foreground);max-width:70ch;margin:0 0 28px}
+h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:44px 0 4px}
+.note{color:var(--muted-foreground);max-width:90ch;margin:0 0 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.cap{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground);margin:0 0 8px}
+.dev{position:relative;border-radius:12px;box-shadow:0 10px 30px -10px rgb(0 0 0/.35);overflow:hidden;background:#fff;outline:6px solid #111}
+.dev.m{border-radius:22px}
+.scr{position:absolute;inset:0 auto auto 0;transform-origin:0 0;background:var(--background);overflow:hidden}
+
+/* ---- the real theme classes, reduced ---- */
+.tile{background:var(--surface);border-radius:var(--radius-tile)}
+.tile-accent{background:var(--field-1);color:var(--field-1-ink);border-radius:var(--radius-tile)}
+.bar{display:flex;gap:6px;padding:8px var(--margin) 6px;height:52px;align-items:stretch}
+.bar>*{background:var(--surface);border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:13px;gap:8px;white-space:nowrap}
+.bar .logo{font-weight:700;letter-spacing:-.03em}
+.bar nav{flex:1;gap:14px;overflow:hidden}
+.bar nav b{background:var(--field-1);color:#fff;padding:3px 10px;border-radius:6px;font-weight:500}
+.bar .sp{flex:1;background:none}
+.bar .btn{background:var(--field-1);color:#fff;font-weight:500}
+.bar .ic{width:36px;justify-content:center;padding:0}
+.h1{font-size:60px;font-weight:300;letter-spacing:-.04em;line-height:.95;margin:0}
+.chips{display:flex;gap:6px;padding:0 var(--margin);overflow:hidden;white-space:nowrap}
+.chip{background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px}
+.chip.on{background:var(--field-1);color:#fff}
+.grid{display:grid;gap:var(--gap);padding:0 var(--margin)}
+.v{border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b))}
+.v:after{content:"";position:absolute;left:10px;bottom:10px;width:22px;height:22px;border-radius:50%;background:rgb(255 255 255/.85)}
+.v i{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgb(0 0 0/.45)}
+.blur{filter:blur(7px) saturate(.7);opacity:.8}
+.btn1{background:var(--field-1);color:#fff;border-radius:8px;padding:0 16px;height:36px;display:inline-flex;align-items:center;font-size:13px;font-weight:500}
+.btn2{background:var(--surface);border-radius:8px;padding:0 14px;height:36px;display:inline-flex;align-items:center;font-size:13px}
+.hero{margin:0 var(--margin);border-radius:var(--radius-tile);position:relative;overflow:hidden;background:linear-gradient(160deg,#c97c1a,#3b2a12 70%)}
+.hero .in{position:absolute;inset:0;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.hero .btn1{background:#fff;color:#111}
+.hero .btn2{background:rgb(255 255 255/.22);color:#fff}
+.pbar{background:rgb(0 0 0/.55);border-radius:12px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.field{background:#fff;border:1px solid var(--input);border-radius:8px;height:36px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--muted-foreground);gap:8px}
+.dim{position:absolute;inset:0;background:rgb(0 0 0/.55);backdrop-filter:blur(3px)}
+.dlg{position:absolute;background:#fff;box-shadow:var(--shadow-3);overflow:hidden}
+.sticky{position:absolute;left:0;right:0;bottom:0;background:rgb(255 255 255/.92);backdrop-filter:blur(8px);padding:10px 16px calc(10px + 14px);display:flex;gap:8px}
+.sticky .btn1{flex:1;justify-content:center;height:44px}
+.sticky .btn2{height:44px;width:48px;justify-content:center;padding:0}
+.pre{background:var(--surface);border-radius:12px;padding:12px;font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#333}
+.tag{display:inline-block;background:var(--surface);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:4px}
+.lock{background:var(--surface);border-radius:var(--radius-tile);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0;font-size:13px;color:var(--muted-foreground)}
+.legend b{color:var(--foreground);font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>cizle design board</h1>
+<p class="lead">Same tokens, same shadcn components, same Hugeicons. This board only fixes layout, behaviour and sizes per device. Frames use the real token values from <code>site/src/index.css</code>. Gradient tiles stand in for demo videos.</p>
+
+<div id="board"></div>
+</div>
+
+<script>
+const hues=[["#d97706","#1f2937"],["#2563eb","#0f172a"],["#16a34a","#052e16"],["#db2777","#2e1065"],["#0891b2","#082f49"],["#9333ea","#1e1b4b"],["#ea580c","#431407"],["#4b5563","#111827"]];
+const tile=(i,h)=>{const [a,b]=hues[i%hues.length];return `<div class="v" style="--a:${a};--b:${b};height:${h}px"><i></i></div>`};
+const heights=[150,190,130,170,200,140,180,160,150,210,130,170];
+const grid=(cols,n,hs)=>`<div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:n},(_,i)=>tile(i,hs?hs[i%hs.length]:heights[i%heights.length])).join("")}</div>`;
+const chips=(n)=>`<div class="chips">${["All","Video","Motion graphics","Explainers","3D","Cinematic","Product demo","Ads","Education"].slice(0,n).map((c,i)=>`<span class="chip ${i==0?"on":""}">${c}</span>`).join("")}</div>`;
+const barD=`<div class="bar"><div class="logo">cizle</div><nav><b>Skills</b>Gallery Videos Images Audio MCP Docs Learn</nav><div style="width:200px;color:#595959">Search <span style="margin-left:auto">⌘K</span></div><div class="ic">◐</div><div>Sign in</div><div class="btn">Subscribe</div></div>`;
+const barT=`<div class="bar"><div class="logo">cizle</div><div class="sp"></div><div class="ic">⌕</div><div class="ic">☰</div></div>`;
+const barM=barT;
+
+function frame(kind,W,H,s,html){
+	return `<div><div class="cap">${kind} ${W}×${H}</div><div class="dev ${kind==="Mobile"?"m":""}" style="width:${W*s}px;height:${H*s}px"><div class="scr" style="width:${W}px;height:${H}px;transform:scale(${s})">${html}</div></div></div>`;
+}
+const section=(title,note,frames,legend)=>`<h2>${title}</h2><p class="note">${note}</p><div class="row">${frames}</div>${legend?`<div class="legend">${legend}</div>`:""}`;
+
+/* ---------- 1 HOME ---------- */
+const homeD=`${barD}<div class="hero" style="height:430px"><div class="in"><div class="h1">The prompt<br>library for creators</div><div style="font-size:18px;max-width:34ch">Prompts that already worked, with the video to prove it.</div><div style="display:flex;gap:8px"><span class="btn1">Browse prompts</span><span class="btn2">Get new prompts</span></div><div class="pbar"><span>THE PROMPT BEHIND THIS VIDEO · 1 OF 8<br><b>Chinese-style animation</b></span><span style="display:flex;gap:6px"><span class="btn1">Copy prompt</span><span class="btn2" style="color:#fff;background:rgb(255 255 255/.18)">Open it</span></span></div></div></div><div style="height:14px"></div>${chips(9)}<div style="height:10px"></div>${grid(5,10)}`;
+const homeT=`${barT}<div class="hero" style="height:470px"><div class="in" style="padding:24px"><div class="h1" style="font-size:54px">The prompt<br>library for creators</div><div style="font-size:17px;max-width:30ch">Prompts that already worked, with the video to prove it.</div><div style="display:flex;gap:8px"><span class="btn1">Browse prompts</span><span class="btn2">Get new prompts</span></div><div class="pbar"><span><b>Chinese-style animation</b></span><span class="btn1">Copy prompt</span></div></div></div><div style="height:14px"></div>${chips(5)}<div style="height:10px"></div>${grid(3,6)}`;
+const homeM=`${barM}<div class="hero" style="height:520px"><div class="in" style="padding:18px"><div class="h1" style="font-size:40px">The prompt<br>library for creators</div><div style="font-size:15px">Prompts that already worked, with the video to prove it.</div><div style="display:flex;gap:8px"><span class="btn1">Browse prompts</span></div><div class="pbar"><span><b>Chinese-style animation</b></span><span class="btn1">Copy</span></div></div></div><div style="height:12px"></div>${chips(4)}<div style="height:10px"></div>${grid(2,4)}`;
+
+/* ---------- 2 GALLERY ---------- */
+const rail=`<div style="width:230px;flex:none;padding-left:16px"><div class="tile" style="padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px"><b>Filters</b><div class="field">All languages ⌄</div><div class="field">All tools ⌄</div><div class="field">All topics ⌄</div><div class="field">All countries ⌄</div><div class="field">Random ⌄</div></div></div>`;
+const galD=`${barD}<div style="padding:10px 16px 12px"><div style="font-size:44px;font-weight:300;letter-spacing:-.04em;line-height:1">Prompt gallery</div></div><div style="display:flex;gap:8px"><div style="margin-left:0;display:contents">${rail}</div><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;padding:0 16px 8px"><div class="field" style="flex:1">⌕ Search prompts</div><span class="btn2">Shuffle</span><span class="btn2">Pause videos</span></div>${chips(9)}<div style="height:8px"></div>${grid(4,10)}</div></div>`;
+const galT=`${barT}<div style="padding:8px 16px 10px;font-size:40px;font-weight:300;letter-spacing:-.04em;line-height:1">Prompt gallery</div><div style="display:flex;gap:8px;padding:0 16px 8px"><div class="field" style="flex:1">⌕ Search prompts</div><span class="btn2">Filters · 2</span></div>${chips(6)}<div style="height:8px"></div>${grid(3,9)}`;
+const galM=`${barM}<div style="padding:6px 16px 8px;font-size:34px;font-weight:300;letter-spacing:-.04em;line-height:1">Prompt gallery</div><div style="display:flex;gap:8px;padding:0 16px 8px"><div class="field" style="flex:1;height:44px">⌕ Search prompts</div><span class="btn2" style="height:44px">Filters</span></div>${chips(4)}<div style="height:8px"></div>${grid(2,8)}`;
+
+/* ---------- 3 PROMPT DETAIL ---------- */
+const detailBody=`<div style="font-size:26px;letter-spacing:-.02em;line-height:1.05;margin-bottom:6px">Chinese-style wuxia battle scene</div><div style="font-size:13px;color:#595959;margin-bottom:10px">by @creator · Opus 5.5 · Motion graphics</div><div style="margin-bottom:10px"><span class="tag">3D</span><span class="tag">Cinematic</span></div><div class="pre">Chinese-style animated wuxia battle scene, cinematic action sequence, a bamboo forest at dawn, two swordsmen…<br><br>Camera: slow dolly in. Palette: amber, deep green.</div>`;
+const detD=`${barD}<div style="padding:10px 16px">${grid(5,5)}</div><div class="dim"></div><div class="dlg" style="left:90px;top:50px;right:90px;bottom:50px;border-radius:16px;display:flex"><div style="flex:1.5;background:linear-gradient(160deg,#c97c1a,#3b2a12 70%);position:relative"><div style="position:absolute;left:16px;bottom:16px;width:36px;height:36px;border-radius:50%;background:rgb(255 255 255/.9)"></div></div><div style="flex:1;padding:22px;display:flex;flex-direction:column;gap:10px">${detailBody}<div style="display:flex;gap:8px;margin-top:auto"><span class="btn1" style="flex:1;justify-content:center;height:40px">Copy prompt</span><span class="btn2" style="height:40px">Save</span><span class="btn2" style="height:40px">Share</span></div><div style="font-size:12px;color:#595959">Original post on X ↗ · Creator and want this removed?</div></div></div>`;
+const detT=`${barT}<div style="padding:10px 16px">${grid(3,3)}</div><div class="dim"></div><div class="dlg" style="left:40px;top:60px;right:40px;bottom:60px;border-radius:16px;display:flex;flex-direction:column"><div style="height:340px;background:linear-gradient(160deg,#c97c1a,#3b2a12 70%);position:relative;flex:none"><div style="position:absolute;left:16px;bottom:16px;width:36px;height:36px;border-radius:50%;background:rgb(255 255 255/.9)"></div></div><div style="padding:20px;display:flex;flex-direction:column;gap:8px;flex:1">${detailBody}<div style="display:flex;gap:8px;margin-top:auto"><span class="btn1" style="flex:1;justify-content:center;height:44px">Copy prompt</span><span class="btn2" style="height:44px">Save</span><span class="btn2" style="height:44px">Share</span></div></div></div>`;
+const detM=`<div style="height:100%;position:relative"><div style="height:240px;background:linear-gradient(160deg,#c97c1a,#3b2a12 70%);position:relative"><span class="btn2" style="position:absolute;left:12px;top:12px;width:44px;height:44px;justify-content:center;padding:0;background:rgb(0 0 0/.5);color:#fff;border-radius:50%">✕</span><div style="position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/.9)"></div></div><div style="padding:16px 16px 100px">${detailBody}</div><div class="sticky"><span class="btn1">Copy prompt</span><span class="btn2">♡</span><span class="btn2">↗</span></div></div>`;
+
+/* ---------- 4 GATE ---------- */
+const lockD=`${barD}<div style="padding:10px 16px 12px;font-size:44px;font-weight:300;letter-spacing:-.04em;line-height:1">Prompt gallery</div>${chips(9)}<div style="height:8px"></div><div style="position:relative"><div class="grid" style="grid-template-columns:repeat(4,1fr)">${Array.from({length:4},(_,i)=>tile(i,180)).join("")}${Array.from({length:4},(_,i)=>`<div class="blur">${tile(i+3,180)}</div>`).join("")}</div><div class="lock" style="position:absolute;left:30%;right:30%;top:30%;height:150px;box-shadow:var(--shadow-3);background:#fff"><b style="font-size:17px">See all 2,184 prompts</b><span style="color:#595959">Free account, no card. Takes 10 seconds.</span><span class="btn1">Continue with Google</span></div></div>`;
+const lockM=`${barM}<div style="padding:6px 16px 8px;font-size:34px;font-weight:300;letter-spacing:-.04em;line-height:1">Prompt gallery</div>${chips(4)}<div style="height:8px"></div><div style="position:relative"><div class="grid" style="grid-template-columns:repeat(2,1fr)">${Array.from({length:2},(_,i)=>tile(i,170)).join("")}${Array.from({length:4},(_,i)=>`<div class="blur">${tile(i+3,170)}</div>`).join("")}</div><div class="lock" style="position:absolute;left:24px;right:24px;top:140px;box-shadow:var(--shadow-3);background:#fff;padding:18px"><b style="font-size:18px">See all 2,184 prompts</b><span style="color:#595959">Free account, no card.</span><span class="btn1" style="height:44px;width:100%;justify-content:center">Continue with Google</span></div></div>`;
+
+document.getElementById("board").innerHTML=
+section("1 · Home","Keep the hero (one real demo + the prompt behind it). Wanted change: the first screen on mobile ends on a video tile, not on empty space, and a gallery preview starts straight after the fold.",
+	frame("Desktop",1280,800,.62,homeD)+frame("Tablet",768,1024,.5,homeT)+frame("Mobile",375,812,.6,homeM),
+	"<span><b>Grid:</b> 5 / 3 / 2 columns</span><span><b>Margin:</b> 16px all sizes</span><span><b>Gap:</b> 8px</span><span><b>Touch targets:</b> 44px on tablet and mobile</span>")+
+section("2 · Gallery","Mobbin pattern: a filter rail on desktop, one Filters button on tablet and mobile, category chips always visible. Today mobile stacks six dropdowns above the first video; here the first video is in the first screen.",
+	frame("Desktop",1280,800,.62,galD)+frame("Tablet",768,1024,.5,galT)+frame("Mobile",375,812,.6,galM),
+	"<span><b>Columns:</b> 4 (≥1280 with rail, 5 without) / 3 (768) / 2 (&lt;640)</span><span><b>Filters:</b> rail ≥1280, popover 768–1279, bottom Sheet &lt;768</span>")+
+section("3 · Prompt detail","Video first, then the prompt, then one primary action. Desktop is a two-column dialog, tablet stacks it, mobile is a full-screen sheet with a sticky bottom Copy bar. This URL is also the page people land on from X, so it has to work as a cold landing page.",
+	frame("Desktop",1280,800,.62,detD)+frame("Tablet",768,1024,.5,detT)+frame("Mobile",375,812,.6,detM),
+	"<span><b>Primary:</b> Copy prompt (always one button)</span><span><b>Secondary:</b> Save, Share, open original post</span><span><b>Footer link:</b> creator removal request stays</span>")+
+section("4 · Sign-in wall (changed behaviour)","Today /gallery opens the sign-in modal immediately on a fresh visit (Gallery.tsx line 116). New rule: nobody is stopped on arrival. The wall appears inline after the 24th card, and the modal opens only on an action (Save, Copy beyond the free few, search, Shuffle).",
+	frame("Desktop",1280,800,.62,lockD)+frame("Mobile",375,812,.6,lockM),
+	"<span><b>Free for guests:</b> 24 cards, play every demo</span><span><b>Gate on:</b> Save, 25th+ card, search/filters</span><span><b>Never on:</b> page load</span>");
+</script>
+</body>
+</html>
