@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { HoverScale } from "@/components/HoverScale";
 import learn from "../../content/learn.json";
 import { useHead } from "@/lib/head";
 

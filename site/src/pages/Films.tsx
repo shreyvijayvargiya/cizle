@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CopyButton } from "@/components/CopyButton";
+import { HoverScale } from "@/components/HoverScale";
 import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { useHead } from "@/lib/head";
@@ -51,7 +52,8 @@ export function FilmsPage() {
 				<ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-2 md:grid-cols-2">
 					{FILMS.map((f, i) => (
 						<li key={f.href} className="reveal" style={{ ["--i" as string]: i }}>
-							<a href={f.href} className="lift group flex h-full flex-col overflow-hidden rounded-lg bg-surface outline-none transition-colors hover:bg-tile-2 focus-visible:ring-2 focus-visible:ring-ring">
+							<HoverScale className="h-full">
+							<a href={f.href} className="group flex h-full flex-col overflow-hidden rounded-xl bg-surface outline-none transition-colors hover:bg-tile-2 focus-visible:ring-2 focus-visible:ring-ring">
 								<div className="relative aspect-video overflow-hidden bg-field-2">
 									<img src={f.img} alt={f.alt} loading="lazy" className="size-full object-cover" />
 									<span className="absolute bottom-3 left-3 rounded-lg bg-background px-4 py-2 text-base font-medium">Play with sound</span>
@@ -62,6 +64,7 @@ export function FilmsPage() {
 									<p className="mt-2 text-base">{f.text}</p>
 								</div>
 							</a>
+							</HoverScale>
 						</li>
 					))}
 				</ul>

@@ -23,7 +23,7 @@ const SLIDES: { title: string; body: ReactNode }[] = [
 		title: "Cover",
 		body: (
 			<div className="flex h-full flex-col justify-between">
-				<Logo className="[&_svg]:h-[64px]" />
+				<Logo className="text-[56px]" />
 				<div>
 					<Eyebrow>AI creative production infrastructure</Eyebrow>
 					<H className="mt-8 text-[168px]">Plain words in.<br />Finished media out.</H>

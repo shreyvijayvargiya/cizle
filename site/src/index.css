@@ -3,35 +3,35 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	/* Sheet and biro: a white sheet, a pale grey step for tiles, black ink, one blue for the action. Tiles are separated by tone, never by lines. */
+	/* Notion / shadcn: a white page, black ink, one black action. Dark mode is the same pair, flipped. */
 	--background: #ffffff;
-	--surface: #f4f4f4;
-	--tile-2: #e8e8e8;
-	--foreground: #111111;
-	--muted: #ededed;
-	--muted-foreground: #595959;
-	--border: transparent;
-	--input: #c9c9c9;
-	--primary: #18181b;
+	--surface: #f6f6f6;
+	--tile-2: #ececec;
+	--foreground: #171717;
+	--muted: #f4f4f4;
+	--muted-foreground: #5e5e5e;
+	--border: #e7e7e7;
+	--input: #e3e3e3;
+	--primary: #171717;
 	--primary-foreground: #ffffff;
-	--accent: #e8e8e8;
-	--accent-foreground: #111111;
-	--ring: #71717a;
-	--brand: #18181b;
-	--brand-ink: #18181b;
-	--field-1: #18181b;
+	--accent: #f4f4f4;
+	--accent-foreground: #171717;
+	--ring: #171717;
+	--brand: #171717;
+	--brand-ink: #171717;
+	--field-1: #171717;
 	--field-1-ink: #ffffff;
-	--field-2: #111111;
+	--field-2: #171717;
 	--field-2-ink: #ffffff;
-	--field-3: #dcdcdc;
-	--field-3-ink: #111111;
+	--field-3: #f1f1f1;
+	--field-3-ink: #171717;
 	--success: #1d6b3a;
 	--warning: #8a4b00;
 	--danger: #b3261e;
 	--info: #18181b;
-	--radius-tile: 14px;
-	--gap: 8px;
-	--margin: 16px;
+	--radius-tile: 12px;
+	--gap: 12px;
+	--margin: 20px;
 	/* depth: soft layered shadows, never a hard line */
 	--shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 1px 1px rgb(0 0 0 / .04);
 	--shadow-2: 0 2px 4px rgb(0 0 0 / .05), 0 8px 24px -6px rgb(0 0 0 / .16);
@@ -46,31 +46,31 @@
 	--shadow-1: 0 1px 2px rgb(0 0 0 / .4);
 	--shadow-2: 0 2px 4px rgb(0 0 0 / .3), 0 8px 24px -6px rgb(0 0 0 / .6);
 	--shadow-3: 0 4px 8px rgb(0 0 0 / .35), 0 24px 64px -12px rgb(0 0 0 / .75);
-	--background: #0b0b0c;
-	--surface: #151516;
-	--tile-2: #212123;
-	--foreground: #f2f2f2;
-	--muted: #1b1b1d;
-	--muted-foreground: #a3a3a8;
-	--border: transparent;
-	--input: #3b3b40;
-	--primary: #7c96ff;
-	--primary-foreground: #0b0b0c;
-	--accent: #212123;
-	--accent-foreground: #f2f2f2;
-	--ring: #7c96ff;
-	--brand: #8aa2ff;
-	--brand-ink: #8aa2ff;
-	--field-1: #7c96ff;
-	--field-1-ink: #0b0b0c;
-	--field-2: #f2f2f2;
-	--field-2-ink: #0b0b0c;
-	--field-3: #26262a;
-	--field-3-ink: #f2f2f2;
+	--background: #191919;
+	--surface: #222222;
+	--tile-2: #2c2c2c;
+	--foreground: #f4f4f4;
+	--muted: #242424;
+	--muted-foreground: #a6a6a6;
+	--border: #2e2e2e;
+	--input: #3a3a3a;
+	--primary: #f4f4f4;
+	--primary-foreground: #191919;
+	--accent: #2c2c2c;
+	--accent-foreground: #f4f4f4;
+	--ring: #f4f4f4;
+	--brand: #f4f4f4;
+	--brand-ink: #f4f4f4;
+	--field-1: #f4f4f4;
+	--field-1-ink: #191919;
+	--field-2: #f4f4f4;
+	--field-2-ink: #191919;
+	--field-3: #2a2a2a;
+	--field-3-ink: #f4f4f4;
 	--success: #7ed49d;
 	--warning: #e0a44f;
 	--danger: #f08a80;
-	--info: #8aa2ff;
+	--info: #f4f4f4;
 }
 
 @theme inline {
@@ -144,6 +144,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing:
 .tile-tan { background: var(--field-3); color: var(--field-3-ink); border-radius: var(--radius-tile); }
 .board { padding-inline: var(--margin); }
 .board-w { margin-inline: auto; width: 100%; max-width: none; }
+/* The page sits in the middle 80% on a desktop, the way a Notion doc does. Phones keep a small inset. */
+@media (min-width: 1024px) {
+	:root { --margin: 10vw; }
+}
 @media (min-width: 640px) { .statement { font-size: 1.625rem; } }
 .tabular { font-variant-numeric: tabular-nums; }
 
@@ -195,8 +199,8 @@ html, body, #root { height: auto; min-height: 100%; }
 .js .reveal.in { opacity: 1; transform: none; }
 .press { transition: transform .14s cubic-bezier(.23,1,.32,1), background-color .15s ease, color .15s ease; }
 .press:active { transform: scale(.97); }
-.lift { transition: transform .22s cubic-bezier(.23,1,.32,1), background-color .2s ease; }
-@media (hover: hover) and (pointer: fine) { .lift:hover { transform: translateY(-3px); } } /* hover motion only where there is a hover: touch screens would stick in the lifted state */
+.lift { position: relative; transition: transform .18s cubic-bezier(.23,1,.32,1), background-color .2s ease; }
+@media (hover: hover) and (pointer: fine) { .lift:hover { transform: scale(1.03); z-index: 2; } } /* hover motion only where there is a hover: touch screens would stick in the lifted state */
 @keyframes shutter { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
 .shutter { animation: shutter .9s cubic-bezier(.77,0,.175,1) both; }

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MusicNote01Icon, PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { AudioViz, vizFor } from "@/components/AudioViz";
+import { HoverScale } from "@/components/HoverScale";
 import { Icon } from "@/components/Icon";
 import { engine, fmtTime, KIND_LABEL, useEngine, type AudioFilters, type AudioItem } from "@/lib/audio";
 
@@ -21,8 +22,9 @@ export function AudioCard({ item, search }: { item: AudioItem; search: AudioFilt
 	const mine = s.id === item.id;
 	const on = mine && s.playing;
 	return (
-		<article className="lift card-in group/card relative h-full">
-			<Link to="/audio/$slug" params={{ slug: item.slug }} search={search as never} resetScroll={false} aria-label={`Open ${item.title}`} className="group block h-full overflow-hidden rounded-lg bg-surface outline-none focus-visible:ring-2 focus-visible:ring-ring">
+		<HoverScale className="card-in group/card relative h-full">
+			<article className="relative h-full">
+			<Link to="/audio/$slug" params={{ slug: item.slug }} search={search as never} resetScroll={false} aria-label={`Open ${item.title}`} className="group block h-full overflow-hidden rounded-xl bg-surface outline-none focus-visible:ring-2 focus-visible:ring-ring">
 				<div className="relative aspect-[16/10] overflow-hidden bg-field-3 text-field-3-ink">
 					<AudioViz variant={vizFor(item.id)} live={on} playing={on} seed={item.id} className="p-3" />
 					<span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm"><Icon icon={MusicNote01Icon} size={12} /> {KIND_LABEL[item.kind]}</span>
@@ -35,6 +37,7 @@ export function AudioCard({ item, search }: { item: AudioItem; search: AudioFilt
 				</div>
 			</Link>
 			<div className="absolute bottom-3 left-3"><PlayButton item={item} /></div>
-		</article>
+			</article>
+		</HoverScale>
 	);
 }

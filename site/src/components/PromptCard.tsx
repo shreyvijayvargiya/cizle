@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { HoverScale } from "@/components/HoverScale";
 import { SaveButtons } from "@/components/SaveButtons";
 import { useGate } from "@/lib/gate";
 import { isRtl, languageOf } from "@/lib/languages";
@@ -41,11 +42,13 @@ export function PromptCard({ item, search, inSearch, natural }: { item: GalleryI
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const lp: any = inSearch !== undefined ? { to: "/search", search: { q: inSearch || undefined, p: item.slug } } : { to: "/prompts/$slug", params: { slug: item.slug }, search };
 	return (
-		<article className={`lift card-in group/card relative ${natural ? "" : "h-full"}`}>
-			<Link {...lp} resetScroll={false} onClick={(e) => { if (locked) { e.preventDefault(); openGate("open this prompt"); } }} aria-label={plain(item.title)} className={`group block ${natural ? "" : "h-full"} overflow-hidden rounded-lg bg-surface outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring`}>
-				<Poster item={item} natural={natural} />
-			</Link>
-			<SaveButtons id={`p:${item.id}`} overlay />
-		</article>
+		<HoverScale className={`card-in group/card relative ${natural ? "" : "h-full"}`}>
+			<article className={`relative ${natural ? "" : "h-full"}`}>
+				<Link {...lp} resetScroll={false} onClick={(e) => { if (locked) { e.preventDefault(); openGate("open this prompt"); } }} aria-label={plain(item.title)} className={`group block ${natural ? "" : "h-full"} overflow-hidden rounded-xl bg-surface outline-none focus-visible:ring-2 focus-visible:ring-ring`}>
+					<Poster item={item} natural={natural} />
+				</Link>
+				<SaveButtons id={`p:${item.id}`} overlay />
+			</article>
+		</HoverScale>
 	);
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { ArrowRight01Icon, Download01Icon, LockIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { CopyButton } from "@/components/CopyButton";
+import { HoverScale } from "@/components/HoverScale";
 import { Icon } from "@/components/Icon";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -112,7 +113,8 @@ export function ProPage() {
 function PackTile({ pack, price }: { pack: ProPack; price: number }) {
 	const covers = pack.prompts.slice(0, 4);
 	return (
-		<Link to="/pro/$slug" params={{ slug: pack.slug }} className="lift group flex h-full flex-col overflow-hidden rounded-lg bg-surface outline-none transition-colors hover:bg-tile-2 focus-visible:ring-2 focus-visible:ring-ring">
+		<HoverScale className="h-full">
+		<Link to="/pro/$slug" params={{ slug: pack.slug }} className="group flex h-full flex-col overflow-hidden rounded-xl bg-surface outline-none transition-colors hover:bg-tile-2 focus-visible:ring-2 focus-visible:ring-ring">
 			<div className="grid aspect-video grid-cols-4 gap-px overflow-hidden bg-field-2">
 				{covers.map((c) => (
 					<img key={c.id} src={c.image} alt="" loading="lazy" className="size-full object-cover" />
@@ -128,6 +130,7 @@ function PackTile({ pack, price }: { pack: ProPack; price: number }) {
 				</p>
 			</div>
 		</Link>
+		</HoverScale>
 	);
 }
 
@@ -247,7 +250,8 @@ function PromptCard({ p, owned, full, guestLocked, onSignIn, onBuy, price }: { p
 	const text = owned ? full : p.sample && !guestLocked ? p.text : undefined;
 	const state: "open" | "sign-in" | "locked" = text ? "open" : p.sample && guestLocked ? "sign-in" : "locked";
 	return (
-		<article className="flex h-full flex-col overflow-hidden rounded-lg bg-surface">
+		<HoverScale className="h-full">
+		<article className="flex h-full flex-col overflow-hidden rounded-xl bg-surface">
 			<Demo p={p} />
 			<div className="flex flex-1 flex-col p-5">
 				<p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
@@ -290,6 +294,7 @@ function PromptCard({ p, owned, full, guestLocked, onSignIn, onBuy, price }: { p
 				</p>
 			</div>
 		</article>
+		</HoverScale>
 	);
 }
 
