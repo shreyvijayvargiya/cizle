@@ -34,4 +34,5 @@ const ALL_NAV = [
 	{ to: "/learn", label: "Learn" },
 	{ to: "/blog", label: "Blog" },
 ] as const;
-export const NAV = ALL_NAV.filter((n) => (PREMIUM || (n.to !== "/pricing" && n.to !== "/films")) && (BLOG || n.to !== "/blog"));
+/** MCP, Docs and Learn stay in the nav during local development. Production builds hide them. */
+export const NAV = ALL_NAV.filter((n) => (PREMIUM || (n.to !== "/pricing" && n.to !== "/films")) && (BLOG || n.to !== "/blog") && (import.meta.env.DEV || (n.to !== "/connect" && n.to !== "/docs" && n.to !== "/learn")));
