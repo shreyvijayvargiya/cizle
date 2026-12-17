@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cizle Pro banner, 2000x800 (5:2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Banner for the X article. 2000x800 = 5:2. Keep text inside the left 55% and 60px from the edges so any crop is safe.
+   Render: Chrome headless --screenshot --window-size=2000,800 (see README at the bottom of this file). Tokens: dark theme from site/src/index.css. */
+:root{--bg:#0b0b0c;--surface:#151516;--fg:#f2f2f2;--muted:#a3a3a8;--accent:#7c96ff}
+*{box-sizing:border-box;margin:0}
+html,body{width:2000px;height:800px;background:var(--bg);overflow:hidden}
+body{position:relative;color:var(--fg);font-family:"Stack Sans Text",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+
+/* the wall of demos: three tilted rows that slide against each other */
+.wall{position:absolute;left:820px;top:-260px;width:1700px;height:1400px;transform:rotate(-12deg);transform-origin:50% 50%;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:18px;width:max-content}
+.row:nth-child(1){margin-left:-120px}
+.row:nth-child(2){margin-left:-380px}
+.row:nth-child(3){margin-left:-40px}
+.row:nth-child(4){margin-left:-300px}
+.row:nth-child(5){margin-left:-200px}
+.t{position:relative;width:380px;height:214px;border-radius:14px;overflow:hidden;flex:none;background:#222;box-shadow:0 18px 40px -12px rgb(0 0 0/.7),0 0 0 1px rgb(255 255 255/.06)}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.t:after{content:"";position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%230b0b0c'/%3E%3C/svg%3E") center/20px no-repeat}
+.t.lock:before{content:"PRO";position:absolute;right:12px;top:12px;z-index:2;font:600 13px/1 "Stack Sans Text",sans-serif;letter-spacing:.12em;color:#0b0b0c;background:var(--accent);padding:6px 9px;border-radius:999px}
+
+/* fade the wall into the page on the left and at the corners */
+.fade{position:absolute;inset:0;background:
+  linear-gradient(90deg,var(--bg) 0,var(--bg) 42%,rgb(11 11 12/.9) 52%,rgb(11 11 12/0) 74%),
+  linear-gradient(180deg,rgb(11 11 12/.6) 0,rgb(11 11 12/0) 22%,rgb(11 11 12/0) 78%,rgb(11 11 12/.7) 100%)}
+.glow{position:absolute;right:-200px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgb(124 150 255/.28),rgb(124 150 255/0) 62%)}
+
+.copy{position:absolute;left:84px;top:0;bottom:0;width:1010px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.kick{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:var(--surface);border-radius:999px;padding:10px 18px 10px 12px;font-size:23px;font-weight:600;letter-spacing:.02em}
+.kick i{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgb(124 150 255/.22)}
+h1{font-family:"Stack Sans Headline","Stack Sans Text",ui-sans-serif,system-ui,sans-serif;font-weight:300;font-size:148px;line-height:.92;letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{font-size:40px;line-height:1.25;color:#dcdcdf;max-width:21em;letter-spacing:-.01em}
+.sub b{color:var(--fg);font-weight:600}
+.cta{display:flex;align-items:center;gap:22px;margin-top:6px}
+.btn{background:#fff;color:#0b0b0c;font-weight:600;font-size:34px;padding:22px 38px;border-radius:16px;letter-spacing:-.01em}
+.meta{font-size:26px;color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wall">
+	<div class="row">
+		<div class="t"><img src="../site/public/pro/saas-launch-kit/images/21-one-prompt-from-your-codebase-to-a-launch-video.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/ad-variants/images/06-30-second-cinematic-product-commercial.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/changelog-product-updates/images/03-dribbble-style-morphing-ui-shape-loop-120-bpm.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/motion-toolkit-editors/images/05-20-second-kinetic-typography-film.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/client-deliverables-freelancers/images/03-15-second-paper-style-explainer.jpg" alt=""></div>
+	</div>
+	<div class="row">
+		<div class="t lock"><img src="../site/public/pro/saas-launch-kit/images/15-3d-motion-film-of-your-website.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/mobile-app-videos/images/02-food-ordering-app-launch-film-in-one-take.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/changelog-product-updates/images/09-apple-keynote-2d-film-with-morphing-ui-transitio.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/motion-toolkit-editors/images/01-polished-brand-motion-graphics-video.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/saas-launch-kit/images/09-40-second-black-and-white-release-film.jpg" alt=""></div>
+	</div>
+	<div class="row">
+		<div class="t"><img src="../site/public/pro/ad-variants/images/07-premium-coffee-maker-ugc-ad.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/mobile-app-videos/images/04-app-store-preview-video.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/saas-launch-kit/images/02-cinematic-launch-film-for-a-new-release.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/motion-toolkit-editors/images/10-beat-synced-showreel-from-real-clips.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/client-deliverables-freelancers/images/04-brand-rebuild-product-sting-with-html-canvas-and.jpg" alt=""></div>
+	</div>
+	<div class="row">
+		<div class="t lock"><img src="../site/public/pro/saas-launch-kit/images/19-3d-fly-over-of-your-landing-page.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/changelog-product-updates/images/05-real-ui-product-story-in-1-1-16-9-and-9-16.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/ad-variants/images/05-15-second-influencer-ugc-ad.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/motion-toolkit-editors/images/02-30-second-looping-motion-showreel.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/saas-launch-kit/images/05-22-second-square-launch-film-with-typed-captions.jpg" alt=""></div>
+	</div>
+	<div class="row">
+		<div class="t"><img src="../site/public/pro/changelog-product-updates/images/01-apple-liquid-glass-ui-motion-showcase.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/saas-launch-kit/images/07-apple-style-launch-video-zero-external-tools.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/changelog-product-updates/images/02-code-based-ui-motion-showreel.jpg" alt=""></div>
+		<div class="t lock"><img src="../site/public/pro/saas-launch-kit/images/08-30-second-saas-launch-video-in-remotion.jpg" alt=""></div>
+		<div class="t"><img src="../site/public/pro/saas-launch-kit/images/17-15-second-launch-video-from-a-real-brand-kit.jpg" alt=""></div>
+	</div>
+</div>
+<div class="fade"></div>
+<div class="copy">
+	<div class="kick"><i></i>CIZLE PRO</div>
+	<h1>Stop prompting<br><em>from scratch.</em></h1>
+	<p class="sub">Video prompts that come with <b>the video they made.</b></p>
+	<div class="cta"><span class="btn">cizle.dev/pro &rarr;</span><span class="meta">60+ prompts &middot; 6 packs &middot; every one with its demo</span></div>
+</div>
+<!--
+README: render with
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=2000,800 --virtual-time-budget=6000 --screenshot=x-article-pro-packs-banner.png "file://$PWD/x-article-pro-packs-banner.html"
+-->
+</body>
+</html>
