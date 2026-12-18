@@ -20,19 +20,11 @@ export const PREMIUM = Boolean((site as { premiumLaunched?: boolean }).premiumLa
 /** The blog is written but not ready: hidden from the nav, footer, search, sitemap and routes until "blogLive" is true in content/site.json. */
 export const BLOG = Boolean((site as { blogLive?: boolean }).blogLive);
 
+/** Four places only: Videos, Images, Audio and Pro. The other routes (/, /gallery, /skills ...) still exist, they are just not in the nav. */
 const ALL_NAV = [
-	{ to: "/", label: "Skills" },
-	{ to: "/gallery", label: "Gallery" },
 	{ to: "/videos", label: "Videos" },
 	{ to: "/images", label: "Images" },
 	{ to: "/audio", label: "Audio" },
-	{ to: "/films", label: "Films" },
-	{ to: "/connect", label: "MCP" },
-	{ to: "/pricing", label: "Pricing" },
 	{ to: "/pro", label: "Pro" },
-	{ to: "/docs", label: "Docs" },
-	{ to: "/learn", label: "Learn" },
-	{ to: "/blog", label: "Blog" },
 ] as const;
-/** MCP, Docs and Learn stay in the nav during local development. Production builds hide them. */
-export const NAV = ALL_NAV.filter((n) => (PREMIUM || (n.to !== "/pricing" && n.to !== "/films")) && (BLOG || n.to !== "/blog") && (import.meta.env.DEV || (n.to !== "/connect" && n.to !== "/docs" && n.to !== "/learn")));
+export const NAV = ALL_NAV;

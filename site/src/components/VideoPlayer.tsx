@@ -17,12 +17,13 @@ export function VideoPlayer({ src: first, poster, label, onFail, postUrl, mini, 
 	const [proxied, setProxied] = useState(() => isDirectBlocked() && viaProxy(first) !== first);
 	const [loading, setLoading] = useState(true);
 	const [playing, setPlaying] = useState(false);
-	const [muted, setMuted] = useState(true);
-	const [volume, setVolume] = useState(1);
+	// opens with sound at 50% (the click that opened the dialog allows it); if the browser refuses autoplay with sound, it falls back to muted
+	const [muted, setMuted] = useState(false);
+	const [volume, setVolume] = useState(0.5);
 	const [time, setTime] = useState(0);
 	const [dur, setDur] = useState(0);
 	// what the mini player needs when this dialog closes while the video is playing
-	const last = useRef({ time: 0, paused: true, muted: true, src: first });
+	const last = useRef({ time: 0, paused: true, muted: false, src: first });
 	const alive = useRef(true);
 	useEffect(() => { alive.current = true; setMiniVideo(null); return () => {
 		alive.current = false;
@@ -44,7 +45,8 @@ export function VideoPlayer({ src: first, poster, label, onFail, postUrl, mini, 
 		evs.forEach((e) => v.addEventListener(e, sync));
 		["loadeddata", "canplay", "playing"].forEach((e) => v.addEventListener(e, ready));
 		v.addEventListener("waiting", () => setLoading(true));
-		v.play().catch(() => setPlaying(false));
+		v.volume = 0.5;
+		v.play().catch(() => { v.muted = true; setMuted(true); v.play().catch(() => setPlaying(false)); });
 		// nothing arrived after a while: try once more, then hand over to the fallback (the post's own player)
 		const watch = window.setTimeout(() => v.readyState < 2 && retry(), 9000);
 		return () => (clearTimeout(watch), evs.forEach((e) => v.removeEventListener(e, sync)), ["loadeddata", "canplay", "playing"].forEach((e) => v.removeEventListener(e, ready)));

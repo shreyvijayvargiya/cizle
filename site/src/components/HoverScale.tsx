@@ -24,7 +24,7 @@ export function HoverScale({ className, children }: { className?: string; childr
 		<motion.div
 			className={className}
 			initial={false}
-			whileHover={on ? { transform: "scale(1.03)", zIndex: 3 } : undefined}
+			whileHover={on ? { scale: 1.02, zIndex: 3 } : undefined}
 			transition={{ duration: 0.18, ease: EASE }}
 		>
 			{children}

@@ -65,6 +65,22 @@ export function findPrompt(items: GalleryItem[] | undefined, slug: string) {
 export type GalleryFilters = { q?: string; category?: string; access?: string; sort?: string; p?: string; lang?: string; version?: string; country?: string; tool?: string; topic?: string; /** the page a prompt dialog was opened from: "images" or "videos" (the list behind it stays that page) */ from?: string };
 
 /**
+ * Keep the library tasteful: no half-dressed or suggestive pictures, and no run of photo-real portraits of East Asian women (one scraped collection is mostly that).
+ * Applied in memory when the gallery loads, so the files on disk stay untouched.
+ */
+const RACY_CATEGORY = new Set(["随手拍", "高端女性杂志", "纯人物摄影", "大凶美女", "不漏诱惑", "艺术女性海报", "媚眼诱惑", "腿比命长系列", "古风大凶美女", "二次元大凶美女", "二次元动漫美女", "古风女生", "时尚摄影", "晓兰", "女性产品海报"]);
+const RACY_WORDS = /lingerie|underwear|bikini|nude|naked|topless|cleavage|\bbra\b|panties|thong|sexy|seductive|busty|swimsuit|内衣|比基尼|乳沟|性感|诱惑|裸|胸|丰满|低胸|露背|泳装|内裤|大凶|吊带|丝袜|黑丝|腿/i;
+const EAST_ASIAN = /east asian|asian|chinese|korean|japanese|亚裔|东亚|中国|韩国|日本|亚洲/i;
+const WOMAN = /woman|girl|female|lady|女性|女生|女孩|少女|美女|姑娘/i;
+const DRAWN = /anime|illustration|cartoon|动漫|插画|二次元|漫画|chibi/i;
+export function isHidden(g: GalleryItem) {
+	if (g.category && RACY_CATEGORY.has(g.category)) return true;
+	const t = `${g.title} ${g.preview} ${g.category ?? ""} ${(g.tags ?? []).join(" ")}`;
+	if (RACY_WORDS.test(t)) return true;
+	return !g.video && !g.hasVideo && EAST_ASIAN.test(t) && WOMAN.test(t) && !DRAWN.test(t);
+}
+
+/**
  * The classic gallery (/gallery.json, v1 to v3) plus every harvest version published next to it (/versions/<v>/gallery.json). Each version is its own file and
  * is only joined here, in memory: items keep their `version`, so nothing is mixed on disk. Premium prompts carry a preview, never the full text.
  */
@@ -77,7 +93,7 @@ export const useGallery = () =>
 			const base = (await res.json()) as Omit<GalleryIndex, "languages" | "versions">;
 			const extra = await Promise.all(versions.map(async (v) => ((await fetch(v.gallery)).json() as Promise<{ items: GalleryItem[]; categories: string[] }>).catch(() => ({ items: [], categories: [] }))));
 			const classic = base.items.map((g) => ({ ...g, lang: g.lang || "en", version: g.version || CLASSIC }));
-			const items = [...classic, ...extra.flatMap((e) => e.items)].map((g) => ({ ...g, ...facetsOf(g.lang, g.tags, g.title, g.category, g.preview, g.source) }));
+			const items = [...classic, ...extra.flatMap((e) => e.items)].filter((g) => !isHidden(g)).map((g) => ({ ...g, ...facetsOf(g.lang, g.tags, g.title, g.category, g.preview, g.source) }));
 			const languages: Record<string, number> = {};
 			for (const g of items) languages[g.lang || "en"] = (languages[g.lang || "en"] || 0) + 1;
 			return { ...base, total: items.length, free: items.filter((g) => g.tier === "free").length, categories: [...new Set([...base.categories, ...extra.flatMap((e) => e.categories)])], languages, versions, items };

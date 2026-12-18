@@ -1,6 +1,6 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { Dialog as D } from "radix-ui";
-import { ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, Cancel01Icon, FullScreenIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, Cancel01Icon, FullScreenIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CopyButton } from "@/components/CopyButton";
@@ -122,7 +122,7 @@ export function PromptDialog({ item, search, list = [], onClose, onGo }: { item:
 	}, [list, item.id, item.category]);
 
 	const renderDetails = (inDrawer: boolean) => (
-					<div className="flex w-full min-w-0 shrink-0 flex-col p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 lg:w-[400px] lg:overflow-y-auto lg:p-7">
+					<div className="flex w-full min-w-0 shrink-0 flex-col lg:min-h-0 lg:shrink p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 lg:w-[400px] lg:overflow-y-auto lg:p-7">
 						<div className="flex items-center gap-3">
 							<span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-field-2 text-sm font-semibold text-background">{Array.from(by.replace("@", ""))[0]?.toUpperCase() ?? "?"}</span>
 							<div className="min-w-0 flex-1 leading-tight">
@@ -158,22 +158,25 @@ export function PromptDialog({ item, search, list = [], onClose, onGo }: { item:
 							{item.translatedFrom ? <span className={`${pill} max-w-full [overflow-wrap:anywhere]`}>Translated from {item.translatedFrom}</span> : null}
 						</div>
 
-						<div className="mt-6 flex min-h-8 items-center justify-between text-sm">
-							<h2 className="text-muted-foreground">Prompt</h2>
-							{text && !item.restricted ? <CopyButton text={text} label="Copy" done="Copied" variant="ghost" size="sm" /> : null}
-						</div>
+						<h2 className="mt-6 text-sm text-muted-foreground">Prompt</h2>
 						{text || locked ? (
-							<div className={`mt-2 rounded-lg bg-surface p-4 ${expanded ? "max-h-[46dvh] overflow-y-auto" : "max-h-52 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]"}`}>
-								<p dir={isRtl(item.lang) ? "rtl" : "auto"} className="text-base leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{text || item.preview}</p>
-											</div>
+							<div className="mt-2 rounded-lg bg-surface">
+								<div className={`px-4 pt-4 transition-[max-height] duration-300 ease-out ${expanded ? "max-h-[46dvh] overflow-y-auto overscroll-contain" : "max-h-32 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"}`}>
+									<p dir={isRtl(item.lang) ? "rtl" : "auto"} className="pb-3 text-base leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{text || item.preview}</p>
+								</div>
+								<div className="flex items-center gap-1 px-2 py-1.5">
+									<button type="button" aria-expanded={expanded} onClick={() => setExpanded((e) => !e)} className="press flex h-9 min-w-0 flex-1 items-center justify-between gap-2 rounded-md px-2 text-left text-base text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+										<span>{expanded ? "Show less" : "Show all"}</span>
+										<Icon icon={expanded ? ArrowDown01Icon : ArrowRight01Icon} size={16} />
+									</button>
+									{text && !item.restricted ? <CopyButton text={text} label="Copy" done="Copied" variant="ghost" size="sm" /> : null}
+								</div>
+							</div>
 						) : full.isError ? (
 							<p className="mt-2 rounded-lg bg-surface p-4 text-base text-muted-foreground">{(full.error as Error).message}</p>
 						) : (
 							<Skeleton className="mt-2 h-40" />
 						)}
-						{text && !expanded ? (
-							<button type="button" onClick={() => setExpanded(true)} className="mt-3 self-start text-base text-muted-foreground hover:text-foreground">Show all</button>
-						) : null}
 						{!item.restricted && !locked ? (
 							<div className="mt-4 rounded-lg border border-input p-4">
 								<p className="text-sm text-muted-foreground">Make this with your own link in Claude Code. Connect once, then paste the request.</p>
@@ -273,7 +276,7 @@ export function PromptDialog({ item, search, list = [], onClose, onGo }: { item:
 							{/* the details card: the right side of the dialog; in full screen the same card lives in the drawer */}
 							<AnimatePresence initial={false}>
 								{!fs ? (
-									<motion.div key="details" initial={vp.lg ? { opacity: 0, width: 0 } : { opacity: 0 }} animate={vp.lg ? { opacity: 1, width: 400 } : { opacity: 1 }} exit={vp.lg ? { opacity: 0, width: 0 } : { opacity: 0 }} transition={GROW} className="flex w-full shrink-0 flex-col overflow-hidden lg:overflow-visible">
+									<motion.div key="details" initial={vp.lg ? { opacity: 0, width: 0 } : { opacity: 0 }} animate={vp.lg ? { opacity: 1, width: 400 } : { opacity: 1 }} exit={vp.lg ? { opacity: 0, width: 0 } : { opacity: 0 }} transition={GROW} className="flex w-full shrink-0 flex-col overflow-hidden lg:min-h-0 lg:overflow-visible">
 										{renderDetails(false)}
 									</motion.div>
 								) : null}
