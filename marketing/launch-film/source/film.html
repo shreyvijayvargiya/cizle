@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cizle launch film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&family=Stack+Sans+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+:root{--bg:#0b0b0c;--fg:#f4f4f5;--mut:#9a9aa1;--blue:#7c96ff;--yellow:#ffd84a;--pink:#ff5c8a;--green:#3ddc97;--t:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:var(--bg);overflow:hidden}
+body{font-family:"Stack Sans Text","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1400px 700px at 50% 38%,#16162a 0,#0b0b0c 70%)}
+#world{position:absolute;inset:0;perspective:1300px;perspective-origin:50% 36%}
+#cam{position:absolute;inset:0;transform-style:preserve-3d}
+#plane{position:absolute;left:50%;top:50%;width:7000px;height:7000px;margin:-3500px 0 0 -3500px;transform-style:preserve-3d;
+  background-image:linear-gradient(rgba(124,150,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(124,150,255,.55) 2px,transparent 2px);background-size:140px 140px;background-position:0 0;
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+#tiles{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d}
+.tile{position:absolute;width:400px;height:225px;border-radius:22px;overflow:hidden;transform-style:preserve-3d;box-shadow:0 0 0 2px rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.55)}
+.tile .motif{position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:26px solid rgba(255,255,255,.28);transform:rotate(calc(var(--t)*30deg))}
+.tile .motif2{position:absolute;left:30px;bottom:56px;width:90px;height:90px;background:rgba(255,255,255,.22);border-radius:18px;transform:rotate(calc(var(--t)*-45deg))}
+.tile .ttl{position:absolute;left:24px;top:22px;font:700 30px/1.05 "Stack Sans Headline","Stack Sans Text",sans-serif;color:#0b0b0c;letter-spacing:-.02em;max-width:260px}
+.tile .play{position:absolute;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;background:#fff}
+.tile .play:after{content:"";position:absolute;left:19px;top:14px;border-left:18px solid #0b0b0c;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.tile .bar{position:absolute;left:24px;right:90px;bottom:34px;height:8px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden}
+.tile .bar i{display:block;height:100%;background:#0b0b0c;width:calc(mod(var(--t)*.35 + var(--o), 1)*100%)}
+.dullmode .tile{background:#2a2a2e!important;box-shadow:0 0 0 2px rgba(255,255,255,.06)}
+.dullmode .tile .motif,.dullmode .tile .motif2,.dullmode .tile .play,.dullmode .tile .ttl,.dullmode .tile .bar{display:none}
+#horizon{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(#0b0b0c 0,rgba(11,11,12,0) 100%);pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 50%,transparent 60%,rgba(0,0,0,.55) 130%);pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* 2D layer */
+.sc{position:absolute;inset:0;visibility:hidden}
+.abs{position:absolute}
+.hl{font:700 132px/.98 "Stack Sans Headline","Stack Sans Text",sans-serif;letter-spacing:-.045em}
+.hl .w{display:inline-block;will-change:transform}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.1);font:600 32px/1 "Stack Sans Text",sans-serif;backdrop-filter:blur(8px)}
+.glass{background:rgba(18,18,24,.72);border:2px solid rgba(255,255,255,.12);border-radius:32px;backdrop-filter:blur(14px)}
+.big{font:700 230px/.9 "Stack Sans Headline","Stack Sans Text",sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.lbl{font:600 44px/1.1 "Stack Sans Text",sans-serif;color:var(--mut)}
+.logo{font:700 250px/1 "Stack Sans Headline","Stack Sans Text",sans-serif;letter-spacing:-.07em;display:flex}
+.logo span{display:inline-block}
+.code{font:500 38px/1.5 "JetBrains Mono",monospace;white-space:pre;color:#d8dcff}
+.code .k{color:var(--pink)}.code .s{color:var(--yellow)}.code .n{color:var(--green)}.code .c{color:#6c6f85}
+.eq{display:flex;align-items:flex-end;gap:10px;height:340px}
+.eq i{display:block;width:22px;border-radius:11px;background:linear-gradient(var(--blue),var(--pink));height:20px}
+.cur{display:inline-block;width:18px;height:40px;background:var(--blue);vertical-align:-6px;margin-left:4px}
+.conf{position:absolute;width:18px;height:28px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="stage">
+	<div id="world"><div id="cam"><div id="plane"><div id="tiles"></div></div></div></div>
+	<div id="dim" style="position:absolute;inset:0;background:radial-gradient(closest-side at 50% 55%,rgba(8,8,12,.35),rgba(8,8,12,.88));opacity:0;pointer-events:none"></div><div id="horizon"></div><div id="vig"></div>
+
+	<!-- A: hook 1 -->
+	<div class="sc" id="sA">
+		<div class="abs" style="left:150px;top:300px;width:1620px"><div class="hl" id="hA">Still searching video ideas, image prompts?</div></div>
+		<div class="abs" id="lens" style="left:0;top:0;width:150px;height:150px">
+			<div class="abs" style="left:0;top:0;width:110px;height:110px;border-radius:50%;border:14px solid var(--yellow);background:rgba(255,216,74,.12)"></div>
+			<div class="abs" style="left:96px;top:104px;width:70px;height:16px;border-radius:8px;background:var(--yellow);transform-origin:0 50%;transform:rotate(45deg)"></div>
+		</div>
+	</div>
+	<!-- B: hook 2 -->
+	<div class="sc" id="sB">
+		<div class="abs" style="left:150px;top:120px;width:1620px"><div class="hl" id="hB">Still making boring image transition videos?</div></div>
+		<div class="abs" id="dull" style="left:560px;top:600px;width:800px;height:380px">
+			<div class="abs" id="d1" style="inset:0;background:#2b2b30;border-radius:28px"></div>
+			<div class="abs" id="d2" style="inset:0;background:#34343a;border-radius:28px"></div>
+			<div class="abs" id="d3" style="inset:0;background:#3d3d44;border-radius:28px"></div>
+			<div class="abs mono" id="dtag" style="left:30px;bottom:24px;font-size:34px;color:#8a8a92">crossfade_final_v7.mp4</div>
+			<div class="abs" id="zz" style="left:-60px;top:176px;width:920px;height:12px;background:var(--pink);border-radius:6px;transform:scaleX(0);transform-origin:0 50%"></div>
+		</div>
+	</div>
+	<!-- C: brand -->
+	<div class="sc" id="sC">
+		<div class="abs" style="left:0;right:0;top:300px;display:flex;justify-content:center"><div class="logo" id="logo"><span>c</span><span>i</span><span>z</span><span>l</span><span>e</span></div></div>
+		<div class="abs" id="tag" style="left:0;right:0;top:600px;text-align:center;font:600 62px/1.1 'Stack Sans Text',sans-serif;color:var(--fg)">Video prompts that already worked.</div>
+	</div>
+	<!-- D: library -->
+	<div class="sc" id="sD">
+		<div class="abs glass" id="dCard1" style="left:110px;top:90px;width:760px;height:470px;padding:44px 50px">
+			<div class="lbl" style="color:var(--blue)">VIDEO PROMPTS</div>
+			<div class="big" id="nVid" style="margin-top:14px">0</div>
+			<div class="lbl" style="margin-top:16px">to copy, tweak and render</div>
+		</div>
+		<div class="abs glass" id="dCard2" style="left:1050px;top:560px;width:760px;height:400px;padding:44px 50px">
+			<div class="lbl" style="color:var(--pink)">IMAGE PROMPTS</div>
+			<div class="big" id="nImg" style="margin-top:14px;font-size:190px">0</div>
+			<div class="lbl" style="margin-top:12px">for stills, posters, thumbnails</div>
+		</div>
+		<div class="abs" id="dChips" style="left:110px;top:640px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+			<span class="pill" style="background:var(--yellow);color:#0b0b0c">Copy the prompt</span>
+			<span class="pill" style="background:var(--green);color:#0b0b0c">Watch what it made</span>
+			<span class="pill" style="background:var(--blue);color:#0b0b0c">Make it yours</span>
+		</div>
+	</div>
+	<!-- E: gsap skill -->
+	<div class="sc" id="sE">
+		<div class="abs glass" id="eCode" style="left:90px;top:150px;width:900px;height:640px;padding:36px 44px">
+			<div class="pill mono" style="font-size:26px;padding:10px 20px;background:rgba(124,150,255,.2);color:var(--blue)">SKILL · gsap-motion</div>
+			<div class="code" id="codeTxt" style="margin-top:26px"></div>
+		</div>
+		<div class="abs" id="eStats" style="left:1060px;top:120px;width:780px;display:flex;flex-direction:column;gap:26px">
+			<div class="glass eS" style="padding:26px 40px;display:flex;align-items:baseline;gap:26px"><div class="big" id="nA" style="font-size:150px;color:var(--yellow)">0</div><div class="lbl">video prompts</div></div>
+			<div class="glass eS" style="padding:26px 40px;display:flex;align-items:baseline;gap:26px"><div class="big" id="nB" style="font-size:150px;color:var(--green)">0</div><div class="lbl">image prompts</div></div>
+			<div class="glass eS" style="padding:26px 40px;display:flex;align-items:baseline;gap:26px"><div class="big" id="nC" style="font-size:150px;color:var(--pink)">0</div><div class="lbl">Claude Code skills</div></div>
+		</div>
+		<div class="abs" id="eFoot" style="left:90px;top:850px;font:600 52px/1.1 'Stack Sans Text',sans-serif">Numbers that move. <span style="color:var(--blue)">Built with a GSAP skill.</span></div>
+	</div>
+	<!-- F: audio -->
+	<div class="sc" id="sF">
+		<div class="abs" style="left:120px;top:110px"><div class="hl" id="hF" style="font-size:150px">Sound, <span style="color:var(--blue)">sorted.</span></div></div>
+		<div class="abs eq" id="eq" style="left:120px;top:520px"></div>
+		<div class="abs glass" id="fCard" style="left:1120px;top:420px;width:680px;height:440px;padding:44px 50px">
+			<div class="lbl" style="color:var(--green)">AUDIO LIBRARY</div>
+			<div class="big" id="nAud" style="margin-top:14px;font-size:210px">0</div>
+			<div class="lbl" style="margin-top:10px">music · ambience · sfx</div>
+		</div>
+		<div class="abs" id="fChips" style="left:1120px;top:210px;display:flex;gap:16px">
+			<span class="pill">🎵 music</span><span class="pill">🌧 ambience</span><span class="pill">💥 sfx</span>
+		</div>
+	</div>
+	<!-- G: finale words -->
+	<div class="sc" id="sG">
+		<div class="abs" style="left:0;right:0;top:170px;text-align:center"><div class="hl" id="hG" style="font-size:210px;line-height:1"></div></div>
+	</div>
+	<!-- H: end card -->
+	<div class="sc" id="sH">
+		<div class="abs" style="left:0;right:0;top:230px;display:flex;justify-content:center"><div class="logo" id="logo2" style="font-size:300px"><span>c</span><span>i</span><span>z</span><span>l</span><span>e</span></div></div>
+		<div class="abs" id="url" style="left:0;right:0;top:610px;text-align:center;font:700 120px/1 'Stack Sans Headline','Stack Sans Text',sans-serif;letter-spacing:-.04em;color:var(--yellow)">cizle.dev</div>
+		<div class="abs" id="sub2" style="left:0;right:0;top:770px;text-align:center;font:600 54px/1.2 'Stack Sans Text',sans-serif;color:var(--fg)">Video prompts that already worked. <span style="color:var(--mut)">Free to browse.</span></div>
+	</div>
+	<div id="conf"></div>
+	<div id="flash"></div>
+</div>
+<script>
+const rnd=(s=>()=>(s=(s*1664525+1013904223)%4294967296)/4294967296)(11);
+const PAL=[["#ffd84a","#ff9f43"],["#7c96ff","#b69cff"],["#ff5c8a","#ffa3b8"],["#3ddc97","#a8f0cf"],["#7ae7ff","#8fb4ff"],["#ffb347","#ffe29a"],["#c7a6ff","#ff8fd1"]];
+const TTL=["SaaS launch film","App Store preview","Kinetic type reel","3D fly-over","UGC ad, 15s","Changelog loop","Logo sting","Data explainer","Anime opening","Product reveal","Morph loop","Phone tour","Founder story","Before / after","Cinematic title","Paper explainer"];
+const tilesEl=document.getElementById('tiles');
+const COLS=7, ROWS=48, GX=470, GY=300, X0=(7000-COLS*GX)/2+35, Y0=0;
+const tiles=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+	const p=PAL[Math.floor(rnd()*PAL.length)],d=document.createElement('div');
+	d.className='tile';d.style.cssText=`left:${X0+c*GX}px;top:${Y0+r*GY}px;background:linear-gradient(135deg,${p[0]},${p[1]});--o:${rnd().toFixed(3)}`;
+	d.innerHTML=`<div class="motif"></div><div class="motif2"></div><div class="ttl">${TTL[Math.floor(rnd()*TTL.length)]}</div><div class="bar"><i></i></div><div class="play"></div>`;
+	tilesEl.appendChild(d);tiles.push(d);
+}
+// split headline words
+function split(el,text){el.innerHTML=text.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');return el.querySelectorAll('.w')}
+const wA=split(document.getElementById('hA'),'Still searching video ideas, image prompts?');
+const wB=split(document.getElementById('hB'),'Still making boring image transition videos?');
+const G=document.getElementById('hG');
+const gWords=['MAKE','CRAZY','LAUNCH','VIDEOS.'];
+G.innerHTML=gWords.map((w,i)=>`<span class="w" style="color:${['#f4f4f5','#ffd84a','#ff5c8a','#7c96ff'][i]}">${w}</span>`).join(' ');
+const wG=G.querySelectorAll('.w');
+// equaliser
+const eq=document.getElementById('eq');const bars=[];
+for(let i=0;i<46;i++){const b=document.createElement('i');eq.appendChild(b);bars.push(b)}
+// confetti
+const conf=document.getElementById('conf');const cf=[];
+for(let i=0;i<120;i++){const d=document.createElement('div');d.className='conf';d.style.background=['#ffd84a','#ff5c8a','#7c96ff','#3ddc97','#fff'][i%5];d.style.left=(rnd()*1920)+'px';d.style.top='-60px';conf.appendChild(d);cf.push({d,x:rnd()*1920,dx:(rnd()-.5)*500,sp:700+rnd()*700,rot:rnd()*720,s:rnd()})}
+// code typing
+const codeLines=[
+ `<span class="c">// skill: gsap-motion</span>`,
+ `<span class="k">const</span> counter = { n: <span class="n">0</span> }`,
+ `gsap.<span class="n">to</span>(counter, {`,
+ `  n: <span class="n">2184</span>,`,
+ `  duration: <span class="n">2.4</span>,`,
+ `  ease: <span class="s">"power3.out"</span>,`,
+ `  onUpdate: render`,
+ `})`];
+const codeEl=document.getElementById('codeTxt');
+const plain=codeLines.map(l=>l.replace(/<[^>]+>/g,''));
+const total=plain.join('\n').length;
+function renderCode(p){ // reveal p (0..1) of the characters, keeping the colouring
+	let n=Math.floor(p*total),out='';
+	for(let i=0;i<codeLines.length;i++){
+		const len=plain[i].length+1;
+		if(n>=len){out+=codeLines[i]+'\n';n-=len;continue}
+		if(n>0){let cnt=0,res='',inTag=false,tag='';const src=codeLines[i];
+			for(let k=0;k<src.length;k++){const ch=src[k];
+				if(ch==='<'){inTag=true}
+				if(inTag){res+=ch;if(ch==='>')inTag=false;continue}
+				if(cnt>=n)break;res+=ch;cnt++}
+			// close open span
+			const open=(res.match(/<span/g)||[]).length,close=(res.match(/<\/span>/g)||[]).length;
+			out+=res+'</span>'.repeat(Math.max(0,open-close))+'<span class="cur"></span>';
+		} else out+='<span class="cur"></span>';
+		break;
+	}
+	codeEl.innerHTML=out;
+}
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const state={vid:0,img:0,a:0,b:0,c:0,aud:0,code:0,scroll:0,grid:0};
+const $=id=>document.getElementById(id);
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+const show=(id,t0,t1)=>{tl.set('#'+id,{visibility:'visible'},t0);tl.set('#'+id,{visibility:'hidden'},t1)};
+const cam=$('cam'),plane=$('plane');gsap.set('#plane',{rotateX:78,z:-260});
+// ---- the 3D plane: scrolls forward the whole film, camera moves per scene
+tl.to(state,{grid:140*28,duration:38,ease:'none',onUpdate:()=>{plane.style.backgroundPosition=`0 ${state.grid}px`}},0);
+tl.fromTo(state,{scroll:-9500},{scroll:-1900,duration:38,ease:'none',immediateRender:true,onUpdate:()=>{tilesEl.style.transform=`translate3d(0,${state.scroll}px,0)`}},0);
+tl.fromTo('#plane',{rotateX:78},{rotateX:70,duration:6,ease:'sine.inOut'},0);
+tl.to('#dim',{opacity:.9,duration:.6},14.2).to('#dim',{opacity:0,duration:.5},21.8).to('#dim',{opacity:.9,duration:.6},22.2).to('#dim',{opacity:.5,duration:.4},27.9).to('#dim',{opacity:.75,duration:.5},33.6);
+// ===== A 0-3
+show('sA',0,3.1);
+
+tl.from(wA,{y:140,rotate:()=>gsap.utils.random(-14,14),opacity:0,duration:.6,stagger:.11,ease:'back.out(1.8)'},.1);
+tl.fromTo('#lens',{x:300,y:760,rotate:0},{x:1450,y:660,rotate:25,duration:1.6,ease:'sine.inOut'},.3);
+tl.to('#lens',{x:620,y:760,rotate:-20,duration:1.0,ease:'sine.inOut'},1.9);
+tl.to(wA,{y:-60,opacity:0,duration:.3,stagger:.02,ease:'power2.in'},2.65);
+tl.to('#lens',{opacity:0,duration:.2},2.8);
+// ===== B 3-6
+show('sB',3.0,6.1);
+tl.from(wB,{y:160,rotate:()=>gsap.utils.random(-10,10),opacity:0,duration:.55,stagger:.1,ease:'back.out(1.8)'},3.1);
+tl.fromTo('#dull',{opacity:0,scale:.8},{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'},3.4);
+tl.fromTo('#d3',{opacity:0},{opacity:1,duration:.5,ease:'none'},3.8);
+tl.fromTo('#d2',{opacity:1},{opacity:0,duration:.5,ease:'none'},4.2);
+tl.fromTo('#d1',{opacity:1},{opacity:0,duration:.5,ease:'none'},4.6);
+tl.to('#zz',{scaleX:1,duration:.35,ease:'power4.out'},4.9);
+tl.to('#dull',{rotate:-6,y:30,duration:.3},4.95);
+tl.to('#sB',{opacity:0,duration:.3,ease:'power2.in'},5.7);
+tl.set('#sB',{opacity:1},6.1);
+// ===== C 6-7 brand hit
+show('sC',6.0,7.1);
+tl.fromTo('#flash',{opacity:1},{opacity:0,duration:.35,ease:'power2.out',immediateRender:false},6.0);
+tl.fromTo('#cam',{scale:1.18,rotateZ:-3},{scale:1,rotateZ:0,duration:.8,ease:'power4.out',immediateRender:false},6.0);
+tl.from('#logo span',{y:-420,scale:.5,rotate:()=>gsap.utils.random(-25,25),opacity:0,duration:.6,stagger:.06,ease:'bounce.out'},6.02);
+tl.from('#tag',{y:60,opacity:0,duration:.4},6.45);
+tl.to('#sC',{opacity:0,duration:.2,ease:'power2.in'},6.85);tl.set('#sC',{opacity:1},7.1);
+// ===== D library 7-14
+show('sD',7.0,14.1);
+tl.to('#plane',{rotateX:58,duration:1.4,ease:'power3.inOut'},6.9);
+tl.to('#cam',{rotateZ:-5,x:-60,duration:7,ease:'sine.inOut'},7);
+tl.from('#dCard1',{x:-700,rotateY:40,opacity:0,duration:.8,ease:'power4.out'},7.1);
+tl.to(state,{vid:2184,duration:2.6,ease:'power2.out',onUpdate:()=>{$('nVid').textContent=fmt(state.vid)}},7.4);
+tl.fromTo('#dCard2',{x:800,rotateY:-40,opacity:0},{x:0,rotateY:0,opacity:1,duration:.8,ease:'power4.out'},9.6);
+tl.to(state,{img:2800,duration:2.2,ease:'power2.out',onUpdate:()=>{$('nImg').textContent=fmt(state.img)+'+'}},9.9);
+tl.from('#dChips .pill',{x:-300,opacity:0,duration:.5,stagger:.35,ease:'back.out(1.6)'},11.2);
+tl.to(['#dCard1','#dCard2','#dChips'],{opacity:0,y:-80,duration:.35,stagger:.05,ease:'power2.in'},13.6);
+// ===== E gsap skill 14-22
+show('sE',14.0,22.1);
+tl.set(['#dCard1','#dCard2','#dChips'],{opacity:1,y:0},14.1);
+tl.to('#plane',{rotateX:66,duration:1.2,ease:'power3.inOut'},13.9);
+tl.to('#cam',{rotateZ:4,x:50,duration:8,ease:'sine.inOut'},14);
+tl.from('#eCode',{y:300,rotateX:50,opacity:0,duration:.8,ease:'power4.out'},14.1);
+tl.to(state,{code:1,duration:2.8,ease:'none',onUpdate:()=>renderCode(state.code)},14.6);
+tl.from('.eS',{x:600,rotateY:-35,opacity:0,duration:.7,stagger:.18,ease:'power4.out'},16.2);
+tl.to(state,{a:2184,duration:2.4,ease:'power3.out',onUpdate:()=>{$('nA').textContent=fmt(state.a)}},16.6);
+tl.to(state,{b:2800,duration:2.4,ease:'power3.out',onUpdate:()=>{$('nB').textContent=fmt(state.b)+'+'}},16.9);
+tl.to(state,{c:61,duration:1.8,ease:'power3.out',onUpdate:()=>{$('nC').textContent=fmt(state.c)+'+'}},17.2);
+tl.from('#eFoot',{y:50,opacity:0,duration:.5},19.2);
+tl.to('#eStats .eS',{scale:1.04,duration:.25,yoyo:true,repeat:1,stagger:.12,ease:'sine.inOut'},19.6);
+tl.to(['#eCode','#eStats','#eFoot'],{opacity:0,y:-90,duration:.35,stagger:.05,ease:'power2.in'},21.6);
+// ===== F audio 22-28
+show('sF',22.0,28.1);
+tl.set(['#eCode','#eStats','#eFoot'],{opacity:1,y:0},22.1);
+tl.to('#plane',{rotateX:62,duration:1.2,ease:'power3.inOut'},21.9);
+tl.to('#cam',{rotateZ:-3,x:0,duration:6,ease:'sine.inOut'},22);
+tl.from('#hF',{y:120,opacity:0,rotate:-4,duration:.7,ease:'back.out(1.7)'},22.1);
+tl.from('#fChips .pill',{y:-120,opacity:0,duration:.5,stagger:.2,ease:'bounce.out'},22.6);
+tl.from('#fCard',{scale:.6,opacity:0,rotateY:40,duration:.7,ease:'back.out(1.4)'},22.8);
+tl.to(state,{aud:373,duration:2.2,ease:'power3.out',onUpdate:()=>{$('nAud').textContent=fmt(state.aud)}},23.1);
+tl.to(['#hF','#eq','#fCard','#fChips'],{opacity:0,y:-80,duration:.3,stagger:.04,ease:'power2.in'},27.55);
+// ===== G finale 28-33.5
+show('sG',28.0,33.6);
+tl.set(['#hF','#eq','#fCard','#fChips'],{opacity:1,y:0},28.1);
+tl.to('#plane',{rotateX:54,duration:1,ease:'power3.inOut'},27.9);
+tl.fromTo('#flash',{opacity:.9},{opacity:0,duration:.3,immediateRender:false},28.0);
+tl.from(wG,{scale:3.4,opacity:0,rotate:()=>gsap.utils.random(-12,12),duration:.4,stagger:.5,ease:'power4.out'},28.02);
+tl.to('#cam',{rotateZ:6,scale:1.08,duration:5,ease:'sine.inOut'},28);
+tl.to(wG,{y:()=>gsap.utils.random(-12,12),duration:.25,yoyo:true,repeat:9,ease:'sine.inOut'},30.2);
+tl.to('#sG',{opacity:0,scale:1.3,duration:.4,ease:'power3.in'},33.1);tl.set('#sG',{opacity:1,scale:1},33.7);
+// ===== H end 33.5-38
+show('sH',33.5,38.1);
+tl.fromTo('#flash',{opacity:1},{opacity:0,duration:.4,immediateRender:false},33.5);
+tl.to('#plane',{rotateX:64,duration:2,ease:'power2.out'},33.5);
+tl.fromTo('#cam',{scale:1.2,rotateZ:5},{scale:1,rotateZ:0,duration:1.2,ease:'power4.out',immediateRender:false},33.5);
+tl.from('#logo2 span',{y:-500,scale:.4,opacity:0,rotate:()=>gsap.utils.random(-30,30),duration:.7,stagger:.07,ease:'bounce.out'},33.55);
+tl.from('#url',{y:80,opacity:0,scale:.7,duration:.6,ease:'back.out(1.8)'},34.5);
+tl.from('#sub2',{y:40,opacity:0,duration:.5},35.1);
+tl.to('#url',{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:'sine.inOut'},35.6);
+// confetti 34.4-38
+cf.forEach((c,i)=>{const t0=34.4+(i%12)*.03;tl.fromTo(c.d,{x:c.x,y:-80,rotate:0,opacity:1},{x:c.x+c.dx,y:1200,rotate:c.rot,duration:c.sp/380,ease:'power1.in'},t0)});
+
+tl.to('#stage',{opacity:0,duration:.5,ease:'power1.in'},37.5);
+// equaliser driven by time (deterministic)
+function eqUpdate(t){
+	const beat=t/0.5, kick=Math.exp(-((beat%1))*3.2);
+	bars.forEach((b,i)=>{const h=40+kick*140+Math.abs(Math.sin(t*3+i*.55))*120+Math.abs(Math.sin(t*7.3+i*1.3))*60;b.style.height=h+'px'});
+}
+window.seek=function(t){
+	document.documentElement.style.setProperty('--t',t.toFixed(3));
+	tl.time(t,false);
+	document.getElementById('stage').classList.toggle('dullmode',t<6.0);
+	eqUpdate(t);
+};
+window.ready=document.fonts.ready.then(()=>true);
+seek(0);
+</script>
+</body>
+</html>

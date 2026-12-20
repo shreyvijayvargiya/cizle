@@ -55,7 +55,6 @@ export type SkillDetail = Omit<SkillMeta, "scenes" | "anatomy"> & {
 	skillMd: string | null;
 	related: string[];
 };
-export type Post = { slug: string; title: string; description: string; date: string; tags: string[]; skill: string | null; minutes: number; html?: string; toc?: { id: string; title: string }[] };
 export type Page = { title: string; html: string; toc: { id: string; title: string }[] };
 export type Faq = { q: string; a: string }[];
 
@@ -89,8 +88,6 @@ export const useSkills = () =>
 	});
 export const skillQuery = (slug: string) => ({ queryKey: ["skill", slug], queryFn: () => getJson<SkillDetail>(`/skills/${slug}.json`), ...STATIC });
 export const useSkill = (slug?: string) => useQuery({ ...skillQuery(slug || ""), enabled: Boolean(slug) });
-export const usePosts = () => useQuery({ queryKey: ["posts"], queryFn: () => getJson<Post[]>("/blog.json"), ...STATIC });
-export const usePost = (slug: string) => useQuery({ queryKey: ["post", slug], queryFn: () => getJson<Post>(`/blog/${slug}.json`), ...STATIC });
 export const usePage = (name: "docs" | "terms" | "privacy" | "refund" | "rights") => useQuery({ queryKey: ["page", name], queryFn: () => getJson<Page>(`/content/${name}.json`), ...STATIC });
 export const useFaq = () => useQuery({ queryKey: ["faq"], queryFn: () => getJson<Faq>("/content/faq.json"), ...STATIC });
 

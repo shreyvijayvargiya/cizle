@@ -5,7 +5,9 @@
 	"description": "cizle skills marketplace: a static-first library of video skills and prompts for Claude Code. Firebase auth, Dodo Payments, no server except one webhook.",
 	"type": "module",
 	"scripts": {
-		"content": "node scripts/build-content.mjs && node scripts/build-audio.mjs",
+		"content": "node scripts/build-content.mjs && node scripts/build-audio.mjs && node scripts/build-blog.mjs",
+		"blog": "node scripts/build-blog.mjs",
+		"blog:banners": "node scripts/blog-banners.mjs",
 		"audio": "node scripts/build-audio.mjs",
 		"media": "node scripts/media-download.mjs",
 		"media:compress": "node scripts/media-compress.mjs",
@@ -41,10 +43,12 @@
 		"fuse.js": "^7.1.0",
 		"hono": "^4.13.13",
 		"jose": "^6.2.13",
+		"mermaid": "^13.0.0",
 		"motion": "^12.43.0",
 		"radix-ui": "^1.4.3",
 		"react": "^19.1.1",
 		"react-dom": "^19.1.1",
+		"shiki": "^4.6.1",
 		"sonner": "^2.0.7",
 		"tailwind-merge": "^3.3.1",
 		"zod": "^4.6.7"

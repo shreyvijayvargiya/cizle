@@ -1,5 +1,5 @@
 import { SITE } from "./config";
-import type { Post, SkillDetail } from "./data";
+import type { SkillDetail } from "./data";
 
 const abs = (p: string) => (p.startsWith("http") ? p : `${SITE.url}${p}`);
 export const orgJsonLd = () => ({ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, logo: abs("/favicon.svg"), sameAs: [SITE.github, SITE.x].filter(Boolean) });
@@ -25,5 +25,4 @@ export function skillJsonLd(s: SkillDetail) {
 	];
 }
 
-export const postJsonLd = (p: Post) => ({ "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, mainEntityOfPage: abs(`/blog/${p.slug}`), author: { "@type": "Organization", name: SITE.name }, publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: abs("/favicon.svg") } } });
 export const faqJsonLd = (faq: { q: string; a: string }[]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });

@@ -1,0 +1,13 @@
+import puppeteer from "puppeteer-core";
+const b=await puppeteer.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless:"new",args:["--autoplay-policy=no-user-gesture-required"]});
+const p=await b.newPage();await p.setViewport({width:1920,height:1080,deviceScaleFactor:1.5});
+await p.emulateMediaFeatures([{name:"prefers-color-scheme",value:"dark"}]);
+const go=async(name,url,wait,fn,clip)=>{await p.goto("http://localhost:5198"+url,{waitUntil:"networkidle2"}).catch(()=>{});await new Promise(r=>setTimeout(r,wait));if(fn)await fn();await p.screenshot({path:`shots/${name}.png`,...(clip?{clip}:{})});console.log(name)};
+await go('home','/',6000);
+await go('videos','/videos',7000);
+await go('videos2','/videos',6000,async()=>{await p.evaluate(()=>window.scrollTo(0,700));await new Promise(r=>setTimeout(r,2500))});
+await go('images','/images',6000,null,{x:0,y:0,width:1400,height:1080});
+await go('audio','/audio',5000);
+await go('pro','/pro',4000);
+await go('pack','/pro/saas-launch-kit',5000);
+await b.close();

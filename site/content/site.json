@@ -14,7 +14,7 @@
 	},
 	"freeCount": 20,
 	"premiumLaunched": false,
-	"blogLive": false,
+	"blogLive": true,
 	"plans": [
 		{
 			"id": "month",

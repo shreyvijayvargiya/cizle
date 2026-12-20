@@ -20,11 +20,12 @@ export const PREMIUM = Boolean((site as { premiumLaunched?: boolean }).premiumLa
 /** The blog is written but not ready: hidden from the nav, footer, search, sitemap and routes until "blogLive" is true in content/site.json. */
 export const BLOG = Boolean((site as { blogLive?: boolean }).blogLive);
 
-/** Four places only: Videos, Images, Audio and Pro. The other routes (/, /gallery, /skills ...) still exist, they are just not in the nav. */
+/** Five places: Videos, Images, Audio, Pro and Blog. The other routes (/, /gallery, /skills ...) still exist, they are just not in the nav. */
 const ALL_NAV = [
 	{ to: "/videos", label: "Videos" },
 	{ to: "/images", label: "Images" },
 	{ to: "/audio", label: "Audio" },
 	{ to: "/pro", label: "Pro" },
+	{ to: "/blog", label: "Blog" },
 ] as const;
 export const NAV = ALL_NAV;

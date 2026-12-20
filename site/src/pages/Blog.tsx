@@ -1,70 +1,151 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { Icon } from "@/components/Icon";
-import { Badge } from "@/components/ui/badge";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
+import { copyText } from "@/components/CopyButton";
 import { Skeleton } from "@/components/ui/misc";
-import { usePost, usePosts, useSkill } from "@/lib/data";
 import { useHead } from "@/lib/head";
-import { postJsonLd } from "@/lib/seo";
-import { CopyButton } from "@/components/CopyButton";
-import { Button } from "@/components/ui/button";
+import { useTheme } from "@/lib/theme";
+import { SITE } from "@/lib/config";
+import index from "@/generated/blog-index.json";
 
-const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+/**
+ * The blog is markdown (content/articles/*.md), turned into finished semantic HTML at build time by scripts/build-blog.mjs.
+ * The same HTML is written into the prerendered page for crawlers and answer engines; here React only shows it and adds the small
+ * behaviours that need JS: Copy buttons, copy link, in-app links and the Mermaid diagrams. Nothing is fetched from an API.
+ */
+type Meta = (typeof index)[number];
+type Full = Meta & { html: string; faq: { q: string; a: string }[]; ld: object[] };
+const loaders = import.meta.glob("../generated/blog/*.json") as Record<string, () => Promise<{ default: Full }>>;
+
+const fmtDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 export function BlogPage() {
-	const posts = usePosts();
-	useHead({ title: "Blog: video prompts, Claude Code skills and ad formats | cizle", description: "Guides and examples for making product, launch and ad videos with Claude Code: video types every SaaS needs, ad formats for Meta, TikTok and Google, and how skills work.", path: "/blog" });
+	useHead({
+		title: "Blog: video prompts, audio and Claude Code guides | cizle",
+		description: "Guides to making launch videos, app previews and ads with Claude Code: copy-paste video prompts, the Pro packs explained, and the best free audio, with every creator credited.",
+		path: "/blog",
+		image: "/blog-media/top-50-video-prompts-for-founders-creators-and-saas-builders.png",
+		jsonLd: [
+			{ "@context": "https://schema.org", "@type": "Blog", name: "cizle blog", url: `${SITE.url}/blog`, blogPost: index.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE.url}/blog/${p.slug}`, datePublished: p.date, image: `${SITE.url}${p.banner}` })) },
+			{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE.url }, { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE.url}/blog` }] },
+		],
+	});
 	return (
-		<div className="board-w px-[var(--margin)] py-12 sm:py-16">
-			<h1 className="display" style={{ fontSize: "clamp(2.75rem, 6.4vw, 5.75rem)", maxWidth: "14ch" }}>Guides for making videos with Claude</h1>
-			<p className="mt-4 max-w-xl text-lg">Worked examples for making product, launch and ad videos with Claude Code and cizle skills.</p>
-			<div className="mt-8 grid gap-4">
-				{posts.isLoading ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-32" />) : (posts.data || []).map((p) => (
-					<article key={p.slug} className="reveal group relative rounded-lg border border-border bg-surface p-5 transition-colors hover:bg-tile-2 sm:p-6">
-						<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-							<time dateTime={p.date}>{fmtDate(p.date)}</time>·<span>{p.minutes} min read</span>
-							{p.tags.slice(0, 2).map((t) => <Badge key={t} tone="outline">{t}</Badge>)}
-						</div>
-						<h2 className="mt-2 text-lg font-semibold tracking-tight text-balance">
-							<Link to="/blog/$slug" params={{ slug: p.slug }} className="after:absolute after:inset-0 after:rounded-lg">{p.title}</Link>
-						</h2>
-						<p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-						<p className="mt-3 inline-flex items-center gap-1 text-sm font-medium">Read article →</p>
-					</article>
+		<div className="mx-auto max-w-[1200px] px-[var(--margin)] py-12 sm:py-16">
+			<h1 className="display" style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", maxWidth: "16ch" }}>Guides for making videos with Claude</h1>
+			<p className="mt-4 max-w-xl text-lg text-muted-foreground">Copy-paste prompts, the best free audio, and what is inside the Pro packs. Every post shows the work and credits the people who made it.</p>
+			<ul className="mt-10 grid gap-6 sm:grid-cols-2">
+				{index.map((p, i) => (
+					<li key={p.slug} className={i === 0 ? "sm:col-span-2" : ""}>
+						<article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-surface transition-colors hover:bg-tile-2">
+							<img src={p.banner} width={1200} height={630} alt="" loading={i < 2 ? "eager" : "lazy"} className="aspect-[1200/630] w-full object-cover" />
+							<div className="flex flex-1 flex-col p-5 sm:p-6">
+								<p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+									<time dateTime={p.date}>{fmtDate(p.date)}</time>·<span>{p.minutes} min read</span>·<span>{p.kicker}</span>
+								</p>
+								<h2 className="mt-2 text-xl font-semibold tracking-tight text-balance">
+									<Link to="/blog/$slug" params={{ slug: p.slug }} className="after:absolute after:inset-0">{p.title}</Link>
+								</h2>
+								<p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+							</div>
+						</article>
+					</li>
 				))}
-			</div>
+			</ul>
 		</div>
 	);
 }
 
 export function BlogPostPage({ slug }: { slug: string }) {
-	const post = usePost(slug);
-	const p = post.data;
-	const skill = useSkill(p?.skill || undefined);
-	useHead({ title: p ? `${p.title} | cizle` : "Article | cizle", description: p?.description || "", path: `/blog/${slug}`, jsonLd: p ? postJsonLd(p) : undefined });
-	if (post.isLoading) return <div className="mx-auto max-w-3xl space-y-3 px-4 py-12"><Skeleton className="h-9 w-3/4" /><Skeleton className="h-4" /><Skeleton className="h-64" /></div>;
-	if (!p) return <div className="mx-auto max-w-3xl px-4 py-24 text-center"><p className="font-medium">We could not find that article.</p><Button asChild className="mt-4"><Link to="/blog">All articles</Link></Button></div>;
+	const meta = index.find((p) => p.slug === slug);
+	const [post, setPost] = useState<Full | null>(null);
+	const ref = useRef<HTMLDivElement>(null);
+	const navigate = useNavigate();
+	const { resolved } = useTheme();
+
+	useEffect(() => {
+		setPost(null);
+		const load = loaders[`../generated/blog/${slug}.json`];
+		if (load) load().then((m) => setPost(m.default));
+	}, [slug]);
+
+	useHead({
+		enabled: Boolean(meta),
+		title: meta ? `${meta.title} | cizle` : "Article not found | cizle",
+		description: meta?.description ?? "",
+		path: `/blog/${slug}`,
+		image: meta?.banner,
+		type: "article",
+		jsonLd: post?.ld,
+	});
+
+	// scroll to #section once the article is in the page
+	useEffect(() => {
+		if (post && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+	}, [post]);
+
+	// Mermaid: the diagram source is in the HTML; the library is only loaded when a post has one
+	useEffect(() => {
+		const root = ref.current;
+		if (!post || !root) return;
+		const nodes = [...root.querySelectorAll<HTMLElement>("pre.mermaid")];
+		if (!nodes.length) return;
+		let dead = false;
+		import("mermaid").then(({ default: mermaid }) => {
+			if (dead) return;
+			mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: resolved === "dark" ? "dark" : "neutral", fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif", themeVariables: { fontSize: "15px" }, flowchart: { useMaxWidth: false } });
+			for (const n of nodes) {
+				n.dataset.src ??= n.textContent ?? "";
+				n.removeAttribute("data-processed");
+				n.textContent = n.dataset.src;
+			}
+			mermaid.run({ nodes }).catch(() => {});
+		});
+		return () => {
+			dead = true;
+		};
+	}, [post, resolved]);
+
+	const onClick = async (e: MouseEvent<HTMLDivElement>) => {
+		const t = e.target as HTMLElement;
+		const copy = t.closest<HTMLElement>("[data-copy]");
+		if (copy) {
+			const text = copy.closest("figure")?.querySelector("code")?.textContent ?? "";
+			if (await copyText(text)) {
+				copy.textContent = "Copied";
+				toast.success("Copied to clipboard");
+				setTimeout(() => (copy.textContent = "Copy"), 1800);
+			} else toast.error("Could not copy");
+			return;
+		}
+		const link = t.closest<HTMLElement>("[data-copy-link]");
+		if (link) {
+			if (await copyText(link.dataset.copyLink || location.href)) toast.success("Link copied");
+			return;
+		}
+		const a = t.closest<HTMLAnchorElement>("a[href]");
+		if (a && a.origin === location.origin && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !a.pathname.endsWith(".md") && a.pathname !== location.pathname) {
+			e.preventDefault();
+			navigate({ to: (a.pathname + a.search + a.hash) as never });
+		}
+	};
+
+	if (!meta)
+		return (
+			<div className="mx-auto max-w-[1200px] px-[var(--margin)] py-20">
+				<h1 className="display text-4xl">Article not found</h1>
+				<p className="mt-3 text-muted-foreground">It may have moved. <Link to="/blog" className="underline">See all articles</Link>.</p>
+			</div>
+		);
 	return (
-		<article className="board-w max-w-3xl px-[var(--margin)] py-12 sm:py-16">
-			<nav aria-label="Breadcrumb" className="text-xs text-muted-foreground"><Link to="/blog" className="hover:text-foreground">Blog</Link> / <span>{p.title}</span></nav>
-			<header className="mt-4">
-				<h1 className="display" style={{ fontSize: "clamp(2.5rem, 5.5vw, 5rem)" }}>{p.title}</h1>
-				<p className="mt-3 text-base leading-relaxed text-muted-foreground">{p.description}</p>
-				<p className="mt-3 text-xs text-muted-foreground"><time dateTime={p.date}>{fmtDate(p.date)}</time> · {p.minutes} min read · by the cizle team</p>
-			</header>
-			<div className="prose-cizle prose-docs mt-8 !text-base" dangerouslySetInnerHTML={{ __html: p.html || "" }} />
-			{skill.data ? (
-				<aside aria-label="Try the skill" className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-5">
-					<div>
-						<p className="text-sm font-semibold">Try it: {skill.data.name}</p>
-						<p className="mt-0.5 max-w-md text-xs text-muted-foreground">{skill.data.summary}</p>
-					</div>
-					<div className="flex gap-2">
-						<Button asChild><Link to="/skills/$slug" params={{ slug: skill.data.slug }}>Open skill</Link></Button>
-						{!skill.data.locked ? <CopyButton text={skill.data.cli} label="Copy install" done="Install command copied" /> : null}
-					</div>
-				</aside>
-			) : null}
-		</article>
+		<div ref={ref} onClick={onClick}>
+			{post ? <div dangerouslySetInnerHTML={{ __html: post.html }} /> : (
+				<div className="post">
+					<Skeleton className="aspect-[1200/630] w-full" />
+					<h1>{meta.title}</h1>
+					<p className="post-desc">{meta.description}</p>
+				</div>
+			)}
+		</div>
 	);
 }

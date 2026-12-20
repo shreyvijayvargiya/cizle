@@ -127,27 +127,10 @@ write("content/faq.json", faq);
 	console.log(`learn: ${clips.length} films from marketing/learn`);
 }
 
-/* blog */
-const posts = fs
-	.readdirSync(path.join(SITE_DIR, "content", "blog"))
-	.filter((f) => f.endsWith(".md"))
-	.map((f) => {
-		const { data, content } = matter(fs.readFileSync(path.join(SITE_DIR, "content", "blog", f), "utf8"));
-		const slug = f.replace(/\.md$/, "");
-		const { html, toc } = withIds(finish(md(content.replaceAll("https://cizle.dev", SITE_URL))));
-		const words = content.split(/\s+/).length;
-		if (data.skill && !bySlug.has(data.skill)) throw new Error(`blog ${slug}: unknown skill "${data.skill}"`);
-		for (const m of content.matchAll(/\]\(\/skills\/([a-z0-9-]+)\)/g)) if (!bySlug.has(m[1])) throw new Error(`blog ${slug}: link to unknown skill "${m[1]}"`);
-		return { slug, title: data.title, description: data.description, date: new Date(data.date).toISOString().slice(0, 10), tags: data.tags || [], skill: data.skill || null, minutes: Math.max(1, Math.round(words / 220)), html, toc };
-	})
-	.sort((a, b) => b.date.localeCompare(a.date));
-for (const p of posts) write(`blog/${p.slug}.json`, p);
-write("blog.json", posts.map(({ html, toc, ...p }) => p));
-
 const versions = buildVersions(write);
 const creators = buildCreators();
 write("creators.json", { generatedAt: new Date().toISOString(), total: creators.length, platforms: creators.reduce((m, c) => ((m[c.platform] = (m[c.platform] || 0) + 1), m), {}), creators });
 console.log(`creators: ${creators.length} unique (${creators.filter((c) => c.platform === "x").length} on X, ${creators.filter((c) => c.platform === "github").length} on GitHub) · ${creators[0]?.handle} leads with ${creators[0]?.total}`);
 for (const v of versions) console.log(`${v.version}: ${v.counts.prompts} prompts (${v.counts.with_video} with video) + ${v.counts.skills} skills in ${Object.keys(v.languages).length} languages · folder ${v.folder}`);
 console.log(`gallery: ${gallery.length} prompts (${gallery.filter((g) => g.tier === "free").length} free)`);
-console.log(`content: ${skills.length} skills (${skills.filter((s) => s.tier === "free").length} free), ${posts.length} posts → public/ for ${siteConfig.name} at ${SITE_URL}`);
+console.log(`content: ${skills.length} skills (${skills.filter((s) => s.tier === "free").length} free) → public/ for ${siteConfig.name} at ${SITE_URL}`);

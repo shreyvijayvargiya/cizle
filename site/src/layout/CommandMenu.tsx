@@ -8,7 +8,8 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Dialog, DialogContent } from "@/components/ui/menu";
 import { useAuth } from "@/lib/auth";
 import { SITE, PREMIUM, BLOG } from "@/lib/config";
-import { usePosts, useSkills, useFuse } from "@/lib/data";
+import { useSkills, useFuse } from "@/lib/data";
+import blogIndex from "@/generated/blog-index.json";
 import { useTheme } from "@/lib/theme";
 
 type Action = { id: string; label: string; icon: Parameters<typeof Icon>[0]["icon"]; run: () => void; hint?: string; keywords?: string };
@@ -19,7 +20,6 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
 	const { user, signOut, isPro } = useAuth();
 	const { resolved, setTheme } = useTheme();
 	const skills = useSkills();
-	const posts = usePosts();
 	const fuse = useFuse(skills.data?.skills);
 	const [q, setQ] = useState("");
 
@@ -55,7 +55,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
 	const term = q.trim().toLowerCase();
 	const shownActions = term ? actions.filter((a) => `${a.label} ${a.keywords || ""}`.toLowerCase().includes(term)) : actions.slice(0, 6);
 	const shownSkills = term ? fuse.search(term).slice(0, 8).map((r) => r.item) : (skills.data?.skills || []).filter((s) => s.featured).slice(0, 6);
-	const shownPosts = BLOG && term ? (posts.data || []).filter((p) => `${p.title} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(term)).slice(0, 3) : [];
+	const shownPosts = BLOG && term ? blogIndex.filter((p) => `${p.title} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(term)).slice(0, 3) : [];
 
 	return (
 		<Dialog

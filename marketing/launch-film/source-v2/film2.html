@@ -1,0 +1,216 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#07070b}
+body{font-family:'Inter',system-ui,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 700px at 50% 40%,#14141f 0%,#07070b 70%)}
+#floorwrap{position:absolute;left:-600px;right:-600px;bottom:-40px;height:620px;perspective:900px;perspective-origin:50% 0;opacity:.55;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent 100%)}
+#floor{position:absolute;inset:0;transform:rotateX(68deg);transform-origin:50% 0;background-image:linear-gradient(rgba(120,110,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(120,110,255,.45) 2px,transparent 2px);background-size:120px 120px}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.5}
+#o1{width:700px;height:700px;left:-150px;top:-200px;background:#5b4bff}
+#o2{width:800px;height:800px;right:-250px;bottom:-300px;background:#ff3d81}
+.sc{position:absolute;inset:0;visibility:hidden;perspective:2000px}
+.shot{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 60px 140px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.1);transform-style:preserve-3d;background:#111}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.h{position:absolute;font-weight:800;letter-spacing:-.045em;line-height:.98}
+.glass{position:absolute;background:rgba(18,18,28,.72);border:2px solid rgba(255,255,255,.14);border-radius:32px;backdrop-filter:blur(18px);padding:34px 44px}
+.lbl{font:700 26px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.num{font-weight:800;font-size:150px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.sub{font-size:30px;color:#b9b9cc;margin-top:8px}
+.y{color:#ffd23f}.p{color:#ff4d8d}.b{color:#7b8bff}.g{color:#3ee6a0}
+.w{display:inline-block;will-change:transform}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.code{font:500 30px/1.5 'JetBrains Mono',monospace;white-space:pre;color:#d8d8ef}
+.k{color:#ff7ab6}.s{color:#ffd23f}.n{color:#3ee6a0}.c{color:#6b6b88}
+#eq{position:absolute;display:flex;gap:7px;align-items:flex-end}
+#eq i{display:block;width:14px;border-radius:7px;background:linear-gradient(#ff4d8d,#7b8bff)}
+.conf{position:absolute;width:16px;height:26px;left:0;top:0;border-radius:3px}
+.chip{display:inline-block;padding:12px 26px;border-radius:99px;font-weight:700;font-size:32px;margin-right:16px}
+</style></head><body>
+<div id="stage">
+ <div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+ <div id="floorwrap"><div id="floor"></div></div>
+
+ <!-- A hook -->
+ <div class="sc" id="sA">
+  <div class="h" id="hA" style="left:140px;top:300px;font-size:176px;width:1650px"></div>
+  <svg id="lens" style="position:absolute;left:1300px;top:700px" width="190" height="190" viewBox="0 0 100 100"><circle cx="42" cy="42" r="28" fill="none" stroke="#ffd23f" stroke-width="7"/><line x1="63" y1="63" x2="90" y2="90" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/></svg>
+ </div>
+ <!-- B boring -->
+ <div class="sc" id="sB">
+  <div class="h" id="hB" style="left:140px;top:150px;font-size:150px;width:1650px"></div>
+  <div id="dull" style="position:absolute;left:560px;top:690px;width:800px;height:340px;border-radius:26px;background:#25252b;border:2px solid #3a3a44;font:500 34px 'JetBrains Mono';color:#6d6d78;padding:34px"><div>crossfade_final_v7.mp4</div><div style="margin-top:20px;height:10px;border-radius:5px;background:#34343c;width:80%"></div></div>
+  <div id="strike" style="position:absolute;left:520px;top:850px;width:880px;height:14px;border-radius:7px;background:#ff4d8d;transform-origin:0 50%;transform:rotate(-4deg) scaleX(0)"></div>
+ </div>
+ <!-- C logo -->
+ <div class="sc" id="sC">
+  <div class="shot" id="cHome" style="left:210px;top:170px;width:1500px;height:844px"><img src="shots/home.png"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(closest-side at 50% 50%,rgba(7,7,11,.985),rgba(7,7,11,.8))" id="cShade"></div>
+  <div class="h" id="logo" style="left:0;right:0;top:330px;text-align:center;font-size:330px;letter-spacing:-.07em"></div>
+  <div class="h" id="tag" style="left:0;right:0;top:700px;text-align:center;font-size:62px;letter-spacing:-.03em;font-weight:700;color:#d9d9ea">The prompt library for creators.</div>
+ </div>
+ <!-- D videos -->
+ <div class="sc" id="sD">
+  <div class="shot" id="dBack" style="left:700px;top:90px;width:1180px;height:664px"><img src="shots/videos2.png"></div>
+  <div class="shot" id="dMain" style="left:540px;top:260px;width:1280px;height:720px"><img src="shots/videos.png"></div>
+  <div class="glass" id="dCard" style="left:90px;top:230px;width:640px"><div class="lbl b">Video prompts</div><div class="num" id="nD">0</div><div class="sub">each with the video to prove it</div></div>
+  <div class="h" style="left:90px;top:760px;font-size:78px;width:640px" id="dTxt">Watch it.<br><span class="y">Copy it.</span></div>
+ </div>
+ <!-- E images -->
+ <div class="sc" id="sE">
+  <div class="shot" id="eBack" style="left:760px;top:120px;width:1120px;height:630px"><img src="shots/videos2.png"></div>
+  <div class="shot" id="eMain" style="left:150px;top:200px;width:1010px;height:780px"><img src="shots/images.png"></div>
+  <div class="glass" id="eCard" style="left:1140px;top:520px;width:680px"><div class="lbl p">Image prompts</div><div class="num" id="nE">0</div><div class="sub">copy one, change a line</div></div>
+  <div style="position:absolute;left:1140px;top:240px" id="eChips"><span class="chip" style="background:#ffd23f;color:#111">Copy the prompt</span><br><br><span class="chip" style="background:#3ee6a0;color:#111">Change a line</span><br><br><span class="chip" style="background:#7b8bff;color:#111">Make it yours</span></div>
+ </div>
+ <!-- F skill -->
+ <div class="sc" id="sF">
+  <div class="shot" id="fBg" style="left:300px;top:60px;width:1500px;height:844px;opacity:.28;filter:blur(6px)"><img src="shots/home.png"></div>
+  <div class="glass" id="fCode" style="left:110px;top:180px;width:960px;height:560px"><div class="lbl b" style="margin-bottom:22px;font-size:22px">SKILL · gsap-motion</div><div class="code" id="codeT"></div></div>
+  <div class="glass" id="fS1" style="left:1130px;top:120px;width:690px;padding:22px 40px"><div style="display:flex;align-items:baseline;gap:22px"><span class="num y" style="font-size:112px" id="nF1">0</span><span class="sub" style="font-size:32px">video prompts</span></div></div>
+  <div class="glass" id="fS2" style="left:1130px;top:340px;width:690px;padding:22px 40px"><div style="display:flex;align-items:baseline;gap:22px"><span class="num g" style="font-size:112px" id="nF2">0</span><span class="sub" style="font-size:32px">image prompts</span></div></div>
+  <div class="glass" id="fS3" style="left:1130px;top:560px;width:690px;padding:22px 40px"><div style="display:flex;align-items:baseline;gap:22px"><span class="num p" style="font-size:112px" id="nF3">0</span><span class="sub" style="font-size:32px">Claude Code skills</span></div></div>
+  <div class="h" id="fTxt" style="left:110px;top:830px;font-size:84px">Numbers that move. <span class="b">Built with a GSAP skill.</span></div>
+ </div>
+ <!-- G audio -->
+ <div class="sc" id="sG">
+  <div class="shot" id="gMain" style="left:80px;top:90px;width:1180px;height:664px"><img src="shots/audio.png"></div>
+  <div id="eq" style="left:110px;top:800px;width:1100px;height:200px"></div>
+  <div class="glass" id="gCard" style="left:1290px;top:200px;width:560px"><div class="lbl y">Audio library</div><div class="num" id="nG">0</div><div class="sub">music · ambience · sfx</div></div>
+  <div class="h" id="gTxt" style="left:1290px;top:620px;font-size:104px;width:600px">Sound,<br><span class="b">sorted.</span></div>
+ </div>
+ <!-- H pro -->
+ <div class="sc" id="sH">
+  <div class="shot" id="hA1" style="left:90px;top:300px;width:1120px;height:630px"><img src="shots/pro.png"></div>
+  <div class="shot" id="hA2" style="left:700px;top:190px;width:1120px;height:630px"><img src="shots/pack.png"></div>
+  <div class="h" id="hH" style="left:110px;top:60px;font-size:128px;width:1700px">Pro packs. <span class="p">Tested &amp; packed.</span></div>
+  <div class="glass" id="hCard" style="left:1250px;top:830px;width:580px;padding:22px 40px"><div style="display:flex;align-items:baseline;gap:20px"><span class="num y" style="font-size:96px" id="nH">0</span><span class="sub" style="font-size:30px;margin-top:0">prompts · 6 packs</span></div></div>
+ </div>
+ <!-- I finale -->
+ <div class="sc" id="sI">
+  <div class="h" id="mk1" style="left:0;right:0;top:250px;text-align:center;font-size:230px;letter-spacing:-.06em;white-space:nowrap"></div>
+  <div class="h" id="mk2" style="left:0;right:0;top:520px;text-align:center;font-size:230px;letter-spacing:-.06em;white-space:nowrap"></div>
+ </div>
+ <div class="sc" id="sJ">
+  <div class="h" id="endLogo" style="left:0;right:0;top:290px;text-align:center;font-size:380px;letter-spacing:-.07em"></div>
+  <div class="h y" id="endUrl" style="left:0;right:0;top:700px;text-align:center;font-size:120px;letter-spacing:-.04em">cizle.dev</div>
+  <div id="endSub" style="position:absolute;left:0;right:0;top:850px;text-align:center;font-size:44px;font-weight:700;color:#cfcfe2">Video prompts that already worked. Free to browse.</div>
+  <div id="confetti"></div>
+ </div>
+ <div id="flash"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DUR=40;
+// ---- text splitters
+function words(el,html){const out=[];html.replace(/<span class="(\w)">([^<]*)<\/span>|([^<]+)/g,(m,c,a,b)=>{(a||b).trim().split(/\s+/).forEach(w=>out.push(`<span class="w ${c||''}">${w}</span>`))});el.innerHTML=out.join(' ');return el.querySelectorAll('.w')}
+function letters(el,txt){el.innerHTML=[...txt].map(c=>`<span class="w">${c}</span>`).join('');return el.querySelectorAll('.w')}
+// eq bars
+const eq=$('eq');for(let i=0;i<56;i++){const b=document.createElement('i');b.style.height='20px';eq.appendChild(b)}
+const bars=eq.querySelectorAll('i');
+function eqUpdate(t){const on=t>=23.2&&t<28.4;bars.forEach((b,i)=>{const h=on?30+170*Math.abs(Math.sin(t*5.2+i*.55)*Math.cos(t*2.3+i*.21)*.7+Math.sin(t*9+i*1.3)*.3)*(1-Math.abs(i-28)/46):18;b.style.height=h+'px'})}
+// confetti
+const cf=$('confetti');const cols=['#ffd23f','#ff4d8d','#7b8bff','#3ee6a0','#fff'];let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const CONF=[];for(let i=0;i<110;i++){const e=document.createElement('div');e.className='conf';e.style.background=cols[i%5];cf.appendChild(e);CONF.push({e,x:200+rnd()*1520,y:-60-rnd()*500,vx:(rnd()-.5)*180,vy:260+rnd()*260,r:rnd()*360,vr:(rnd()-.5)*900,d:rnd()*1.2})}
+function confUpdate(t){const T=t-36.2;CONF.forEach(c=>{const dt=Math.max(0,T-c.d);c.e.style.transform=`translate(${c.x+c.vx*dt}px,${c.y+c.vy*dt}px) rotate(${c.r+c.vr*dt}deg)`;c.e.style.opacity=T>c.d?1:0})}
+// ---- timeline
+gsap.defaults({ease:'power3.out'});
+const tl=gsap.timeline({paused:true});
+const show=(id,a,b)=>{tl.set('#'+id,{visibility:'visible'},a).set('#'+id,{visibility:'hidden'},b)};
+// continuous background drift
+tl.fromTo('#floor',{backgroundPosition:'0px 0px'},{backgroundPosition:'0px 2400px',duration:DUR,ease:'none',immediateRender:true},0);
+tl.fromTo('#o1',{x:0,y:0},{x:320,y:180,duration:DUR,ease:'sine.inOut'},0);
+tl.fromTo('#o2',{x:0,y:0},{x:-300,y:-160,duration:DUR,ease:'sine.inOut'},0);
+const flash=(t,a=.7)=>tl.fromTo('#flash',{opacity:a},{opacity:0,duration:.5,ease:'power2.out',immediateRender:false},t);
+const out=(sel,t,d=.35)=>tl.to(sel,{opacity:0,duration:d,ease:'power2.in'},t);
+
+// A 0.1 - 3.0
+show('sA',0,3.0);
+const wA=words($('hA'),'Still searching for <span class="y">video ideas?</span>');
+tl.from(wA,{y:120,opacity:0,rotate:4,stagger:.13,duration:.7,ease:'back.out(1.6)'},.3);
+tl.fromTo('#lens',{x:0,y:0,rotate:-20,opacity:0},{opacity:1,duration:.3},.8).to('#lens',{x:-720,y:-120,rotate:10,duration:2,ease:'sine.inOut'},.8);
+out('#sA',2.65);
+// B 3.0 - 6.0
+show('sB',3.0,6.0);
+const wB=words($('hB'),'Still making <span class="p">boring</span> image transition videos?');
+tl.from(wB,{y:100,opacity:0,stagger:.09,duration:.65,ease:'back.out(1.5)'},3.15);
+tl.from('#dull',{y:200,opacity:0,duration:.7},3.6).to('#dull',{rotate:-3,duration:2,ease:'sine.inOut'},3.6);
+tl.to('#strike',{scaleX:1,duration:.4,ease:'power4.out'},4.6);
+out('#sB',5.65);
+// C 6.0 - 9.6
+show('sC',6.0,9.7);
+flash(6.0,.9);
+const lg=letters($('logo'),'cizle');
+tl.from(lg,{y:-500,opacity:0,rotate:-12,stagger:.07,duration:.75,ease:'bounce.out'},6.0);
+tl.from('#tag',{y:50,opacity:0,duration:.6},6.7);
+tl.fromTo('#cHome',{rotateX:18,rotateY:-16,y:120,scale:.9,opacity:0},{rotateX:8,rotateY:-8,y:0,scale:1,opacity:1,duration:1.2,immediateRender:true},6.0).to('#cHome',{rotateY:6,x:60,duration:3.2,ease:'sine.inOut'},7.2);
+out('#sC',9.3);
+// D 9.6 - 14.1
+show('sD',9.6,14.2);
+tl.fromTo('#dMain',{rotateY:-26,rotateX:8,x:260,opacity:0},{rotateY:-14,rotateX:5,x:0,opacity:1,duration:1,immediateRender:false},9.6).to('#dMain',{rotateY:-6,x:-40,scale:1.04,duration:3.6,ease:'sine.inOut'},10.6);
+tl.fromTo('#dBack',{rotateY:-30,opacity:0,y:60},{rotateY:-20,opacity:.55,y:0,duration:1.1,immediateRender:false},9.75).to('#dBack',{y:-40,duration:3.8,ease:'sine.inOut'},10.8);
+tl.from('#dCard',{x:-300,opacity:0,duration:.8},9.8);
+tl.from('#dTxt',{y:60,opacity:0,duration:.7},10.5);
+const stD={n:0};tl.fromTo(stD,{n:0},{n:2184,duration:2.4,ease:'power3.out',onUpdate:()=>$('nD').textContent=Math.round(stD.n).toLocaleString('en-US'),immediateRender:false},10.0);
+out('#sD',13.8);
+// E 14.1 - 19.3
+show('sE',14.1,19.4);
+tl.fromTo('#eMain',{rotateY:24,rotateX:6,x:-260,opacity:0},{rotateY:14,rotateX:4,x:0,opacity:1,duration:1,immediateRender:false},14.1).to('#eMain',{rotateY:6,x:30,duration:4.4,ease:'sine.inOut'},15.1);
+tl.fromTo('#eBack',{rotateY:-24,opacity:0,y:80},{rotateY:-16,opacity:.5,y:0,duration:1.1,immediateRender:false},14.25).to('#eBack',{y:-40,duration:4.5,ease:'sine.inOut'},15.3);
+tl.from('#eCard',{x:300,opacity:0,duration:.8},14.5);
+const chips=document.querySelectorAll('#eChips .chip');
+tl.from(chips,{x:120,opacity:0,stagger:.35,duration:.5},15.4);
+const stE={n:0};tl.fromTo(stE,{n:0},{n:2800,duration:2.6,ease:'power3.out',onUpdate:()=>$('nE').textContent=Math.round(stE.n).toLocaleString('en-US')+(stE.n>=2799?'+':''),immediateRender:false},14.7);
+out('#sE',18.9);
+// F 19.4 - 23.3
+show('sF',19.4,23.4);
+tl.from('#fBg',{opacity:0,duration:.8},19.4);
+tl.from('#fCode',{y:80,opacity:0,duration:.7},19.5);
+tl.from(['#fS1','#fS2','#fS3'],{x:200,opacity:0,stagger:.2,duration:.6},19.8);
+tl.from('#fTxt',{y:50,opacity:0,duration:.6},21.6);
+const CODE=[['<span class="c">// skill: gsap-motion</span>\n',0],['<span class="k">const</span> counter = { n: <span class="n">0</span> }\n',0],['gsap.<span class="n">to</span>(counter, {\n',0],['  n: <span class="n">2184</span>,\n',0],['  duration: <span class="n">2.4</span>,\n',0],['  ease: <span class="s">"power3.out"</span>,\n',0],['  onUpdate: render\n})',0]];
+const stC={p:0};const full=CODE.map(x=>x[0]).join('');const plain=full.replace(/<[^>]+>/g,'');
+tl.fromTo(stC,{p:0},{p:1,duration:2.1,ease:'none',onUpdate:()=>{const n=Math.floor(plain.length*stC.p);let out='',cnt=0,i=0,open=0;while(i<full.length&&cnt<n){if(full[i]=='<'){const j=full.indexOf('>',i);out+=full.slice(i,j+1);i=j+1;continue}out+=full[i++];cnt++}const stack=(out.match(/<span/g)||[]).length-(out.match(/<\/span>/g)||[]).length;out+='</span>'.repeat(Math.max(0,stack));$('codeT').innerHTML=out+'<span style="color:#7b8bff">▌</span>'},immediateRender:false},19.8);
+const f1={n:0},f2={n:0},f3={n:0};
+tl.fromTo(f1,{n:0},{n:2184,duration:2.2,onUpdate:()=>$('nF1').textContent=Math.round(f1.n).toLocaleString('en-US'),immediateRender:false},20.1);
+tl.fromTo(f2,{n:0},{n:2800,duration:2.2,onUpdate:()=>$('nF2').textContent=Math.round(f2.n).toLocaleString('en-US')+(f2.n>=2799?'+':''),immediateRender:false},20.3);
+tl.fromTo(f3,{n:0},{n:61,duration:2,onUpdate:()=>$('nF3').textContent=Math.round(f3.n)+(f3.n>=60?'+':''),immediateRender:false},20.5);
+out('#sF',23.0);
+// G 23.3 - 28.4
+show('sG',23.3,28.5);
+tl.fromTo('#gMain',{rotateY:20,rotateX:6,x:-200,opacity:0},{rotateY:10,rotateX:4,x:0,opacity:1,duration:1,immediateRender:false},23.3).to('#gMain',{rotateY:2,duration:4.4,ease:'sine.inOut'},24.3);
+tl.from('#eq',{opacity:0,y:80,duration:.7},23.7);
+tl.from('#gCard',{x:260,opacity:0,duration:.7},23.6);
+tl.from('#gTxt',{y:60,opacity:0,duration:.7},24.2);
+const stG={n:0};tl.fromTo(stG,{n:0},{n:373,duration:2.4,ease:'power3.out',onUpdate:()=>$('nG').textContent=Math.round(stG.n),immediateRender:false},23.9);
+out('#sG',28.0);
+// H 28.4 - 33
+show('sH',28.4,33.1);
+tl.from('#hH',{y:-80,opacity:0,duration:.7},28.4);
+tl.fromTo('#hA1',{rotateY:22,rotateX:5,x:-300,opacity:0},{rotateY:14,rotateX:4,x:0,opacity:1,duration:.9,immediateRender:false},28.55).to('#hA1',{y:-30,rotateY:8,duration:4,ease:'sine.inOut'},29.4);
+tl.fromTo('#hA2',{rotateY:-22,rotateX:5,x:300,opacity:0},{rotateY:-12,rotateX:4,x:0,opacity:1,duration:.9,immediateRender:false},28.8).to('#hA2',{y:30,rotateY:-6,duration:3.8,ease:'sine.inOut'},29.6);
+tl.from('#hCard',{y:120,opacity:0,duration:.7},29.7);
+const stH={n:0};tl.fromTo(stH,{n:0},{n:66,duration:1.8,onUpdate:()=>$('nH').textContent=Math.round(stH.n),immediateRender:false},29.8);
+out('#sH',32.7);
+// I 33.0 - 36.2
+show('sI',33.0,36.4);
+flash(33.0,.55);
+const m1=words($('mk1'),'MAKE <span class="y">CRAZY</span>'),m2=words($('mk2'),'LAUNCH <span class="b">VIDEOS.</span>');
+tl.from(m1,{scale:3,opacity:0,stagger:.22,duration:.45,ease:'power4.out'},33.1);
+tl.from(m2,{scale:3,opacity:0,stagger:.22,duration:.45,ease:'power4.out'},33.85);
+out('#sI',36.0,.3);
+// J 36.2 - 40
+show('sJ',36.2,40.1);
+flash(36.2,.9);
+const el=letters($('endLogo'),'cizle');
+tl.from(el,{y:-500,opacity:0,rotate:-10,stagger:.06,duration:.8,ease:'bounce.out'},36.2);
+tl.from('#endUrl',{y:60,opacity:0,duration:.6},37.0);
+tl.from('#endSub',{y:40,opacity:0,duration:.6},37.5);
+tl.to('#stage',{opacity:0,duration:.8,ease:'power2.in'},39.2);
+
+window.seek=t=>{tl.time(t,false);eqUpdate(t);if(t>=36)confUpdate(t)};
+window.ready=document.fonts.ready;
+seek(0);
+</script></body></html>
