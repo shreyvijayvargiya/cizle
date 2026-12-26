@@ -11,7 +11,7 @@ import { GALLERY_FILE, loadGallery } from "./gallery-source.mjs";
 import { NON_LATIN, englishRow } from "./gallery-english.mjs";
 
 const dry = process.argv.includes("--dry");
-const before = loadGallery(); // full text for premium rows when private/ is present
+const before = loadGallery().filter((r) => !r.id.startsWith("cizle:")); // full text for premium rows when private/ is present; own prompts live in content/video-prompts
 const out = before.map((r) => {
 	const { gid, truncated, ...rest } = englishRow(r);
 	return { ...rest, tier: "free", textLen: String(rest.text ?? "").length };

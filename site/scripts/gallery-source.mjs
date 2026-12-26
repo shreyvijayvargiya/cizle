@@ -43,6 +43,17 @@ function premiumText() {
 }
 export const hasFullPremiumText = () => Boolean(premiumText());
 
+/** cizle's own video prompts: one markdown file each (metadata on top, the prompt below), so a harvest import never drops them. */
+export const OWN_PROMPTS_DIR = path.join(SITE_DIR, "content", "video-prompts");
+function ownPrompts() {
+	if (!fs.existsSync(OWN_PROMPTS_DIR)) return [];
+	return fs.readdirSync(OWN_PROMPTS_DIR).filter((f) => f.endsWith(".md")).map((f) => {
+		const [, head, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(fs.readFileSync(path.join(OWN_PROMPTS_DIR, f), "utf8"));
+		const m = Object.fromEntries(head.split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
+		return { id: m.id, title: m.title, author: { handle: null, name: m.author, url: m.authorUrl }, category: m.category, tags: m.tags.split(",").map((t) => t.trim()), model: m.model, text: body.trim(), lang: m.lang, added: m.added, video: m.video, poster: m.poster, postUrl: null, tier: "free", sources: ["cizle"] };
+	});
+}
+
 /** Every entry. Premium text is the full text when the private file is present, otherwise the short opening that is committed. */
 export function loadGallery(file = GALLERY_FILE) {
 	if (!fs.existsSync(file)) return [];
@@ -52,6 +63,7 @@ export function loadGallery(file = GALLERY_FILE) {
 		.split("\n")
 		.filter(Boolean)
 		.map((l) => JSON.parse(l))
+		.concat(file === GALLERY_FILE ? ownPrompts() : [])
 		.filter((e) => !isRemoved({ id: e.id, handle: e.author?.handle })) // content/takedown.json
 		.map((e) => {
 			const tier = e.tier === "free" ? "free" : "premium";
