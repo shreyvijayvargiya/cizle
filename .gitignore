@@ -87,3 +87,6 @@ collections/*.zip
 content/cizle-pro-purchase/_zips/
 content/cizle-pro-purchase/selection.json
 site/dev-private/
+
+# paid download: never commit
+cizle-motion-studio-kit-v1.zip

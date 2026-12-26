@@ -1,0 +1,14 @@
+{
+	"name": "cizle",
+	"tagline": "Video prompts with the video they made",
+	"url": "cizle.dev/pro",
+	"cta": "Get the kit",
+	"logo": "ref/logo.svg",
+	"colors": { "bg": "#0e0e10", "fg": "#f5f5f4", "muted": "#a3a3a3", "accent": "#ff6a3d", "accent2": "#7c6cff" },
+	"fonts": { "heading": "Inter, ui-sans-serif, system-ui, sans-serif", "body": "Inter, ui-sans-serif, system-ui, sans-serif" },
+	"aspects": {
+		"16:9": { "width": 1920, "height": 1080 },
+		"9:16": { "width": 1080, "height": 1920 },
+		"1:1": { "width": 1080, "height": 1080 }
+	}
+}

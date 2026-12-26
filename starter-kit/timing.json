@@ -1,0 +1,24 @@
+{
+	"fps": 60,
+	"duration": 15,
+	"aspect": "16:9",
+	"scenes": [
+		{ "id": "hook", "start": 0, "end": 3, "kicker": "cizle Motion Studio Kit", "title": "Your launch video, written as code", "sub": "Rendered on your own machine" },
+		{ "id": "clock", "start": 3, "end": 6, "kicker": "One clock", "title": "timing.json runs every frame", "sub": "Same second, same pixels" },
+		{ "id": "prompts", "start": 6, "end": 9, "kicker": "30 motion prompts", "title": "Pick a starting point", "chips": ["Product demos", "Kinetic type", "Three.js loops", "UI micro-interactions"] },
+		{ "id": "agents", "start": 9, "end": 12, "kicker": "4 Claude Code agents", "title": "Plan, build, review, sound", "chips": ["director", "animator", "reviewer", "sound-editor"] },
+		{ "id": "cta", "start": 12, "end": 15, "kicker": "v1", "title": "Get the kit", "sub": "cizle.dev/pro" }
+	],
+	"sfx": [
+		{ "t": 0, "file": "sfx/impact.wav", "gain": 0.7 },
+		{ "t": 2.75, "file": "sfx/whoosh.wav" },
+		{ "t": 5.75, "file": "sfx/whoosh.wav" },
+		{ "t": 6.3, "file": "sfx/pop.wav" },
+		{ "t": 6.5, "file": "sfx/pop.wav" },
+		{ "t": 6.7, "file": "sfx/pop.wav" },
+		{ "t": 6.9, "file": "sfx/pop.wav" },
+		{ "t": 8.75, "file": "sfx/whoosh.wav" },
+		{ "t": 10.8, "file": "sfx/rise.wav", "gain": 0.6 },
+		{ "t": 12, "file": "sfx/chime.wav" }
+	]
+}

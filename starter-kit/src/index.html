@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion template</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; transition: none !important; animation: none !important; }
+body { background: #000; overflow: hidden; }
+#stage { position: relative; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: calc(var(--u) * 8); }
+.kicker { font-size: calc(var(--u) * 3); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.title { font-family: var(--heading); font-size: calc(var(--u) * 9.5); line-height: 1.02; letter-spacing: -.035em; word-spacing: .08em; font-weight: 700; max-width: 15ch; margin-top: calc(var(--u) * 2.5); }
+.title span { display: inline-block; }
+.sub { font-size: calc(var(--u) * 3.6); color: var(--muted); margin-top: calc(var(--u) * 3); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 4.5); max-width: calc(var(--u) * 130); }
+.chip { font-size: calc(var(--u) * 2.8); padding: .5em 1em; border-radius: 99px; border: 1px solid #ffffff2e; background: #ffffff10; }
+#bar { position: absolute; left: 0; bottom: 0; height: calc(var(--u) * .7); background: var(--accent); }
+#logo { position: absolute; top: calc(var(--u) * 4); left: calc(var(--u) * 4); height: calc(var(--u) * 7); width: auto; }
+</style>
+</head>
+<body>
+<div id="stage"><div class="layer" id="bg"></div><div id="scenes"></div><img id="logo" alt=""><div id="bar"></div></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
