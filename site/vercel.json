@@ -93,6 +93,10 @@
 		{
 			"source": "/mcp",
 			"destination": "/api/mcp"
+		},
+		{
+			"source": "/api/(v1|vid)/(.*)",
+			"destination": "/api/[...slug]"
 		}
 	],
 	"redirects": [
