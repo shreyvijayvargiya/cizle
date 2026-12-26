@@ -2,6 +2,7 @@
 title: "50 video prompts for founders, creators and SaaS builders"
 description: "50 free, copy-paste AI video prompts for launch videos, app previews, explainers and showreels. Each one sits under the demo video it made."
 date: 2026-12-20
+updated: 2026-12-26
 tags: [video prompts, launch video, claude code, saas]
 kicker: "Video prompts"
 related: [cizle-pro-video-prompt-packs, top-free-audio-for-launch-videos]
@@ -9,7 +10,6 @@ toc: 3
 ---
 # 50 video prompts for founders, creators and SaaS builders. Bookmark this.
 
-![50 video prompts you can copy: watch the video, paste the prompt](x-article-top-50-banner.png)
 
 Most people use AI video the same way: open a blank box, type a vague idea, get something generic.
 
@@ -79,7 +79,7 @@ The video every product needs on day one. Use these for Product Hunt, X, LinkedI
 Cinematic launch announcement: tension, build, reveal, one proof beat, outro. Fewer words than any other type.
 **Format:** 9:16, 20s
 
-<video src="https://cizle.dev/videos/cizle-launch.mp4" poster="https://cizle.dev/videos/cizle-launch-poster.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/launch-teaser.mp4" poster="https://www.cizle.dev/videos/blog/launch-teaser.jpg" title="Launch teaser" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a Launch teaser video for [YOUR PRODUCT URL]. Follow this guide exactly, using only facts from the product's own pages.
@@ -112,7 +112,7 @@ Make a Launch teaser video for [YOUR PRODUCT URL]. Follow this guide exactly, us
 Timestamped script for a lead-finding product: three signals, an offer, a CTA. Hard rule: never show the product posting or messaging on the user's behalf, no invented stats.
 **Format:** 70s, 1920x1080, voiceover
 
-<video src="https://cizle.dev/v/x-2104340002905919988.mp4" poster="https://cizle.dev/v/x-2104340002905919988.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/70-second-saas-launch-film-with-voiceover.mp4" poster="https://www.cizle.dev/videos/blog/70-second-saas-launch-film-with-voiceover.jpg" title="70-second SaaS launch film with voiceover" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 <inputs>
@@ -139,7 +139,7 @@ Never show the product sending, posting or messaging for the user. No invented s
 The shortest strong launch prompt in the set. It reads your landing page and codebase to pull the real copy, colours, font and logo, then checks its own frames before showing you.
 **Format:** 30s, Remotion
 
-<video src="https://cizle.dev/v/x-2104230888812724497.mp4" poster="https://cizle.dev/v/x-2104230888812724497.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/30-second-saas-launch-video-in-remotion.mp4" poster="https://www.cizle.dev/videos/blog/30-second-saas-launch-video-in-remotion.jpg" title="30-second SaaS launch video in Remotion" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Act as a senior motion designer and build a 30-second launch video for [product] in Remotion, entirely in code so I can edit and re-render it: first read my landing page and codebase to pull the real story, copy, colors, font and logo file (trace the logo to SVG so it stays sharp and can be animated), then write the video as one story (why the market matters, why it's painful today, how [product] fixes it, what you get) in 4 to 5 scenes with one short title each, animate everything like a premium product film (kinetic typography word by word, spring easing, smooth camera pushes and pans, depth and glow, elements that build in on the beat instead of just appearing), keep each scene on screen long enough to read, add one soft sound effect for every element that appears and silence otherwise, and end on a memorable animated logo reveal with the tagline and URL, then render it, check the frames yourself and fix anything that overlaps, clips or feels rushed before showing me the result.
@@ -150,7 +150,7 @@ Act as a senior motion designer and build a 30-second launch video for [product]
 Beat-by-beat structure for a model or tool release: research and cite every fact first, then eclipse, terminal, benchmark bars, pricing, end card. Swap the product, keep the structure.
 **Format:** 40s, 1920x1080, 60fps
 
-<video src="https://cizle.dev/v/x-2104638261604053136.mp4" poster="https://cizle.dev/v/x-2104638261604053136.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/40-second-black-and-white-release-film.mp4" poster="https://www.cizle.dev/videos/blog/40-second-black-and-white-release-film.jpg" title="40-second black-and-white release film" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a 40-second launch film for Grok 4.7 (released Sept 21, 2026), 1920x1080, 60fps, pure code.
@@ -175,7 +175,7 @@ Build: one HTML file where every frame is computed from time (seek(t)), animated
 Animates the real SVG logo strokes, brand colours, font and UI components. All demo data fake, only real product claims, something moves on every beat. Names [YOUR PRODUCT]; swap it.
 **Format:** 15s
 
-<video src="https://cizle.dev/v/x-2103920117025554453.mp4" poster="https://cizle.dev/v/x-2103920117025554453.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/15-second-launch-video-from-a-real-brand-kit.mp4" poster="https://www.cizle.dev/videos/blog/15-second-launch-video-from-a-real-brand-kit.jpg" title="15-second launch video from a real brand kit" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a 15-second launch video for [YOUR URL] an AI SDR (sales rep) for cold email. Make it showreel-grade: dynamic, kinetic motion graphics. Go all out.
@@ -192,7 +192,7 @@ Rules: all demo data is fake (made-up people and companies, no real leads). Show
 Breaks your landing page into nine scenes, resets the copy word for word in web fonts and redraws the logo as SVG. Great for repurposing a page into Reels or Shorts.
 **Format:** 9 scenes, vertical, 60fps
 
-<video src="https://cizle.dev/v/x-2106307182019145882.mp4" poster="https://cizle.dev/v/x-2106307182019145882.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/landing-page-to-9-scene-vertical-video.mp4" poster="https://www.cizle.dev/videos/blog/landing-page-to-9-scene-vertical-video.jpg" title="Landing page to 9-scene vertical video" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 1. Break the LP (landing page) down into 9 scenes and make it the structure of a vertical video. Reset the copy word for word in web fonts, and redraw the logo in SVG.
@@ -207,7 +207,7 @@ Breaks your landing page into nine scenes, resets the copy word for word in web 
 The shortest "go all out" showreel prompt: real screenshots, logo and assets broken into components and animated, music matched to motion.
 **Format:** 30s
 
-<video src="https://cizle.dev/v/x-2105268326381625845.mp4" poster="https://cizle.dev/v/x-2105268326381625845.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/one-prompt-from-your-codebase-to-a-launch-video.mp4" poster="https://www.cizle.dev/videos/blog/one-prompt-from-your-codebase-to-a-launch-video.jpg" title="One prompt from your codebase to a launch video" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a dynamic 30-second motion graphics video that shows what an incredible motion designer you are, like it's your showreel for a résumé. go all out.
@@ -219,7 +219,7 @@ Make it a video to introduce [YOUR PRODUCT] ([YOUR PRODUCT URL]). Use actual pro
 Paste your site and the model first explores the product, audience and visual identity, then builds the film. The most reused URL-to-video pattern in the library.
 **Format:** Showreel, 16:9
 
-<video src="https://cizle.dev/v/x-2104562535340884325.mp4" poster="https://cizle.dev/v/x-2104562535340884325.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/website-url-to-motion-showreel.mp4" poster="https://www.cizle.dev/videos/blog/website-url-to-motion-showreel.jpg" title="Website URL to motion showreel" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 make a dynamic motion graphics video about [PASTE YOUR WEBSITE HERE] that shows what an incredible motion designer you are, like it's your showreel for a résumé. go all out.
@@ -258,7 +258,7 @@ go absolutely wild.
 Two prompts in one: research the site and build a HyperFrames project, then a second pass that fixes slow, boring spots. The follow-up is the real trick.
 **Format:** HyperFrames Studio project
 
-<video src="https://cizle.dev/v/x-2103481296018092204.mp4" poster="https://cizle.dev/v/x-2103481296018092204.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/url-to-launch-video-plus-a-v2-feedback-prompt.mp4" poster="https://www.cizle.dev/videos/blog/url-to-launch-video-plus-a-v2-feedback-prompt.jpg" title="URL to launch video, plus a v2 feedback prompt" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a launch video for [YOUR PRODUCT URL] using HyperFrames. Research [YOUR PRODUCT URL] yourself and identify its unique value proposition, then communicate that proposition accurately. Make the video exciting, engaging, modern, and worthy of a contemporary product launch. Its UI, colors, typography, branding, design language, and motion language should feel unmistakably Cosmos. Choose the concept, story, copy, pacing, imagery, and animation yourself. Build a complete, playable HyperFrames Studio project in this folder, review it at normal speed, and give me the Studio link.
@@ -275,7 +275,7 @@ As I'm looking at it, in some places it feels a bit slow. In some places it feel
 The clean version of the URL-to-launch prompt with the "make it exciting, faster cuts" revision built in.
 **Format:** HyperFrames
 
-<video src="https://cizle.dev/v/x-2103538922194366945.mp4" poster="https://cizle.dev/v/x-2103538922194366945.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/hyperframes-launch-template.mp4" poster="https://www.cizle.dev/videos/blog/hyperframes-launch-template.jpg" title="HyperFrames launch template" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a launch video for (ur brand) using HyperFrames. Research (ur website) yourself and identify its unique value proposition, then communicate that proposition accurately. Make the video exciting, engaging, modern, and worthy of a contemporary product launch. Its UI, colors, typography, branding, design language, and motion language should feel unmistakably Cosmos. Choose the concept, story, copy, pacing, imagery, and animation yourself. Build a complete, playable HyperFrames Studio project in this folder, review it at normal speed, and give me the Studio link.
@@ -287,7 +287,7 @@ want you to examine your result visually. I want you to examine the rhythm of it
 Turns a site into an 8-bar 3D film rendered in Blender. A Python timeline file is the single clock for capture, 3D and sound.
 **Format:** 1920x1080, 30fps, Blender
 
-<video src="https://cizle.dev/v/x-2113088964735480263.mp4" poster="https://cizle.dev/v/x-2113088964735480263.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/3d-motion-film-of-your-website.mp4" poster="https://www.cizle.dev/videos/blog/3d-motion-film-of-your-website.jpg" title="3D motion film of your website" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make an 8-bar 3D motion design film of my website: 1920x1080, 30 fps, Blender Cycles on GPU, headless, built entirely from code, in this folder.
@@ -322,7 +322,7 @@ TIMING
 Tells the model to research the product, reuse the logo and icon assets from the app and render at 60fps with motion blur on text transitions.
 **Format:** Under 60s, 60fps, Remotion
 
-<video src="https://cizle.dev/v/x-2103874453687992769.mp4" poster="https://cizle.dev/v/x-2103874453687992769.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/research-first-product-showreel.mp4" poster="https://www.cizle.dev/videos/blog/research-first-product-showreel.jpg" title="Research-first product showreel" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Do your research on [YOUR PRODUCT]. Make a dynamic under-a-minute motion graphics video on [YOUR PRODUCT] that shows what an incredible motion designer you are, like it's your showreel - Go all out!
@@ -341,7 +341,7 @@ The video must be super smooth, render at 60fps. Use motion blur on text between
 Give it your site URL and get back a dynamic 30-second launch video.
 **Format:** 16:9, 30s
 
-<video src="https://cizle.dev/v/x-2104490501340623150.mp4" poster="https://cizle.dev/v/x-2104490501340623150.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/30-second-launch-video-from-your-site-url.mp4" poster="https://www.cizle.dev/videos/blog/30-second-launch-video-from-your-site-url.jpg" title="30-second launch video from your site URL" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a dynamic 30sec launch vdo for your site url here. Make it feel like a high-end motion designer’s resume/showreel piece, bold, cinematic, polished, and visually impressive. Showcase the website’s identity, UI, features, and overall concept through fast-paced motion graphics, smooth transitions, kinetic typography, creative camera movements, and strong visual storytelling.
@@ -354,7 +354,7 @@ Go all out with the motion design. Make every second feel intentional and demons
 A tidy 30-second showcase with real screenshots, logo and music that matches the motion.
 **Format:** 16:9, 30s
 
-<video src="https://cizle.dev/v/x-2103845264649761062.mp4" poster="https://cizle.dev/v/x-2103845264649761062.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/professional-30-second-product-showreel.mp4" poster="https://www.cizle.dev/videos/blog/professional-30-second-product-showreel.jpg" title="Professional 30-second product showreel" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a dynamic 30-second motion graphics video that shows what an incredible motion designer you are, like it's your showreel for a résumé. go all out.  Make it a video to introduce [YOUR URL] Use actual product screenshot/logo/assets Must have music and motion must match the music  Do it like a real professional production video, not like a demo or prototype. Add more animation and motion design; avoid using screenshots as raw; instead, break them down into components/icons so we can animate those too. Make the motions more juicy. Use the best motion design techniques you can.
@@ -369,7 +369,7 @@ Show the product itself: screens, flows, features, releases and your repo.
 Records each real feature running in the simulator, lets each one "break out of the phone", and keeps text clear of TikTok and Instagram UI.
 **Format:** 45-50s, vertical
 
-<video src="https://cizle.dev/v/x-2103743617848459762.mp4" poster="https://cizle.dev/v/x-2103743617848459762.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/45-50-second-vertical-app-tour.mp4" poster="https://www.cizle.dev/videos/blog/45-50-second-vertical-app-tour.jpg" title="45-50 second vertical app tour" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a 45–50 second vertical video for my app: a glance inside the app.
@@ -389,7 +389,7 @@ Show every feature, use motion, be creative. I want it good enough for your CV.
 A short, direct brief for an App Store preview video that asks the model to research what converts, then build it with JavaScript, Playwright and FFmpeg.
 **Format:** App Store preview
 
-<video src="https://cizle.dev/v/x-2105287909343428943.mp4" poster="https://cizle.dev/v/x-2105287909343428943.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/app-store-preview-video.mp4" poster="https://www.cizle.dev/videos/blog/app-store-preview-video.jpg" title="App Store preview video" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 I want to test your video creation capabilities. I want you to create a launch-style video (like when a big brand launches a new feature) to use as an App Store preview video. Look up best practices and what converts best for these types of videos.
@@ -402,7 +402,7 @@ To create the video, use only JavaScript, Playwright, and FFmpeg. I added the hy
 Feels safe, premium and simple within three seconds. One HTML file at iPhone size you can screen-record for your onboarding video.
 **Format:** HTML, 390x844
 
-<video src="https://cizle.dev/v/x-2102681647720395115.mp4" poster="https://cizle.dev/v/x-2102681647720395115.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/animated-welcome-screen-for-a-fintech-or-wallet-app.mp4" poster="https://www.cizle.dev/videos/blog/animated-welcome-screen-for-a-fintech-or-wallet-app.jpg" title="Animated welcome screen for a fintech or wallet app" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create an animated welcome screen for a mobile crypto wallet called "Nova". It's the first thing a new user sees — within 3 seconds it should feel safe, premium and simple.
@@ -425,7 +425,7 @@ Technical: single HTML file with CSS and vanilla JS, no external libraries, size
 Strict storyboard: product, two-step demo, result with a visible hold, name card. Only your own assets, no invented sales data, and it stops if assets are missing.
 **Format:** 15s, 1080x1920, Remotion
 
-<video src="https://cizle.dev/v/x-2105902139902246969.mp4" poster="https://cizle.dev/v/x-2105902139902246969.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/15-second-vertical-product-usage-video.mp4" poster="https://www.cizle.dev/videos/blog/15-second-vertical-product-usage-video.jpg" title="15-second vertical product usage video" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Please make a 15-second product usage instruction video in the current project, using Remotion, vertical 1080×1920, 30fps, 450 frames in total. Use only the product images provided in the assets directory and the facts I give you; do not download unfamiliar assets, and do not invent sales data.
@@ -442,7 +442,7 @@ Deliver an editable project, the start and render commands, the MP4, and still f
 A phone slides up, tilts to face the viewer and its screen lights with your home view while a one-line promise types above.
 **Format:** 9:16, 8s
 
-<video src="https://cizle.dev/videos/premium/phone-unboxing-reveal.mp4" poster="https://cizle.dev/videos/premium/phone-unboxing-reveal.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/phone-reveal-for-your-mobile-app.mp4" poster="https://www.cizle.dev/videos/blog/phone-reveal-for-your-mobile-app.jpg" title="Phone reveal for your mobile app" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create an 8-second vertical animation at 1080x1920 as ONE self-contained HTML file built with CSS and GSAP. Use a single GSAP timeline that autoplays on load. The animation must be driven only by time, with no audio, no downloads and no user input. Hold the final frame at 8s.
@@ -463,7 +463,7 @@ Parameters: {{app_name}}, {{promise_line}}, {{screen_colour}}
 Tells the model to clone the repo, read the landing components, and build a deterministic render(t) timeline with frame-by-frame capture and synthesised audio. Replace the repo with yours.
 **Format:** 1920x1080, Playwright + ffmpeg
 
-<video src="https://cizle.dev/v/x-2111475108514849068.mp4" poster="https://cizle.dev/v/x-2111475108514849068.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/github-repo-to-product-promo.mp4" poster="https://www.cizle.dev/videos/blog/github-repo-to-product-promo.jpg" title="GitHub repo to product promo" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 # Task: Create a product promo video for "[YOUR PRODUCT]"
@@ -517,7 +517,7 @@ Credits balance decrements accurately throughout.
 Reads your recent commits, lists three decisions worth explaining, then builds a 40-second blueprint-style explainer: problem, options, trade-offs, choice. A perfect build-in-public clip.
 **Format:** ~40s, HyperFrames
 
-<video src="https://cizle.dev/v/x-2104949329639198912.mp4" poster="https://cizle.dev/v/x-2104949329639198912.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/turn-one-technical-decision-into-a-blueprint-animation.mp4" poster="https://www.cizle.dev/videos/blog/turn-one-technical-decision-into-a-blueprint-animation.jpg" title="Turn one technical decision into a blueprint animation" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Turn one technical decision in this project into a roughly 40-second blueprint-style explainer animation: each step circles the problem first, turns the screen into a blueprint, moves only what changes, then ends on one line about why we chose it.
@@ -533,7 +533,7 @@ Turn one technical decision in this project into a roughly 40-second blueprint-s
 A keyboard shortcut opens a palette, a query is typed and the results morph into the exact screen the user wanted. Perfect for dev tools and productivity apps.
 **Format:** 16:9, 10s
 
-<video src="https://cizle.dev/videos/premium/command-palette-demo.mp4" poster="https://cizle.dev/videos/premium/command-palette-demo.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/command-palette-demo.mp4" poster="https://www.cizle.dev/videos/blog/command-palette-demo.jpg" title="Command palette demo" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a 10-second widescreen animation at 1920x1080 as ONE self-contained HTML file using CSS and GSAP. A single paused GSAP timeline plus small time-driven functions: no audio, no downloads, no user input. Hold the last frame at 10s.
@@ -553,7 +553,7 @@ Parameters: {{shortcut_keys}}, {{query_text}}, {{target_screen_name}}
 The open template behind many viral UI morph videos: one shape becomes a button, loader, player, slider, tabs, chart, command palette.
 **Format:** 1440x1440, beat-synced
 
-<video src="https://cizle.dev/v/x-2103273003555402193.mp4" poster="https://cizle.dev/v/x-2103273003555402193.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/code-based-ui-motion-showreel.mp4" poster="https://www.cizle.dev/videos/blog/code-based-ui-motion-showreel.jpg" title="Code-based UI motion showreel" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 <inputs>
@@ -594,7 +594,7 @@ Ask me for the inputs, then show me the state list on the beat grid before you w
 One accent colour, 3-5 UI moments and your own vertical clips, all mapped to the beat grid before any code.
 **Format:** 1920x1080
 
-<video src="https://cizle.dev/v/x-2112177025699942555.mp4" poster="https://cizle.dev/v/x-2112177025699942555.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/minimal-high-end-product-promo.mp4" poster="https://www.cizle.dev/videos/blog/minimal-high-end-product-promo.jpg" title="Minimal high-end product promo" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 <inputs> Ask me for: the product name and a one-line promise, 3 to 5 UI moments to show, one accent color, 10 to 20 real vertical clips I own, and a royalty-free song with a clear drop (e.g. Mixkit, free for commercial use).
@@ -649,7 +649,7 @@ Ask me for the inputs, then show me a storyboard with every timing mapped to the
 "Real UI, real data, no placeholders": a cursor clicks through 8-12 states of your product on a 120 BPM grid, exported in all three aspect ratios in parallel.
 **Format:** 1:1, 16:9, 9:16
 
-<video src="https://cizle.dev/v/x-2103483957266268381.mp4" poster="https://cizle.dev/v/x-2103483957266268381.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/real-ui-product-story-in-1-1-16-9-and-9-16.mp4" poster="https://www.cizle.dev/videos/blog/real-ui-product-story-in-1-1-16-9-and-9-16.jpg" title="Real-UI product story in 1:1, 16:9 and 9:16" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 <inputs> 
@@ -726,7 +726,7 @@ motion design is becoming a prompt
 Square loop where a single user question and one-line answer carry the whole story, ending on your logo. Excellent for chat and AI products.
 **Format:** 22s, 1440x1440 loop
 
-<video src="https://cizle.dev/v/x-2104674464868762046.mp4" poster="https://cizle.dev/v/x-2104674464868762046.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/the-one-question-a-user-asks-product-loop.mp4" poster="https://www.cizle.dev/videos/blog/the-one-question-a-user-asks-product-loop.jpg" title="The one question a user asks product loop" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 <inputs>
@@ -757,7 +757,7 @@ Ending: an "Ask [my product]" button grows out of the light, thins into a line, 
 One continuous camera over a macOS desktop, no hard cuts, oversized cursor, lowercase copy. Matches the product UI from your launch post.
 **Format:** ~27s, landscape, no audio
 
-<video src="https://cizle.dev/v/x-2103237884564414633.mp4" poster="https://cizle.dev/v/x-2103237884564414633.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/slow-polished-hype-teaser-over-one-mac-desktop.mp4" poster="https://www.cizle.dev/videos/blog/slow-polished-hype-teaser-over-one-mac-desktop.jpg" title="Slow, polished hype teaser over one Mac desktop" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Using HyperFrames, make a hype teaser for my product. Landscape, around 27 seconds. Match the product UI, wallpaper and copy from the post's video 
@@ -778,7 +778,7 @@ Motion should feel slow and polished - one continuous camera over one Mac deskto
 Stacked notification cards drop in, each naming a chore your product removes, then collapse into one calm checkmark.
 **Format:** 9:16, 10s
 
-<video src="https://cizle.dev/videos/premium/notification-cascade.mp4" poster="https://cizle.dev/videos/premium/notification-cascade.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/notification-cascade-chores-the-product-removes.mp4" poster="https://www.cizle.dev/videos/blog/notification-cascade-chores-the-product-removes.jpg" title="Notification cascade: chores the product removes" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a 10-second vertical animation at 1080x1920 as ONE self-contained HTML file using CSS and GSAP. One paused GSAP timeline, advanced by the animation clock only: no audio, no downloads, no user input. Hold the last frame at 10s.
@@ -798,7 +798,7 @@ Parameters: {{chore_list}} (four short chores), {{brand_name}}, {{closing_line}}
 A vertical divider sweeps across one screen: the cluttered old workflow becomes the clean new one.
 **Format:** 16:9, 8s
 
-<video src="https://cizle.dev/videos/premium/before-and-after-wipe.mp4" poster="https://cizle.dev/videos/premium/before-and-after-wipe.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/before-and-after-wipe.mp4" poster="https://www.cizle.dev/videos/blog/before-and-after-wipe.jpg" title="Before and after wipe" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create an 8-second widescreen animation at 1920x1080 as ONE self-contained HTML file using CSS and GSAP. One paused GSAP timeline plus small time-driven functions: no audio, no downloads, no user input. Hold the last frame at 8s.
@@ -818,7 +818,7 @@ Parameters: {{old_state}}, {{new_state}}, {{proof_number}}
 Three numbers count up around a product card, then one headline metric and the release name hold. Example values: 12,400 teams, 99.9% uptime, 4.8 rating.
 **Format:** 16:9, 10s
 
-<video src="https://cizle.dev/videos/premium/metrics-counter-launch.mp4" poster="https://cizle.dev/videos/premium/metrics-counter-launch.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/metrics-counter-downloads-uptime-and-rating.mp4" poster="https://www.cizle.dev/videos/blog/metrics-counter-downloads-uptime-and-rating.jpg" title="Metrics counter: downloads, uptime and rating" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a 10-second widescreen animation at 1920x1080 as ONE self-contained HTML file using CSS and GSAP. One paused GSAP timeline plus small time-driven functions: no audio, no downloads, no user input. Hold the last frame at 10s.
@@ -842,7 +842,7 @@ Make something people watch, share and save.
 "I'm stepping away, work until it's done." The model decides the script, visuals and audio, reviews its frames, and hands you the source code.
 **Format:** 60s, 1920x1080
 
-<video src="https://cizle.dev/v/x-2103629247751618782.mp4" poster="https://cizle.dev/v/x-2103629247751618782.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/fully-autonomous-60-second-explainer.mp4" poster="https://www.cizle.dev/videos/blog/fully-autonomous-60-second-explainer.jpg" title="Fully autonomous 60-second explainer" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 I want you to make a 60-second, fully animated explainer video, end to end, completely on your own. I'm stepping away from my computer, so work autonomously until it's done. Don't stop to ask me questions; make the calls yourself and tell me what you decided at the end.
@@ -870,7 +870,7 @@ Quality is paramount. Build verification loops: render stills of every scene and
 Paper-light canvas, marker notes that draw on, real physics, huge kinetic type, a new idea every 1.5-2 seconds. Uses a {{PRODUCT}} placeholder.
 **Format:** 15s, HyperFrames + GSAP
 
-<video src="https://cizle.dev/v/x-2103890476885585923.mp4" poster="https://cizle.dev/v/x-2103890476885585923.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/15-second-paper-style-explainer.mp4" poster="https://www.cizle.dev/videos/blog/15-second-paper-style-explainer.jpg" title="15-second paper-style explainer" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a 15s motion-graphics film explaining {{PRODUCT}}. HyperFrames + GSAP, no voiceover, no footage.
@@ -904,7 +904,7 @@ CRAFT
 Make a concept feel like exploring a live simulation, not watching slides.
 **Format:** 60s
 
-<video src="https://cizle.dev/v/x-2105029713445949521.mp4" poster="https://cizle.dev/v/x-2105029713445949521.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/60-second-interactive-style-science-explainer.mp4" poster="https://www.cizle.dev/videos/blog/60-second-interactive-style-science-explainer.jpg" title="60-second interactive-style science explainer" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a visually stunning 60-second video explaining how an earthquake happens through an interactive tectonic sandbox.
@@ -933,7 +933,7 @@ Make it feel like an Apple-quality interactive science visualization turned into
 A code-only motion video with synthesized sound. No editor, no stock.
 **Format:** 16:9, 12s
 
-<video src="https://cizle.dev/v/x-2105031774904766641.mp4" poster="https://cizle.dev/v/x-2105031774904766641.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/12-second-motion-video-in-one-html-file.mp4" poster="https://www.cizle.dev/videos/blog/12-second-motion-video-in-one-html-file.jpg" title="12-second motion video in one HTML file" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a 12s motion video in code (1920x1080, 30fps, one HTML file drawing every frame from a single seek(t) function, rendered with Playwright + ffmpeg, with original synthesized sound).
@@ -950,7 +950,7 @@ Show me 5 stills first (typing, strip half-built, flipbook, headline, last frame
 Smooth 60 fps motion graphics with a 128 BPM soundtrack from a single prompt.
 **Format:** 16:9, 15s
 
-<video src="https://cizle.dev/v/x-2105730717455937635.mp4" poster="https://cizle.dev/v/x-2105730717455937635.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/15-second-motion-video-in-code-60-fps.mp4" poster="https://www.cizle.dev/videos/blog/15-second-motion-video-in-code-60-fps.jpg" title="15-second motion video in code, 60 fps" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a 15s motion video in code (1920x1080, 60fps, one HTML file drawing every frame from a single seek(t) function, rendered with Playwright + ffmpeg, original synthesized sound at 128 BPM).
@@ -964,7 +964,7 @@ Rules: one orange accent carries every transition; springs, never linear; every 
 Type that moves with the beat, synced word by word to your vocal.
 **Format:** HTML, interactive
 
-<video src="https://cizle.dev/v/x-2109087249572749553.mp4" poster="https://cizle.dev/v/x-2109087249572749553.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/kinetic-lyric-music-video.mp4" poster="https://www.cizle.dev/videos/blog/kinetic-lyric-music-video.jpg" title="Kinetic lyric music video" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a fully interactive music video for this song as a single HTML file, at the level of a motion designer, sound engineer and creative director's showreel. The first frame has to stop the scroll and hook the viewer. Go all out.
@@ -988,7 +988,7 @@ Rules:
 One prompt, one continuous camera, synced to your track.
 **Format:** 16:9
 
-<video src="https://cizle.dev/v/x-2103570879619686717.mp4" poster="https://cizle.dev/v/x-2103570879619686717.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/one-shot-music-video-from-a-song-and-lyrics.mp4" poster="https://www.cizle.dev/videos/blog/one-shot-music-video-from-a-song-and-lyrics.jpg" title="One-shot music video from a song and lyrics" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 create a music video for this entire song, check lyrics.txt to sync the visuals to. style should be a mix between monty-python/vox style "postcards in space" mixed with sketchy ballpoint pen style visuals. this needs to look professional. theme of the video is a creepy evil pizza parlor, camera starts outside and works through the inside, through a secret bookshelf door into a basement with untold horrors and pizza sauce all over the place. use whatever tools or methods you need to make this look professional. final export should be an .mp4 of the entire music video.
@@ -999,7 +999,7 @@ create a music video for this entire song, check lyrics.txt to sync the visuals 
 A bold reel brief: kinetic type, 3D, particles, masks and camera moves, paced like the opening of a motion designer's portfolio.
 **Format:** 15s
 
-<video src="https://cizle.dev/v/x-2103742861971726495.mp4" poster="https://cizle.dev/v/x-2103742861971726495.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/15-second-motion-designer-showreel.mp4" poster="https://www.cizle.dev/videos/blog/15-second-motion-designer-showreel.jpg" title="15-second motion-designer showreel" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a bold, dynamic 15-second motion graphics showreel that feels like the ultimate portfolio piece of an exceptionally talented motion designer. Showcase a wide range of advanced techniques: kinetic typography, smooth transitions, 2D and 3D animation, abstract geometry, fluid simulations, particles, distortion, creative masking, compositing, lighting, depth, and seamless camera movement. Keep the pacing fast, confident, and visually surprising, with every shot transitioning naturally into the next. Make it feel meticulously art-directed rather than like a random collection of effects. Push the creativity, polish, timing, and visual impact as far as possible. This should feel like the opening reel that gets a motion designer hired.
@@ -1010,7 +1010,7 @@ Create a bold, dynamic 15-second motion graphics showreel that feels like the ul
 An epic, emotional trailer-style film with a soundtrack composed in code.
 **Format:** 16:9, 2 min
 
-<video src="https://cizle.dev/v/x-2104099543839343079.mp4" poster="https://cizle.dev/v/x-2104099543839343079.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/cinematic-2-minute-documentary-style-film.mp4" poster="https://www.cizle.dev/videos/blog/cinematic-2-minute-documentary-style-film.jpg" title="Cinematic 2-minute documentary-style film" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a cinematic 2-minute video on the history of artificial intelligence, titled "Building the Brain: A History of Artificial Intelligence". Make it epic and emotional, like a documentary trailer. Go all out.
@@ -1025,7 +1025,7 @@ Compose the soundtrack yourself, fully synthesized in code. No samples, no audio
 What it does, a map of the code, the life of a request, the core ideas.
 **Format:** Long-form explainer
 
-<video src="https://cizle.dev/v/x-2104391577091407965.mp4" poster="https://cizle.dev/v/x-2104391577091407965.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/explainer-video-for-any-open-source-repo.mp4" poster="https://www.cizle.dev/videos/blog/explainer-video-for-any-open-source-repo.jpg" title="Explainer video for any open source repo" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 every single open source repo should have an explainer video like this 7min one for SQLite
@@ -1042,7 +1042,7 @@ every single open source repo should have an explainer video like this 7min one 
 A 20-second story told with real numbers and a hard-to-forget visual.
 **Format:** 20s, Remotion
 
-<video src="https://cizle.dev/v/x-2104818940467945542.mp4" poster="https://cizle.dev/v/x-2104818940467945542.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/20-second-make-it-crazy-science-film.mp4" poster="https://www.cizle.dev/videos/blog/20-second-make-it-crazy-science-film.jpg" title="20-second make it crazy science film" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 make a 20-second video about anything, your call; make it crazy. The photon is born in the Sun's core and bounces around for up to 170,000 years before it gets out. Then it takes 8 min 19 s to reach Earth, passing Mercury and Venus at their real light travel times, and ends up aimed at your pupil. Built in Remotion with no stock footage and no images. Everything is drawn in code. The soundtrack is synthesised from scratch by a Node script that reads the same bounce data as the animation, so every bounce you see is a click you hear.
@@ -1053,7 +1053,7 @@ make a 20-second video about anything, your call; make it crazy. The photon is b
 One orange circle is the through-line for toggles, morphs and kinetic type.
 **Format:** 15s, 1920x1080
 
-<video src="https://cizle.dev/v/x-2105152377057886343.mp4" poster="https://cizle.dev/v/x-2105152377057886343.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/15-second-studio-motion-design-reel.mp4" poster="https://www.cizle.dev/videos/blog/15-second-studio-motion-design-reel.jpg" title="15-second studio motion-design reel" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 15s studio motion-design reel, 1920x1080.
@@ -1069,7 +1069,7 @@ Looks like a refined product-studio showreel, not an AI trailer.
 Zero keyframes, zero samples: every frame and every sound is code.
 **Format:** 15s, 120 BPM
 
-<video src="https://cizle.dev/v/x-2106383971093205279.mp4" poster="https://cizle.dev/v/x-2106383971093205279.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/a-film-about-its-own-prompt.mp4" poster="https://www.cizle.dev/videos/blog/a-film-about-its-own-prompt.jpg" title="A film about its own prompt" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a film about its own prompt.
@@ -1087,7 +1087,7 @@ step 4 → it grades itself - one still per beat, scored 1-10, fixes the lowest 
 A spinning wheel clicks through eight colour harmonies. Swap in any topic.
 **Format:** ~20s
 
-<video src="https://cizle.dev/v/x-2104114329322704965.mp4" poster="https://cizle.dev/v/x-2104114329322704965.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/color-wheel-explainer-in-20-seconds.mp4" poster="https://www.cizle.dev/videos/blog/color-wheel-explainer-in-20-seconds.jpg" title="Color-wheel explainer in 20 seconds" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Explain the color wheel in a dynamic ~20-second motion graphics video, same energy as a motion designer's showreel. Use the classic 12-hue artist's wheel and cover eight color harmonies: complementary, split complementary, analogous, triadic, square, compound, monochromatic and shades. The wheel should spin and click into place while the colors get selected, and each harmony should be drawn as its own shape on the wheel. Make it a journey of colors, not a static diagram: every harmony becomes a full-screen world made from its palette, and the camera dives through the center of the wheel into the next one. Use short English captions with the name, the angle and the swatches with hex codes, and sound designed in code, synced to every spin and selection.
@@ -1098,7 +1098,7 @@ Explain the color wheel in a dynamic ~20-second motion graphics video, same ener
 Twelve seconds of silence, then a colourful music machine builds itself.
 **Format:** 20s, 16:9
 
-<video src="https://cizle.dev/v/x-2109187815195992248.mp4" poster="https://cizle.dev/v/x-2109187815195992248.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/20-second-story-that-finds-its-sound.mp4" poster="https://www.cizle.dev/videos/blog/20-second-story-that-finds-its-sound.jpg" title="20-second story that finds its sound" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make a 20-second 16:9 motion graphics video that tells a little story with sound. For the first 12 seconds there is no sound at all: on a warm paper background, the words "make it catchy." type themselves out, then the letters fall apart and build a colorful music machine piece by piece: ramps, spinning gears, a row of blocks like piano keys and a big drum. It ends with a ball waiting at the top. At 12 seconds the ball drops and the machine comes alive. Every block it hits plays a note, the drum kicks, the gears tick in rhythm, and it all becomes a catchy 4-second beat. Then everything snaps into the words "ONE PROMPT" on a final hit, followed by silence. Use bold geometric shapes in ink black, cobalt blue and sunflower yellow, and make every sound match a movement you can see. Go all out and render the final MP4.
@@ -1109,7 +1109,7 @@ Make a 20-second 16:9 motion graphics video that tells a little story with sound
 One element morphs through UI states on a measured beat grid.
 **Format:** 30s, 1080x1080, 60 fps
 
-<video src="https://cizle.dev/v/x-2104191375809954126.mp4" poster="https://cizle.dev/v/x-2104191375809954126.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/beat-synced-morphing-ui-template.mp4" poster="https://www.cizle.dev/videos/blog/beat-synced-morphing-ui-template.jpg" title="Beat-synced morphing UI template" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Make me a 30-second motion design video in code, 1080x1080, 60 fps. The music is [path to your track].
@@ -1137,7 +1137,7 @@ For the final render, drive the page with Playwright, take 4 subframes per frame
 Tiny square characters explain big ideas in stop-motion style.
 **Format:** 90-120s
 
-<video src="https://cizle.dev/v/x-2104542961081983435.mp4" poster="https://cizle.dev/v/x-2104542961081983435.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/paper-cutout-educational-explainer.mp4" poster="https://www.cizle.dev/videos/blog/paper-cutout-educational-explainer.jpg" title="Paper-cutout educational explainer" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Hey Opus 5.5. 
@@ -1160,7 +1160,7 @@ Keep all on-screen text plain, specific and grammatically correct, and avoid AI-
 A whimsical collage animation with narration, on any topic you pick.
 **Format:** 30-60s
 
-<video src="https://cizle.dev/v/x-2103456326227496991.mp4" poster="https://cizle.dev/v/x-2103456326227496991.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/hand-drawn-collage-film.mp4" poster="https://www.cizle.dev/videos/blog/hand-drawn-collage-film.jpg" title="Hand-drawn collage film" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Create a pure javascript animation. 30s-60s whimsical hand drawn collage style with appropriate audio on the topic what is the purpose of life ?
@@ -1180,7 +1180,7 @@ One more thing: max OpenRouter spend is $10
 The camera flies through vintage objects from one landscape to the next.
 **Format:** Loop
 
-<video src="https://cizle.dev/v/x-2103129343253778767.mp4" poster="https://cizle.dev/v/x-2103129343253778767.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/infinite-zoom-landscape-loop.mp4" poster="https://www.cizle.dev/videos/blog/infinite-zoom-landscape-loop.jpg" title="Infinite-zoom landscape loop" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 Build a looping "infinite zoom" animation, After Effects style: the camera
@@ -1221,7 +1221,7 @@ Show me screenshots before each expensive step.
 Pulls real data and animates it into a short, hand-drawn film.
 **Format:** 3 min
 
-<video src="https://cizle.dev/v/x-2103678647777230877.mp4" poster="https://cizle.dev/v/x-2103678647777230877.jpg" controls muted loop playsinline width="100%"></video>
+<video src="https://www.cizle.dev/videos/blog/data-story-a-topic-in-numbers.mp4" poster="https://www.cizle.dev/videos/blog/data-story-a-topic-in-numbers.jpg" title="Data story: a topic in numbers" controls muted loop playsinline width="100%"></video>
 
 ```prompt
 All right, this is an empty repo. Make me a 3-minute animated visualization using JavaScript, or you can do it in TypeScript if you want, about Japan's hot weather in 2026. Pull some online data to see why it was hot and how it compares to other years. I really want the animation to be visually appealing. I wanted to use a hand-drawn pencil style with a little bit of tasteful chromatic aberration. And maybe a bit of a pastiche look but it's supposed to look really, really cool. Also, use a JavaScript synthesizer to make a melody for this visualization that goes along with the theme.
