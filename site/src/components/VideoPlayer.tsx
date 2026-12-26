@@ -64,7 +64,12 @@ export function VideoPlayer({ src: first, poster, label, onFail, postUrl, mini, 
 		if (!v) return onFail?.();
 		// second failure: the same file through our own server, then hand over to the post's player
 		if (tries.current >= 1) {
-			if (!proxied && viaProxy(src) !== src) return (tries.current = 0, markDirectBlocked(), setProxied(true));
+			if (!proxied && viaProxy(src) !== src) {
+				tries.current = 0;
+				// remember it only for a real load error: a slow network must not send every later video through the proxy
+				if (v.error) markDirectBlocked();
+				return setProxied(true);
+			}
 			// still nothing: ask the server to read the post again for a working mp4 (one try), then hand over to the post's own player
 			if (postUrl && !resolved.current) {
 				resolved.current = true;

@@ -86,8 +86,8 @@ export function VideoProvider({ children }: { children: ReactNode }) {
 export const viaProxy = (src: string) => (/^https:\/\/video\.twimg\.com\//.test(src) ? `/api/vid?u=${encodeURIComponent(src)}` : src);
 
 /**
- * Some browsers and networks never get a tweet video straight from twimg (the CDN refuses the request). The first time a direct load fails and the
- * proxy works, we remember it for the visit and send every later tweet video through the proxy at once: no two failed tries before each one plays.
+ * Some browsers and networks never get a tweet video straight from twimg (the CDN refuses the request). The proxy streams through our function and is
+ * billed per byte, so only the player someone opened uses it: once a direct load errors there, it is remembered for the visit. Autoplaying cards never do.
  */
 const BLOCKED_KEY = "cizle-twimg-direct";
 let directBlocked: boolean | null = null;
@@ -109,15 +109,11 @@ export function markDirectBlocked() {
 		/* private mode */
 	}
 }
-/** The address to try first: the proxy when direct loads are known to fail here. */
-export const firstSrc = (src: string) => (isDirectBlocked() ? viaProxy(src) : src);
-
 export function AutoVideo({ src, poster, className, priority = false, onFail, ...rest }: { src: string; poster?: string | null; className?: string; priority?: boolean; onFail?: () => void } & Omit<VideoHTMLAttributes<HTMLVideoElement>, "src" | "poster">) {
 	const ref = useRef<HTMLVideoElement>(null);
 	const [armed, setArmed] = useState(priority);
 	const [bad, setBad] = useState(false);
 	const tries = useRef(0);
-	const [proxied, setProxied] = useState(() => isDirectBlocked() && viaProxy(src) !== src);
 	const failRef = useRef(onFail);
 	failRef.current = onFail;
 
@@ -125,16 +121,15 @@ export function AutoVideo({ src, poster, className, priority = false, onFail, ..
 	const retryOrGiveUp = useCallback(() => {
 		const el = ref.current;
 		if (!el) return giveUp();
-		// first failure: the same file through our own server (a cross-site request is what the CDN tends to refuse); then give up
-		if (tries.current >= 1) return !proxied && viaProxy(src) !== src ? (tries.current = 0, markDirectBlocked(), setProxied(true)) : giveUp();
+		// no proxy for autoplaying cards: after one retry the poster stays, and opening the video can still fall back to the proxy
+		if (tries.current >= 1) return giveUp();
 		tries.current++;
 		window.setTimeout(() => el.isConnected && el.load(), 1200);
-	}, [giveUp, proxied, src]);
+	}, [giveUp]);
 
 	useEffect(() => {
 		tries.current = 0;
 		setBad(false);
-		setProxied(isDirectBlocked() && viaProxy(src) !== src);
 	}, [src]);
 
 	useEffect(() => {
@@ -164,5 +159,5 @@ export function AutoVideo({ src, poster, className, priority = false, onFail, ..
 	}, [armed, src, retryOrGiveUp]);
 
 	if (bad) return null;
-	return <video ref={ref} src={armed ? (proxied ? viaProxy(src) : src) : undefined} poster={poster || undefined} muted loop playsInline preload="metadata" onError={retryOrGiveUp} className={cn("bg-black", className)} {...rest} />;
+	return <video ref={ref} src={armed ? src : undefined} poster={poster || undefined} muted loop playsInline preload="metadata" onError={retryOrGiveUp} className={cn("bg-black", className)} {...rest} />;
 }

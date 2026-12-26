@@ -104,6 +104,15 @@ export function createApp() {
 	// for a cross-site request, a bad referrer, a network that refuses twimg). Only video.twimg.com files, Range passed through so seeking works.
 	app.get("/api/vid", async (c) => {
 		const u = c.req.query("u") || "";
+		// Only our own player may stream through here: every byte costs transfer, so other sites and bare scripts are refused.
+		const fetchSite = c.req.header("sec-fetch-site");
+		let fromOwnPage = fetchSite === "same-origin";
+		if (!fetchSite) {
+			try {
+				fromOwnPage = new URL(c.req.header("referer") || "").host === new URL(c.req.url).host;
+			} catch { /* no referer */ }
+		}
+		if (!fromOwnPage) return c.json({ error: "This video proxy only serves the cizle player." }, 403);
 		if (!/^https:\/\/video\.twimg\.com\/[\w./%~+-]+\.mp4(\?[\w=&%.-]*)?$/.test(u)) return c.json({ error: "Only video.twimg.com mp4 links." }, 400);
 		const range = c.req.header("range");
 		const up = await fetch(u, { headers: { "user-agent": "Mozilla/5.0 (compatible; cizle-video/1.0)", ...(range ? { range } : {}) }, signal: AbortSignal.timeout(25_000) }).catch(() => null);

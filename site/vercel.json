@@ -6,9 +6,14 @@
 	"outputDirectory": "dist",
 	"cleanUrls": true,
 	"trailingSlash": false,
+	"functions": {
+		"api/*.js": {
+			"includeFiles": "public/{skills.json,gallery.json,versions.json,skills/**,versions/**,gallery-text/**}"
+		}
+	},
 	"headers": [
 		{
-			"source": "/api/((?!vid).*)",
+			"source": "/api/((?!vid|search).*)",
 			"headers": [
 				{
 					"key": "Cache-Control",
