@@ -24,8 +24,10 @@ export function buildAudio() {
 		fs.mkdirSync(path.join(PUB, "audio", v), { recursive: true });
 		for (const r of rows) {
 			const src = path.join(ROOT, v, r.preview);
-			if (!fs.existsSync(src)) continue;
-			fs.copyFileSync(src, path.join(PUB, "audio", v, `${r.id}.mp3`));
+			// a deploy has no local preview folder for every version: the copy committed under public/ is enough
+			const out = path.join(PUB, "audio", v, `${r.id}.mp3`);
+			if (fs.existsSync(src)) fs.copyFileSync(src, out);
+			else if (!fs.existsSync(out)) continue;
 			let slug = slugOf(r.name);
 			if (!slug || seen.has(slug)) slug = `${slug || "clip"}-${r.sha1.slice(0, 5)}`;
 			seen.add(slug);
