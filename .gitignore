@@ -90,3 +90,6 @@ site/dev-private/
 
 # paid download: never commit
 cizle-motion-studio-kit-v1.zip
+
+# paid product (sold on Gumroad): kept on this machine only
+/starter-kit/

@@ -1,5 +1,0 @@
-.env
-node_modules/
-out/
-.DS_Store
-__pycache__/
