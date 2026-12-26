@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type SyntheticEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type SyntheticEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ArrowRight01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { copyText } from "@/components/CopyButton";
 import { Icon } from "@/components/Icon";
@@ -13,6 +13,10 @@ import { shuffled, useGallery, usePromptText, useShuffle, type GalleryItem } fro
 import { countBy, countryFlag } from "@/lib/facets";
 import { plain } from "@/lib/utils";
 import { AutoVideo } from "@/lib/videos";
+
+/** Re-rolled on every page load (the shuffle seed is kept for the whole visit, so cards stay put; the hero should not). */
+const LOAD_SEED = Math.floor(Math.random() * 2 ** 31);
+const LAST_KEY = "cizle-hero-last";
 
 const TAGS = ["AI video prompts", "image prompts", "Claude Code skills", "Remotion", "HyperFrames", "education animation", "whiteboard videos", "small business prompts", "motion graphics prompts", "film styles"];
 const LINES = ["Never start from a blank prompt.", "Copy a prompt that already worked.", "Inspiration for creators and builders.", "Every prompt credits its creator."];
@@ -48,7 +52,15 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 
 	const picks = useMemo(() => {
 		// a different set of demos on every visit: the library is shuffled, then one of each category comes first
-		const free = shuffled((gallery.data?.items || []).filter((g) => g.tier === "free" && g.video && g.preview && g.chars >= 200 && g.chars <= 1400), seed);
+		let free = shuffled((gallery.data?.items || []).filter((g) => g.tier === "free" && g.video && g.preview && g.chars >= 200 && g.chars <= 1400), seed ^ LOAD_SEED);
+		// never open on the demo this browser saw first last time
+		let last: string | null = null;
+		try {
+			last = localStorage.getItem(LAST_KEY);
+		} catch {
+			/* private mode */
+		}
+		if (free.length > 1 && free[0].id === last) free = [...free.slice(1), free[0]];
 		// A spread of the library, not eight of one kind: take one per category first.
 		const seen = new Set<string>();
 		const out: GalleryItem[] = [];
@@ -58,6 +70,30 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 	}, [gallery.data, seed]);
 	const [i, setI] = useState(0);
 	useEffect(() => setI(0), [seed]); // a new order starts from its first demo
+	useEffect(() => {
+		try {
+			if (picks[0]) localStorage.setItem(LAST_KEY, picks[0].id);
+		} catch {
+			/* private mode */
+		}
+	}, [picks]);
+	const dir = useRef(1);
+	const skipped = useRef(0);
+	const go = useCallback((step: 1 | -1) => {
+		dir.current = step;
+		skipped.current = 0;
+		setI((n) => (n + step + Math.max(1, picks.length)) % Math.max(1, picks.length));
+	}, [picks.length]);
+	useEffect(() => {
+		const onKey = (e: KeyboardEvent) => {
+			const el = e.target instanceof Element ? e.target : null;
+			if (e.metaKey || e.ctrlKey || e.altKey || window.scrollY > window.innerHeight / 2 || el?.closest("input, textarea, select, video, [contenteditable], [role=dialog]")) return;
+			if (e.key === "ArrowRight") go(1);
+			if (e.key === "ArrowLeft") go(-1);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [go]);
 	const [copied, setCopied] = useState(false);
 	const [videoBad, setVideoBad] = useState(false);
 	const cur = picks[i % Math.max(1, picks.length)];
@@ -67,11 +103,10 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 	const items = total + (skillsQ.data?.skills.length ?? 0);
 	useEffect(() => setVideoBad(false), [cur?.id]);
 	// the stage is wide, so a vertical demo would be cropped to a strip: those are skipped (the rest of the library shows them in full)
-	const skipped = useRef(0);
-	useEffect(() => { skipped.current = 0; }, [seed]);
+	useEffect(() => { skipped.current = 0; dir.current = 1; }, [seed]);
 	const onMeta = (e: SyntheticEvent<HTMLVideoElement>) => {
 		const v = e.currentTarget;
-		if (v.videoHeight > v.videoWidth && skipped.current < picks.length - 1) (skipped.current++, setI((n) => (n + 1) % picks.length));
+		if (v.videoHeight > v.videoWidth && skipped.current < picks.length - 1) (skipped.current++, setI((n) => (n + dir.current + picks.length) % picks.length));
 	};
 
 	const showVideo = cur && cur.video && !videoBad;
@@ -80,17 +115,20 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 			<div className="board-w grid grid-cols-1 gap-2 lg:grid-cols-12">
 				{/* The stage: one big demo video playing across the whole first screen, the headline set huge over it. */}
 				<div className="shutter relative isolate min-h-[max(560px,calc(100dvh-84px))] overflow-hidden rounded-lg bg-field-2 text-white lg:col-span-12">
+					{/* keyed by demo and shuffle, so every change (arrows, refresh, logo) plays the entrance */}
+					<div key={`${cur?.id ?? "teaser"}-${seed}`} className="hero-swap absolute inset-0 -z-20">
 					{showVideo ? (
-						<AutoVideo key={cur.id} priority src={cur.video!} poster={cur.poster} onFail={() => setVideoBad(true)} onLoadedMetadata={onMeta} className="absolute inset-0 -z-20 size-full object-cover" aria-label={`Demo video: ${cur.title}`} />
+						<AutoVideo key={cur.id} priority src={cur.video!} poster={cur.poster} onFail={() => setVideoBad(true)} onLoadedMetadata={onMeta} className="size-full object-cover" aria-label={`Demo video: ${cur.title}`} />
 					) : cur?.poster ? (
-						<img src={cur.poster} alt={cur.title} className="absolute inset-0 -z-20 size-full object-cover" referrerPolicy="no-referrer" onError={() => setVideoBad(true)} />
+						<img src={cur.poster} alt={cur.title} className="size-full object-cover" referrerPolicy="no-referrer" onError={() => setVideoBad(true)} />
 					) : (
 						// While the library loads, or if a demo cannot play: the product's own launch teaser, made with its Launch teaser skill.
-						<AutoVideo priority src="/videos/cizle-launch.mp4" poster="/videos/cizle-launch-poster.jpg" className="absolute inset-0 -z-20 size-full object-cover" aria-label="cizle launch teaser, made with the Launch teaser skill" />
+						<AutoVideo priority src="/videos/cizle-launch.mp4" poster="/videos/cizle-launch-poster.jpg" className="size-full object-cover" aria-label="cizle launch teaser, made with the Launch teaser skill" />
 					)}
+					</div>
 					<div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/.62),rgb(0_0_0/.18)_34%,transparent_52%),linear-gradient(to_bottom,rgb(0_0_0/.34),transparent_20%)]" />
 
-					<div className="absolute inset-0 flex flex-col justify-between gap-6 p-4 sm:p-8">
+					<div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-6 p-4 sm:p-8 [&>*]:pointer-events-auto">
 						<div className="flex flex-wrap items-start justify-between gap-3">
 							<p className="rounded-full bg-black/40 px-4 py-2 text-sm font-medium backdrop-blur-md sm:text-base" aria-live="off"><Tagline /></p>
 							{cur ? (
@@ -132,7 +170,7 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 											<Icon icon={copied ? Tick02Icon : Copy01Icon} size={16} /> {copied ? "Copied" : "Copy prompt"}
 										</button>
 										<Link to="/prompts/$slug" params={{ slug: cur.slug }} className="press inline-flex h-9 items-center rounded-full bg-white/20 px-3.5 text-[13px] font-semibold backdrop-blur-md hover:bg-white/30">Open it</Link>
-										<button type="button" onClick={() => setI((n) => (n + 1) % picks.length)} aria-label="Next demo" className="press inline-flex h-9 items-center gap-2 rounded-full bg-white/20 px-3.5 text-[13px] font-semibold backdrop-blur-md hover:bg-white/30">
+										<button type="button" onClick={() => go(1)} aria-label="Next demo" className="press inline-flex h-9 items-center gap-2 rounded-full bg-white/20 px-3.5 text-[13px] font-semibold backdrop-blur-md hover:bg-white/30">
 											Next <Icon icon={ArrowRight01Icon} size={15} />
 										</button>
 									</div>
@@ -140,6 +178,14 @@ export function Hero({ skillCount: _skillCount }: { skillCount: number }) {
 							) : null}
 						</div>
 					</div>
+
+					{picks.length > 1
+						? ([[-1, "Previous demo", ArrowLeft01Icon, "left-3 sm:left-5"], [1, "Show next demo", ArrowRight01Icon, "right-3 sm:right-5"]] as const).map(([step, label, icon, side]) => (
+								<button key={label} type="button" onClick={() => go(step)} aria-label={label} className={`absolute top-[30%] grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/45 backdrop-blur-md transition-[scale,background-color] hover:scale-110 hover:bg-black/65 active:scale-95 focus-visible:ring-2 focus-visible:ring-white sm:top-[28%] sm:size-14 ${side}`}>
+									<Icon icon={icon} size={22} />
+								</button>
+							))
+						: null}
 				</div>
 
 				<div className="tile reveal flex flex-col justify-end p-5 sm:p-6 lg:col-span-6">

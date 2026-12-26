@@ -395,3 +395,8 @@ button, [role="button"], [role="tab"], [role="menuitem"], [role="option"] { -web
 .post-tags span { font-size: 0.78rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--input); color: var(--muted-foreground); }
 .post-credit { font-size: 0.85rem; color: var(--muted-foreground); line-height: 1.6; margin: 0; }
 .post-credit a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* home hero: each new demo wipes and settles in */
+@keyframes hero-swap { from { opacity: 0; transform: scale(1.09); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-swap { animation: hero-swap .75s cubic-bezier(.23,1,.32,1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-swap { animation: none; } }

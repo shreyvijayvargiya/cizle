@@ -23,6 +23,7 @@ import { AudioPage } from "@/pages/Audio";
 import { SettingsPage } from "@/pages/Settings";
 import { ReversePage } from "@/pages/Reverse";
 import { ProPackPage, ProPage } from "@/pages/Pro";
+import { MotionKitPage } from "@/pages/MotionKit";
 import type { Filters } from "@/lib/data";
 import type { GalleryFilters } from "@/lib/gallery";
 
@@ -87,6 +88,7 @@ const tree = root.addChildren([
 	r("/connect", ConnectPage),
 	r("/pricing", PricingPage),
 	r("/pro", ProPage),
+	r("/pro/motion-studio-kit", MotionKitPage),
 	proPack,
 	r("/faq", FaqPage),
 	r("/contact", ContactPage),

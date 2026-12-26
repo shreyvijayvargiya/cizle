@@ -1,0 +1,36 @@
+{
+	"name": "Cizle Motion Studio Kit v1",
+	"path": "/pro/motion-studio-kit",
+	"url": "https://shreyvijayvargiya.gumroad.com/l/cizle-motion-studio-kit",
+	"cover": "/pro/motion-studio-kit/cover-16x9.png",
+	"thumb": "/pro/motion-studio-kit/thumb-1x1.png",
+	"title": "Cizle Motion Studio Kit: product videos as code with Claude Code",
+	"description": "30 motion prompts, 4 Claude Code agents, one timing.json clock, an MP4 exporter, starter sound cues and QA checks. A folder you download from Gumroad.",
+	"specs": [
+		["30 motion prompts", "Product demos, kinetic type, Three.js loops and UI micro-interactions, with shared variables."],
+		["4 Claude Code agents", "Director, animator, reviewer and sound editor, plus a short CLAUDE.md."],
+		["One clock", "timing.json drives every frame: 16:9, 9:16 or 1:1, up to 60 fps."],
+		["Checks before you ship", "A QA script for size, frame rate, first frame, black or frozen stretches and audio."]
+	],
+	"architecture": [
+		["timing.json", "The only place a time is written: fps, duration, aspect, scenes and sound cues. The template draws any second with renderAt(t), so the same second always gives the same picture."],
+		["Facts and choices", "Product facts live in ref/brand.json. Claude proposes layout, motion and wording, and you approve them before it builds."],
+		["OpenRouter routing (optional)", "A small client with one model per role: director, animator, reviewer and sound. You bring your key. Claude Code works without it."],
+		["Local sound effects", "A Python script synthesises six starter cues on your machine."],
+		["Your own voice", "Point VOICE_COMMAND at any text-to-speech command you use, and the hook writes the audio file."],
+		["QA checks", "qa-check.py reads timing.json, the source and the rendered MP4, and prints pass or fail for each check."]
+	],
+	"steps": [
+		["Check your machine", "bash scripts/doctor.sh"],
+		["Make the sound cues", "python3 scripts/generate-starter-sfx.py"],
+		["Render the demo", "bash scripts/export-mp4.sh out/demo.mp4"],
+		["Run the checks", "python3 scripts/qa-check.py out/demo.mp4"]
+	],
+	"faq": [
+		["What do I need?", "Claude Code, Node 22 or newer, Python 3, ffmpeg and Google Chrome or Chromium. There is no npm install. It was built and tested on macOS; on Windows use WSL."],
+		["Can I use the videos for clients?", "Yes. You can deliver rendered MP4 files to clients and use them commercially. You cannot resell or share the raw kit."],
+		["Do I need an OpenRouter or voice account?", "No. Both are optional and use your own accounts and their terms."],
+		["Are Three.js, music and voices included?", "No. The Three.js prompts ask Claude to vendor the library into your project. Music and voices are yours to bring. Six synthesised sound cues are included."],
+		["Will a prompt give me an exact video?", "No. A prompt is a starting point. The result depends on the model, your facts and your edits."]
+	]
+}

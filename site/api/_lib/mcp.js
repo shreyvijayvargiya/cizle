@@ -3,6 +3,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { find, loadIndex, openAccess, publicRow, readJson, search, table, SITE_URL } from "./catalog.js";
 import { detailMarkdown, getDetail } from "./items.js";
+import { directorStep, findSkills, findVoices, VOICES } from "./director.js";
 
 const NAME = "cizle";
 const text = (t, structured) => ({ content: [{ type: "text", text: t }], ...(structured ? { structuredContent: structured } : {}) });
@@ -10,7 +11,7 @@ const fail = (t) => ({ content: [{ type: "text", text: t }], isError: true });
 
 export function buildMcpServer({ who, origin }) {
 	const server = new McpServer({ name: NAME, version: "1.0.0" }, {
-		instructions: `cizle is a library of video skills and community prompts for Claude Code. Use \`search\` to find the right one (it also browses: leave the query empty), then \`get\` to open it. ${openAccess() ? "Everything is free and opens without a token." : `Free items open in full. Premium items open for subscribers who connected with a token (${SITE_URL}/connect).`} When the user wants a list, show the table from \`search\` as it is. To list everything, call \`search\` again with the \`nextCursor\` it returns until it is null.`,
+		instructions: `cizle is a library of video skills and community prompts for Claude Code. Use \`search\` to find the right one (it also browses: leave the query empty), then \`get\` to open it. To make a video, call \`video_step\` with step "start": it guides the person through idea, theme, voice and music, script and skill, one question each. ${openAccess() ? "Everything is free and opens without a token." : `Free items open in full. Premium items open for subscribers who connected with a token (${SITE_URL}/connect).`} When the user wants a list, show the table from \`search\` as it is. To list everything, call \`search\` again with the \`nextCursor\` it returns until it is null.`,
 	});
 
 	server.registerTool(
@@ -124,6 +125,61 @@ export function buildMcpServer({ who, origin }) {
 				return fail(`Could not open the clip: ${e.message}`);
 			}
 		},
+	);
+
+	const briefSchema = z.record(z.string(), z.any()).optional().describe("The brief so far: goal, brand { name, url, category }, aspect, concept, theme, motion, audio, script, skill. Send back what the last step returned plus the person's answer.");
+	server.registerTool(
+		"video_step",
+		{
+			title: "Make a video, one step at a time",
+			description: "A guided video director. Start with step 'start', then concept, theme, audio, script, skills, preview, build. Each call returns what to do, the one question to ask (Skip is the default) and the next step. It renders nothing: you do the work with the library, `search_audio` and the chosen skill, and wait for the person's confirm at each step.",
+			inputSchema: { step: z.enum(["start", "concept", "theme", "audio", "script", "skills", "preview", "build"]), brief: briefSchema },
+			annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+		},
+		async ({ step, brief }) => {
+			try {
+				const r = await directorStep({ step, brief: brief || {}, origin });
+				return text(`# ${r.title}\n\n${r.step ? `Step ${r.step}. ` : ""}Next: ${r.next || "done"}\n\n${JSON.stringify(r, null, 2)}`, r);
+			} catch (e) {
+				return fail(e.message);
+			}
+		},
+	);
+
+	server.registerTool(
+		"video_voices",
+		{
+			title: "Voices for the narration",
+			description: "Free neural voices by who speaks (man, woman, girl) and language (English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam). Each has an id for the `edge-tts` command. There is no free boy voice: offer a man voice with a higher pitch.",
+			inputSchema: { who: z.enum(["any", "man", "woman", "girl"]).optional(), language: z.string().optional().describe("e.g. Hindi, Tamil, English") },
+			annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+		},
+		async ({ who, language }) => {
+			const rows = findVoices({ who, language });
+			const md = rows.length ? `| Voice id | Language | Who | Tone |\n|---|---|---|---|\n${rows.map((v) => `| \`${v.id}\` | ${v.lang} | ${v.who} | ${v.tone} |`).join("\n")}` : "_No voice matches. Try who 'any' or another language._";
+			return text(`${rows.length} of ${VOICES.length} voices.\n\n${md}\n\nSpeak one: edge-tts --voice <id> --text "..." --write-media out.mp3 (pip install edge-tts).`, { voices: rows });
+		},
+	);
+
+	server.registerTool(
+		"video_skills",
+		{
+			title: "Find a Claude Code skill to build the video",
+			description: "Search 130+ open-source video skills and repos (Remotion, Hyperframes, motion graphics, captions, UGC, screen demos, product video) by keyword or category. Each row has the GitHub link. Full list: https://ihatereading.in/claude-for-video-editors",
+			inputSchema: { query: z.string().optional(), category: z.string().optional(), limit: z.number().int().min(1).max(50).optional() },
+			annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+		},
+		async ({ query, category, limit }) => {
+			const r = findSkills({ query, category, limit });
+			const md = r.items.length ? `| Skill | Category | Repo |\n|---|---|---|\n${r.items.map((s) => `| ${s.name} | ${s.category} | [${s.repo}](${s.url}) |`).join("\n")}` : `_No match. Browse the full list: ${r.reference}_`;
+			return text(`${r.total} match${r.total === 1 ? "" : "es"}.\n\n${md}`, r);
+		},
+	);
+
+	server.registerPrompt(
+		"make_video",
+		{ title: "Make a video with cizle", description: "Guided: idea, theme, voice and music, script, skill, preview, then generate.", argsSchema: { goal: z.string().optional().describe("What the video is for, e.g. '50 top prompts for video editors'"), website: z.string().optional().describe("The brand's website") } },
+		({ goal, website }) => ({ messages: [{ role: "user", content: { type: "text", text: `Make a video with the cizle video director. ${goal ? `Goal: ${goal}. ` : ""}${website ? `Website: ${website}. ` : ""}Call video_step with step "start" and follow it exactly: one step at a time, one question per step with Skip as the default, and no rendering until I confirm the preview.` } }] }),
 	);
 
 	server.registerTool(

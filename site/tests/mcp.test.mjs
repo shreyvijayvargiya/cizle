@@ -52,8 +52,17 @@ const call = async (name, args, token) => { const res = await rpc("tools/call", 
 let res = await rpc("initialize", { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "t", version: "1" } });
 assert.equal(res.status, 200); assert.equal((await res.json()).result.serverInfo.name, "cizle");
 res = await rpc("tools/list", {});
-assert.deepEqual((await res.json()).result.tools.map((x) => x.name).sort(), ["categories", "get", "search", "whoami"]);
+assert.deepEqual((await res.json()).result.tools.map((x) => x.name).sort(), ["categories", "get", "get_audio", "search", "search_audio", "video_skills", "video_step", "video_voices", "whoami"]);
 assert.equal((await app.request("/mcp", { method: "GET" })).status, 405);
+{ // the video director walks every step and names the next
+	let o = await call("video_step", { step: "start" }); assert.equal(o.structuredContent.next, "concept");
+	const order = ["concept", "theme", "audio", "script", "skills", "preview", "build"];
+	for (const st of order) { o = await call("video_step", { step: st, brief: { goal: "50 top prompts for video editors", brand: { name: "cizle", url: "https://cizle.dev" } } }); assert.equal(o.structuredContent.step, st); assert.ok(o.structuredContent.do.length, st); assert.ok(o.structuredContent.ask.options.length >= 2, st); }
+	assert.equal(o.structuredContent.next, null);
+	assert.ok((await call("video_step", { step: "concept", brief: { goal: "launch video" } })).structuredContent.matches.length > 0);
+	o = await call("video_voices", { who: "woman", language: "hindi" }); assert.equal(o.structuredContent.voices[0].id, "hi-IN-SwaraNeural");
+	o = await call("video_skills", { query: "remotion" }); assert.ok(o.structuredContent.items.some((x) => x.repo === "remotion-dev/skills"));
+}
 
 let out = await call("search", { query: "launch", limit: 5 });
 assert.match(out.content[0].text, /\| # \| Type \| Name/); assert.ok(out.structuredContent.items.length <= 5);

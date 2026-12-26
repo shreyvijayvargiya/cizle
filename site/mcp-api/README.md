@@ -33,3 +33,12 @@ Set `MCP_OPEN=0` and add the secrets `MCP_JWT_SECRET` (32+ random characters), `
 - **By hand:** `npm --prefix site install --omit=dev --legacy-peer-deps && npx wrangler deploy`.
 - Then set `CIZLE_MCP_URL=https://cizle-mcp.<your-subdomain>.workers.dev/mcp` (or your custom domain) in `site/.env` and Vercel.
 - Building the search index (about 7,600 prompts) takes real CPU on a cold start, more than the free plan's 10 ms limit, so use the **Workers Paid** plan. A warm isolate answers from memory.
+
+## The video director (guided video making)
+
+Tools `video_step`, `video_voices` and `video_skills`, and the prompt `make_video` (a slash command in Claude Code), turn the library into a guided flow. Claude carries a small `brief` between calls (the server keeps no session); each call returns what to do, one question with Skip as the default, and the next step: `start`, `concept`, `theme`, `audio`, `script`, `skills`, `preview`, `build`. Nothing renders until the person confirms the preview. Voices are free `edge-tts` voices (`api/_lib/director.js`); the 130+ skill list is `api/_lib/video-skills.json`, taken from https://ihatereading.in/claude-for-video-editors.
+
+```bash
+claude mcp add --transport http cizle https://<your-host>/mcp
+# then in Claude Code: /mcp__cizle__make_video
+```

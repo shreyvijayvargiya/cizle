@@ -57,21 +57,21 @@ export function useProPrompts(slug: string, enabled: boolean) {
 	});
 }
 
+const productKey = (slug: string) => `VITE_DODO_PRODUCT_PRO_${slug.replace(/-/g, "_").toUpperCase()}`;
+/** True once a pack (or "bundle") has a checkout product. */
+export const packOnSale = (slug: string) => Boolean(env(productKey(slug)));
+
 /**
- * Dodo hosted checkout for a pack, when VITE_DODO_PRODUCT_PRO_<SLUG> (or _BUNDLE) is set. Null until then, so the CTA falls back to an
- * early-access email instead of a dead link.
+ * Dodo hosted checkout for a pack, when VITE_DODO_PRODUCT_PRO_<SLUG> (or _BUNDLE) is set. Null until then: the CTA then goes to the
+ * Motion Studio Kit on Gumroad.
  */
 export function proCheckoutUrl({ slug, uid, email, name }: { slug: string; uid: string; email: string; name?: string }) {
-	const key = `VITE_DODO_PRODUCT_PRO_${slug.replace(/-/g, "_").toUpperCase()}`;
-	const product = env(key);
+	const product = env(productKey(slug));
 	if (!product) return null;
 	const base = (env("VITE_DODO_CHECKOUT_BASE") || "https://checkout.dodopayments.com/buy").replace(/\/+$/, "");
 	const q = new URLSearchParams({ quantity: "1", email, redirect_url: `${window.location.origin}/pro/${slug}?payment=success`, metadata_uid: uid, metadata_pack: slug });
 	if (name) q.set("fullName", name);
 	return `${base}/${product}?${q.toString()}`;
 }
-
-export const earlyAccessMail = (what: string) =>
-	`mailto:${SITE.email}?subject=${encodeURIComponent(`Cizle Pro early access: ${what}`)}&body=${encodeURIComponent("Hi, I would like early access to this cizle Pro pack. My email is ")}`;
 
 export const fmtSeconds = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60 ? `${s % 60}s` : ""}`.trim() : `${s}s`);
